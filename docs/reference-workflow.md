@@ -6,7 +6,7 @@
 | Compose two people in a workshop | A model accepting multiple image_urls, with subjects and positions described separately | A sheet is missing or two versions of the same identity are attached |
 | Animate one approved still | HappyWan, image_url as the opening frame | The input is a sheet, a collage or the wrong shape |
 | End on a precise composition | A supported end_image_url with the initial frame | The second image is intended as another actor |
-| Reuse independently posed subjects directly in a video | A variant explicitly exposing a reference array | The name says Reference but the schema only exposes prompt and timing |
+| Reuse independently posed subjects directly in a video | A variant explicitly exposing the correct reference array (for example `image_urls` or `reference_image_urls`) | The name says Reference but the schema only exposes prompt and timing |
 
 ## Reproducible image-to-video check
 

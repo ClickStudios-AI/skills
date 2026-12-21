@@ -9,6 +9,7 @@ def check(ok, why):
         raise ValueError(why)
 
 def resolve(project, names, mode, catalog, model, duration, ratio):
+    check(mode in ("image", "frame", "multi"), "Unknown mode")
     refs = {}
     for item in project["cards"]:
         if item["tab"] != "refs":
@@ -42,21 +43,26 @@ def resolve(project, names, mode, catalog, model, duration, ratio):
         check(field, "Missing first-frame field")
         opts={field:urls[0]}
     else:
-        check(schema.get("image_urls",{}).get("type")=="array","This entry does not expose image_urls. Stop.")
-        spec=schema["image_urls"]
+        fields=[k for k in ("image_urls","reference_image_urls") if schema.get(k,{}).get("type")=="array"]
+        check(len(fields)==1,"Need one documented list: image_urls or reference_image_urls. Stop.")
+        field=fields[0]
+        spec=schema[field]
+        check(spec.get("items",{}).get("type","string")=="string","Structured references need a specific adapter")
         check(spec.get("minItems",1)<=len(urls)<=spec.get("maxItems",1),"Reference count outside documented range")
-        opts={"image_urls":urls}
+        opts={field:urls}
     if mode=="image":
         check(entry["category"]=="image" and model=="gpt-image-2","Use GPT Image 2 for studio images")
         opts.update(image_size="landscape_16_9")
     else:
-        check(entry["category"]=="video" and 'happy-wan' in model or entry["category"]=="video" and model=="happywan","Studio video requires HappyWan")
+        check(entry["category"]=="video" and (model=="happywan" or model.startswith("alibaba-happy-wan-")),"Studio video requires HappyWan")
         check(2<=duration<=30,"Split at a complete beat")
         opts.update(duration=duration,resolution="480p")
         if mode=="multi":
             opts.update(aspect_ratio=ratio)
-        if "audio" in schema:
-            opts["audio"]=True
+        for audio_field in ("audio","generate_audio"):
+            if audio_field in schema:
+                opts[audio_field]=True
+                break
     for field,value in opts.items():
         check(field in schema,"Unknown option "+field)
         spec=schema[field]

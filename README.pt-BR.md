@@ -4,6 +4,8 @@
 
 A conexão dá ao assistente acesso aos modelos. A skill orienta a produção e organiza os arquivos. O modelo recebe os anexos e cria a imagem ou o vídeo. Você pode usar a conexão sozinha para pedidos simples.
 
+[Downloads da versão atual](https://github.com/ClickStudios-AI/skills/releases/latest) · [Histórico](CHANGELOG.md) · [Privacidade](https://clickstudios.ai/privacy)
+
 ## Instalação
 
 No Claude Code, com o repositório disponível no GitHub, execute os comandos abaixo. Para usar a cópia local, troque ClickStudios-AI/skills pelo caminho da pasta.
@@ -16,6 +18,20 @@ No Claude Code, com o repositório disponível no GitHub, execute os comandos ab
 Confira a conexão do Click Studios nas configurações de MCP e autentique-se no próprio serviço. Para iniciar, use `/click-studios:animation-studio`. Se já existir uma conexão com o mesmo serviço, mantenha apenas uma ativa.
 
 Em clientes compatíveis com a ferramenta de instalação de skills, use `npx skills add ClickStudios-AI/skills`. Outra opção é copiar a pasta inteira de uma skill. Conecte separadamente o MCP em `https://clickstudios.ai/mcp`. No ChatGPT ou Claude, se o cliente só aceitar arquivos de projeto, adicione as instruções da skill e as referências necessárias. O cadastro de um aplicativo nas lojas é separado. O PDF do curso continua com o aluno.
+
+Para instalar no Codex CLI, use o terminal.
+
+```sh
+codex plugin marketplace add ClickStudios-AI/skills
+codex plugin add click-studios@super-studios
+codex plugin list --marketplace super-studios --json
+```
+
+O [manifesto do Cursor](.cursor-plugin/plugin.json) acompanha o repositório. Use um cliente que aceite a importação de plugins por repositório. Se a versão aceitar apenas skills, instale as pastas e configure o MCP separadamente.
+
+## Uso contínuo no projeto do curso
+
+Cole as instruções [em português](docs/instrucoes-projeto-pt-BR.txt) ou [em inglês](docs/project-instructions-en.txt) nas instruções do projeto do Claude ou ChatGPT. Anexe seu manual. Ative a skill no cliente que vai usar. A conexão MCP dá acesso às ferramentas. A seleção automática da skill depende do cliente e do pedido. Para indicar o método explicitamente, selecione `animation-studio` na conversa. O texto no PDF por si só não instala a skill.
 
 ## Primeira história
 

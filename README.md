@@ -4,6 +4,8 @@
 
 [Guia em português](README.pt-BR.md) · [All 18 skills](docs/catalog.md) · [Reference files and model limits](skills/animation-studio/references/connector.md) · [Worked scene](skills/animation-studio/references/shot.md)
 
+[Download the latest release](https://github.com/ClickStudios-AI/skills/releases/latest) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
+
 ## Start here
 
 | I want to… | Start with |
@@ -26,6 +28,16 @@
 
 Restart or reload plugins as needed. In the host's MCP settings verify the server and sign in to Click Studios. If you already connected the same server, keep one active connection. Try `/click-studios:animation-studio`. See [Claude plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
+**Codex CLI** · Run these commands from your terminal. Sign in to Click Studios in the client if prompted.
+
+```sh
+codex plugin marketplace add ClickStudios-AI/skills
+codex plugin add click-studios@super-studios
+codex plugin list --marketplace super-studios --json
+```
+
+**Cursor** · The repository includes a [Cursor manifest](.cursor-plugin/plugin.json). Use a client that can import a plugin from a repository. If your build only supports skills, install the skill directories and configure the MCP server separately. This is a repository install, independent of store publication.
+
 **Skills-compatible agents** · Connect the Click Studios MCP endpoint `https://clickstudios.ai/mcp` in a compatible client. If the client supports the skills CLI, review the package before running:
 
 ```sh
@@ -35,6 +47,10 @@ npx skills add ClickStudios-AI/skills
 For a single workflow append `--skill character-consistency`. Alternatively copy its entire directory from [skills](skills) to your agent's skills folder. This repository also includes a [Codex compatibility manifest](.codex-plugin/plugin.json). Plugin availability and authentication depend on the client. This repository does not register an official app in any store.
 
 **ChatGPT or Claude chat** · If the client exposes Click Studios tools but does not install repository skills, supply the relevant SKILL.md and its required references as project instructions/files. Connect the service separately and request a read-only model check first. The paid course manual is not distributed here.
+
+### Use the studio in each course project
+
+Copy the [English instructions](docs/project-instructions-en.txt) or [Portuguese instructions](docs/instrucoes-projeto-pt-BR.txt) into the project instructions in ChatGPT or Claude. Attach your own manual. Install and enable the workflow in the client first. An MCP connection alone supplies tools. A project instruction can request the skill every time but cannot install it or guarantee selection. If needed, explicitly select `animation-studio` in the current chat. Keep approved references with the project.
 
 ## Try a no-charge brief
 

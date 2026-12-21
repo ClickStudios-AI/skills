@@ -4,5 +4,9 @@
   "description": "Super Studios workflows for animated stories, consistent characters, social ads and post-production with Click Studios.",
   "author": {
     "name": "Super Studios"
-  }
+  },
+  "homepage": "https://clickstudios.ai",
+  "repository": "https://github.com/ClickStudios-AI/skills",
+  "privacyPolicyUrl": "https://clickstudios.ai/privacy",
+  "icon": "./assets/icon.png"
 }

@@ -13,9 +13,9 @@ const $=id=>document.getElementById(id),el=(tag,txt='',cls='')=>{let b=document.
 let en=false,tab='script',dirty=false,p={title:'Meu filme',stage:1,cards:[]}
 const t=(a,b)=>en?b:a, tabs=['script','style','map','cast','sheets','sets','segments','refs','edit','fixes'],statuses=['pending','generated','approved'],kinds=['cast','set','object','frame']
 const choose=(keys,labels,value,on)=>{let s=el('select');keys.forEach((k,i)=>s.add(new Option(labels[i],k)));s.value=value;s.onchange=()=>on(s.value);return s}
-function update(){dirty=true;$('msg').textContent=t('Alterações em memória. Salve o JSON.','Unsaved edits. Save your JSON.')}
+function update(){dirty=true;$('stats').textContent=p.cards.filter(c=>c.status==='approved').length+' / '+p.cards.length+t(' aprovados',' approved');$('msg').textContent=t('Alterações em memória. Salve o JSON.','Unsaved edits. Save your JSON.')}
 function btn(txt,fn){let b=el('button',txt);b.onclick=fn;return b}
-function copy(txt){navigator.clipboard.writeText(txt).then(()=>$('msg').textContent=t('Copiado','Copied')).catch(()=>prompt(t('Copie','Copy'),txt))}
+function copy(txt){if(!navigator.clipboard?.writeText){prompt(t('Copie','Copy'),txt);return}navigator.clipboard.writeText(txt).then(()=>$('msg').textContent=t('Copiado','Copied')).catch(()=>prompt(t('Copie','Copy'),txt))}
 function render(open){
 document.documentElement.lang=en?'en':'pt-BR'
 const labels=t('Roteiro|Estilo|Mapa|Personagens|Fichas|Cenários e objetos|Segmentos|Referências|Edição|Correções','Script|Style|Map|Cast|Sheets|Settings & objects|Segments|References|Edit|Corrections').split('|')
@@ -36,11 +36,11 @@ let states=t('A gerar|Gerado|Aprovado','Pending|Generated|Approved').split('|')
 let st=choose(statuses,states,c.status,v=>{c.status=v;if(v!=='pending')c.revised=false;update();render()});st.className='tag'+(c.revised?' warn':'');st.setAttribute('aria-label',t('Estado','Status'))
 let meta=el('div','','row');meta.append(st)
 if(c.revised)meta.append(el('span','● '+t('Revisado','Revised'),'tag warn'))
-if(tab==='refs')meta.append(btn('@'+c.name.replace(/^@/,''),()=>copy(c.name.replace(/^@/,''))))
+let aliasBtn;if(tab==='refs'){aliasBtn=btn('@'+c.name.replace(/^@/,''),()=>copy('@'+c.name.replace(/^@/,'')));meta.append(aliasBtn)}
 a.append(meta)
 if(c.preview&&/^data:image\/(png|jpeg|webp);base64,/.test(c.preview)){let im=el('img');im.src=c.preview;im.alt=c.name;a.append(im)}
 d.open=c===open;d.append(el('summary',t('Abrir e editar','View & edit')))
-function field(label,k,area=false){let l=el('label',label),b=el(area?'textarea':'input');b.value=c[k]||'';b.oninput=()=>{if(c.status!=='pending'){c.revised=true;c.status='pending';st.value='pending';st.className='tag warn'}c[k]=b.value;if(k==='name')title.textContent=c.name;update()};l.append(b);d.append(l)}
+function field(label,k,area=false){let l=el('label',label),b=el(area?'textarea':'input');b.value=c[k]||'';b.oninput=()=>{if(c.status!=='pending'){c.revised=true;c.status='pending';st.value='pending';st.className='tag warn'}c[k]=b.value;if(k==='name'){title.textContent=c.name;if(aliasBtn)aliasBtn.textContent='@'+c.name.replace(/^@/,'')}update()};l.append(b);d.append(l)}
 field(t('Título ou nome','Title or alias'),'name');field(t('Texto ou prompt','Text or prompt'),'text',true)
 if(tab==='refs'){
 field(t('Família de versões','Version family'),'family');field('URL · HTTPS','url');field('ID','id');field(t('Proporção','Ratio'),'ratio')
@@ -59,7 +59,7 @@ $('title').oninput=e=>{p.title=e.target.value;update()}
 $('add').onclick=()=>{let c={tab,name:tab==='refs'?'ref_'+(p.cards.length+1):t('Novo cartão','New card'),text:'',status:'pending'};p.cards.push(c);update();render(c)}
 $('save').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download='super-studios.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);dirty=false;$('msg').textContent=t('Exportação iniciada','Export started')}
 $('load').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let v=JSON.parse(await f.text());if(typeof v.title!=='string'||!Number.isInteger(v.stage)||v.stage<1||v.stage>7||!v.cards.every(c=>tabs.includes(c.tab)&&statuses.includes(c.status)&&typeof c.name==='string'&&typeof c.text==='string'))throw Error()
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let v=JSON.parse(await f.text());if(typeof v.title!=='string'||!Number.isInteger(v.stage)||v.stage<1||v.stage>7||!Array.isArray(v.cards)||!v.cards.every(c=>c&&typeof c==='object'&&(c.preview===undefined||typeof c.preview==='string')&&tabs.includes(c.tab)&&statuses.includes(c.status)&&typeof c.name==='string'&&typeof c.text==='string'))throw Error()
 if(dirty&&!confirm(t('Substituir alterações locais?','Replace unsaved edits?')))return
 p=v;dirty=false;tab=p.cards[0]?.tab||'script';$('msg').textContent='';render()}catch{$('msg').textContent=t('Projeto inválido','Invalid project')}finally{e.target.value=''}}
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}

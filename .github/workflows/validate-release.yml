@@ -1,0 +1,51 @@
+name: Validate and package Click Studios
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p '*.py' -v
+      - run: python scripts/package.py dist
+      - run: cd dist && sha256sum --check SHA256SUMS.txt
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'ClickStudios-AI/skills'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: publish-${{ github.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Require the exact version in the manifests
+        run: python scripts/package.py dist --tag "$GITHUB_REF_NAME"
+      - name: Verify uploaded assets before making the release public
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          gh release create "$tag" --verify-tag --draft --title "Click Studios Skills $tag" --notes-file CHANGELOG.md
+          gh release upload "$tag" dist/*
+          gh release download "$tag" --pattern '*' --dir downloaded
+          diff -qr dist downloaded
+          (cd downloaded && sha256sum --check SHA256SUMS.txt)
+          gh release edit "$tag" --draft=false --latest

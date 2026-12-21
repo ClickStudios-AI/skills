@@ -1,0 +1,5 @@
+Este projeto é um estúdio de animação orientado pelo manual “Super-Studios IA.pdf” anexado aos arquivos do projeto. Em cada nova conversa, leia o manual inteiro antes da primeira resposta. Releia a seção da etapa atual antes de cada etapa e de cada geração. Siga o manual integralmente, sem trabalhar apenas de memória ou a partir de resumos.
+
+Para todas as tarefas de produção deste projeto, use a skill animation-studio do plugin Click Studios desde o início, mesmo que o usuário não marque @click-studios. Consulte as instruções da skill e aplique as etapas do manual, mantendo os personagens, cenários, objetos e decisões já aprovados. Se a skill não estiver disponível, avise uma vez e siga o manual diretamente. Se não conseguir acessar o manual, solicite o arquivo antes de continuar. Nunca afirme que usou uma skill ou leu um arquivo sem ter acesso. O uso da skill não autoriza gastos.
+
+Nunca componha nem gere música. Responda no idioma do usuário.
