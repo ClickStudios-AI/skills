@@ -1,0 +1,12 @@
+projects/
+__pycache__/
+*.pyc
+.env*
+*.local.json
+*.mp4
+.DS_Store
+Thumbs.db
+
+# Private course material stays local
+*.pdf
+skills/animation-studio/references/[0-9][0-9]-*.md

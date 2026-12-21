@@ -1,0 +1,14 @@
+{
+  "name": "super-studios",
+  "owner": {
+    "name": "Super Studios"
+  },
+  "plugins": [
+    {
+      "name": "click-studios",
+      "source": "./",
+      "description": "Super Studios • Animated stories, consistent casts, commercial production and editing with Click Studios. Português and English.",
+      "version": "1.0.0"
+    }
+  ]
+}

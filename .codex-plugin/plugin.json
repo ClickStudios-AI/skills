@@ -1,0 +1,10 @@
+{
+  "name": "click-studios",
+  "version": "1.0.0",
+  "description": "Super Studios workflows for animated stories, consistent characters, social ads and post-production with Click Studios.",
+  "author": {
+    "name": "Super Studios"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
