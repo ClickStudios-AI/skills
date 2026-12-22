@@ -18,7 +18,7 @@ Takes the same video to another language, without losing the timing of the lines
    - Captions or text added in the edit: the Video editor swaps them. Nothing is generated.
    - Text drawn inside the picture (a sign, a letter, a screen): the Set creator redoes that image in the new language and only that scene is generated again. Covering it in the edit is only for text that hides nothing.
    - A character speaking: generate only that scene again, the same way the original was made, with the new line. The same opening image, or the same saved alias with a model that lists reference images in `list_models`: never both in one request.
-   - Narration recorded apart from the picture: generate the new voice with `generate_audio`, in the voice closest to the original that the catalog has. The picture is reused.
+   - Narration recorded apart from the picture: generate the new voice with `generate_audio`, in the voice closest to the original that the catalog has. The picture is reused: the Video editor lays the new voice over it with `"narration"` in its plan, and the music under it, and the new language usually runs longer or shorter, so the clips are placed again on the final video.
 6. **Hand over for the edit and the review.** The new scenes and voices, and the captions in the new language with their timings, go to the Video editor. The finished version goes to the Reviewer, which checks the new lines, captions and joins like those of any video. Deliver the translated post caption with it.
 7. **A work order from the Reviewer.** A caption or a line in the wrong language, or a translation that sounds wrong: change only that text or that line, keep the rest word for word, and say which scene the change knocks down.
 

@@ -15,7 +15,10 @@ The plan is a JSON file:
       "tighten_pauses": true,            speed through silences longer than 0.3 s inside a scene
       "volume": "ad",                    ad (-9 LUFS), social (-14 LUFS) or original (untouched)
       "scenes": [{"file": "scene1.mp4", "start": 0.0, "end": 4.8, "focus": [0.3, 0.5]}],
-      "captions": [{"start": 0.2, "end": 2.4, "text": "Is your coffee bitter?", "y": 0.25}]
+      "captions": [{"start": 0.2, "end": 2.4, "text": "Is your coffee bitter?", "y": 0.25}],
+      "narration": [{"file": "voice1.mp3", "at": 0.3, "start": 0.0, "end": 4.1, "speed": 1.0}],
+      "scene_sound": "duck",             duck (10 dB under the narration), keep or off
+      "music": [{"file": "track.mp3", "from": 0.0, "to": 12.0, "start": 8.0, "level": -6, "duck": 12}]
     }
 
 "start" and "end" of a scene are seconds inside its file. "speed" changes picture
@@ -28,7 +31,23 @@ where the middle of that one caption sits, as a fraction of the height counted
 from the top, to move it off a face. "keep_pauses": true on a scene leaves its
 silences as they are even with "tighten_pauses" on: a silent opening, where the
 quiet is the hook. Delivers the video with captions, the video
-without captions and an .srt file. Needs ffmpeg and ffprobe. Uses only the
+without captions and an .srt file.
+
+"narration" is optional: voice recorded or generated apart from the picture. "at" is the second of
+the final video where the clip starts; "start" and "end" cut it inside its own file; "speed" speeds up a
+slow AI voice and keeps its tone (picture untouched). Clips may not overlap. Every clip and the sound of
+the scenes are brought to one loudness before they are mixed. "scene_sound" says what happens to the
+sound of the scenes while the narration speaks: "duck" (the default with narration) lowers it 10 dB,
+"keep" leaves it, "off" mutes the scenes from start to end.
+
+"music" is optional: one track, or one block per mood, in order and without overlapping. "from" and "to"
+are seconds of the final video (the whole video when left out); "start" is the second of the track where
+it enters, to skip a long introduction. "level" is the music against the voice, in dB, where nobody speaks
+(-6 by default); "duck" is how many dB it drops under every line of the narration and of the scenes (12 by
+default), starting a quarter of a second before the voice and coming back after it. Music is added after
+the speed-up, so its tempo never changes. The voice is levelled to "volume" first and the music goes under
+it, so the music never ends up louder than the voice.
+Needs ffmpeg and ffprobe. Uses only the
 standard library of Python 3.9 or newer.
 """
 import argparse
@@ -80,6 +99,22 @@ EDGE = 0.05                       # silence this close to the start or the end o
 # Captions of a tall video stay inside what a 4:5 feed crop still shows, clear of the app buttons.
 CAPTION_TOP, CAPTION_BOTTOM = 0.17, 0.80
 PAUSE_FACTOR = 3.5                # a pause is sped up, never cut out: a cut makes hands and objects jump
+# Mixing narration and music. Every voice (the scenes and each narration clip) is brought to VOICE_REF before
+# mixing, so a clip generated quietly does not disappear under the scenes. The whole mix is levelled afterwards.
+VOICE_REF = -18.0
+MAX_GAIN = 30.0                   # never more than this to bring one source to VOICE_REF
+SCENE_SOUNDS = ('duck', 'keep', 'off')
+SCENE_UNDER = 10.0                # dB the sound of the scenes drops while the narration speaks ("duck")
+MUSIC_LEVEL = -6.0                # music against the voice where nobody speaks, in dB
+MUSIC_DUCK = 12.0                 # dB the music drops under the voice: 12 to 18 is the studio range
+LEVEL_RANGE, DUCK_RANGE = (-30.0, 6.0), (0.0, 30.0)
+DUCK_LEAD, DUCK_RELEASE = 0.25, 0.4
+# The music ducks under voice, not under the hum of the room: a stretch counts as voice when it is within
+# VOICE_DROP of the loudest moment. Generated scenes often carry room sound 25 to 35 dB under it.
+VOICE_DROP = 20.0   # the music starts going down before the voice and comes back after it
+MUSIC_FADE_IN, MUSIC_FADE_OUT = 0.05, 0.4
+NARRATION_FADE = 0.01, 0.03       # in and out of each narration clip, so it does not click
+CUT_TOLERANCE = 0.1               # a music change this close to a cut lands on the cut
 
 
 class PlanError(ValueError):
@@ -181,8 +216,10 @@ def focus(scene):
     return point
 
 
-def check(plan, probes, pauses=None):
-    """Return the list of warnings. Raise PlanError at the first problem that prevents assembling."""
+def check(plan, probes, pauses=None, sounds=None):
+    """Return the list of warnings. Raise PlanError at the first problem that prevents assembling.
+
+    `sounds` maps the files of the narration and of the music to what probe_sound found."""
     warnings = []
     width, height = size(plan.get('format', '9:16'))
     if plan.get('fit', 'cover') not in ('cover', 'contain'):
@@ -217,7 +254,7 @@ def check(plan, probes, pauses=None):
         if v > SPEED_WARNING:
             warnings.append('Scene %d is %d%% faster: listen for blurred words and rushed gestures.'
                             % (n, round((v - 1) * 100)))
-        if not probe['has_audio']:
+        if not probe['has_audio'] and not plan.get('narration') and not plan.get('music'):
             warnings.append('Scene %d has no sound: it went in silent.' % n)
         if abs(probe['width'] / probe['height'] - width / height) > 0.02:
             how = 'cropped at the edges' if plan.get('fit', 'cover') == 'cover' else 'with black bars'
@@ -252,7 +289,144 @@ def check(plan, probes, pauses=None):
         if len(wrap(cap['text'], per_line)) > MAX_LINES:
             warnings.append('Caption %d takes more than %d lines: split it in two captions.' % (n, MAX_LINES))
         previous = cap['end']
+    if sounds is not None:                                     # once the final length is known
+        warnings += check_narration(plan, sounds, total)
+        warnings += check_music(plan, sounds, total, cuts(plan, pauses))
     return warnings
+
+
+def narration(plan):
+    return plan.get('narration') or []
+
+
+def music(plan):
+    """The music blocks as a list: a single track may be written as one object."""
+    blocks = plan.get('music') or []
+    return [blocks] if isinstance(blocks, dict) else blocks
+
+
+def scene_sound(plan):
+    return plan.get('scene_sound', 'duck' if narration(plan) else 'keep')
+
+
+def _sound_file(item, sounds, what):
+    if not isinstance(item, dict):
+        raise PlanError('%s must be an object with "file".' % what)
+    found = sounds.get(item.get('file'))
+    if found is None:
+        raise PlanError('%s: file "%s" was not found.' % (what, item.get('file')))
+    if not found['has_audio']:
+        raise PlanError('%s: file "%s" has no sound.' % (what, item.get('file')))
+    return found
+
+
+def check_narration(plan, sounds, total):
+    """Check the narration clips and fill in their defaults. Returns warnings."""
+    clips = plan.get('narration')
+    if clips is None:
+        if 'scene_sound' in plan and plan['scene_sound'] not in SCENE_SOUNDS:
+            raise PlanError('"scene_sound" must be one of: %s.' % ', '.join(SCENE_SOUNDS))
+        return []
+    if not isinstance(clips, list):
+        raise PlanError('"narration" must be a list of clips, such as [{"file": "voice.mp3", "at": 0.3}].')
+    if scene_sound(plan) not in SCENE_SOUNDS:
+        raise PlanError('"scene_sound" must be one of: %s.' % ', '.join(SCENE_SOUNDS))
+    warnings, previous = [], 0.0
+    for n, clip in enumerate(clips, 1):
+        what = 'Narration %d' % n
+        found = _sound_file(clip, sounds, what)
+        number(clip.get('at'), '%s: "at"' % what)
+        clip.setdefault('start', 0.0)
+        clip.setdefault('end', found['duration'])
+        clip.setdefault('speed', 1.0)
+        number(clip['start'], '%s: "start"' % what)
+        number(clip['end'], '%s: "end"' % what)
+        if not 0 <= clip['start'] < clip['end']:
+            raise PlanError('%s: "start" must be smaller than "end".' % what)
+        if clip['end'] > found['duration'] + TOLERANCE:
+            raise PlanError('%s: "end" (%.2f s) is past the end of the file (%.2f s).'
+                            % (what, clip['end'], found['duration']))
+        clip['end'] = min(clip['end'], found['duration'])
+        v = clip['speed']
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not SPEED_MIN <= v <= SPEED_MAX:
+            raise PlanError('%s: "speed" must be a number from %.1f to %.1f.' % (what, SPEED_MIN, SPEED_MAX))
+        if v > SPEED_WARNING:
+            warnings.append('%s is %d%% faster: listen for blurred words.' % (what, round((v - 1) * 100)))
+        if clip['at'] < 0:
+            raise PlanError('%s: "at" must be 0 or more.' % what)
+        if clip['at'] < previous - 0.001:
+            raise PlanError('%s starts at %.2f s, before the previous clip ends (%.2f s). Two voices of the '
+                            'narration never speak at once: move "at" or cut the previous clip with "end".'
+                            % (what, clip['at'], previous))
+        finish = clip['at'] + (clip['end'] - clip['start']) / v
+        if finish > total + TOLERANCE:
+            raise PlanError('%s ends at %.2f s, after the end of the video (%.2f s). Cut it with "end", move it '
+                            'earlier or make the last scene longer.' % (what, finish, total))
+        previous = finish
+    return warnings
+
+
+def check_music(plan, sounds, total, cut_times):
+    """Check the music blocks and fill in their defaults. Returns warnings."""
+    if plan.get('music') is None:
+        return []
+    blocks = music(plan)
+    if not isinstance(blocks, list) or not blocks:
+        raise PlanError('"music" must be a track, such as {"file": "track.mp3"}, or a list of blocks.')
+    warnings, previous = [], 0.0
+    for n, block in enumerate(blocks, 1):
+        what = 'Music %d' % n
+        found = _sound_file(block, sounds, what)
+        # "from" and "to" left out follow the video, whose length changes when pauses are tightened:
+        # the values in use are kept apart, and the plan keeps what the person wrote.
+        block['_from'] = block.get('from', previous)
+        block['_to'] = block.get('to', total if n == len(blocks) else None)
+        if block['_to'] is None:
+            raise PlanError('%s: "to" is missing. Every block but the last says where it ends.' % what)
+        block.setdefault('start', 0.0)
+        block.setdefault('level', MUSIC_LEVEL)
+        block.setdefault('duck', MUSIC_DUCK)
+        for key in ('_from', '_to', 'start', 'level', 'duck'):
+            number(block[key], '%s: "%s"' % (what, key.strip('_')))
+        if not 0 <= block['_from'] < block['_to']:
+            raise PlanError('%s: "from" must be smaller than "to".' % what)
+        if block['_from'] < previous - 0.001:
+            raise PlanError('%s starts at %.2f s, before the previous block ends (%.2f s).'
+                            % (what, block['_from'], previous))
+        if block['_to'] > total + TOLERANCE:
+            raise PlanError('%s ends at %.2f s, after the end of the video (%.2f s).' % (what, block['_to'], total))
+        block['_to'] = min(block['_to'], total)
+        if not 0 <= block['start'] < found['duration']:
+            raise PlanError('%s: "start" must be a second inside the track (0 to %.2f).' % (what, found['duration']))
+        if not LEVEL_RANGE[0] <= block['level'] <= LEVEL_RANGE[1]:
+            raise PlanError('%s: "level" must be from %d to %d dB against the voice.' % ((what,) + LEVEL_RANGE))
+        if not DUCK_RANGE[0] <= block['duck'] <= DUCK_RANGE[1]:
+            raise PlanError('%s: "duck" must be from %d to %d dB.' % ((what,) + DUCK_RANGE))
+        if block['duck'] < 10:
+            warnings.append('%s drops only %d dB under the voice: listen that every word is clear.'
+                            % (what, block['duck']))
+        room = found['duration'] - block['start']
+        if room < block['_to'] - block['_from'] - 0.05:
+            warnings.append('%s: the track ends %.2f s into the video, %.2f s before the block. The rest of '
+                            'the block has no music: enter earlier in the track ("start") or end the block there.'
+                            % (what, block['_from'] + room, block['_to'] - block['_from'] - room))
+        for edge, key in ((block['_from'], 'from'), (block['_to'], 'to')):
+            if 0.05 < edge < total - 0.05 and cut_times and min(abs(edge - c) for c in cut_times) > CUT_TOLERANCE:
+                near = min(cut_times, key=lambda c: abs(edge - c))
+                warnings.append('%s: "%s" at %.2f s is not on a cut. A change of music lands on a picture cut: '
+                                'the nearest is at %.2f s.' % (what, key, edge, near))
+        previous = block['_to']
+    return warnings
+
+
+def cuts(plan, pauses=None):
+    """Seconds of the final video where one scene gives way to the next."""
+    times, count, parts = [], 0, pieces(plan, pauses)
+    for i, piece in enumerate(parts[:-1]):
+        count += frames(piece)
+        if parts[i + 1]['scene'] != piece['scene']:
+            times.append(count / FPS)
+    return times
 
 
 def _clock(seconds, separator):
@@ -396,20 +570,37 @@ def probe(file):
                 has_audio=any(s.get('codec_type') == 'audio' for s in data['streams']))
 
 
+def probe_sound(file):
+    """Duration and whether it has sound, for a narration clip or a music track. None when missing."""
+    if not Path(file).is_file():
+        return None
+    r = subprocess.run(['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams',
+                        str(file)], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    data = json.loads(r.stdout)
+    try:
+        duration = float(data['format']['duration'])
+    except (KeyError, ValueError):
+        return None
+    return dict(duration=duration, has_audio=any(s.get('codec_type') == 'audio' for s in data.get('streams', [])))
+
+
 def has_filter(name):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-filters'], capture_output=True, text=True)
     return any(line.split()[1:2] == [name] for line in r.stdout.splitlines())
 
 
-def silences(file, start, end):
-    """Every silence inside start..end, as (start, end) in seconds counted from `start`."""
+def silences(file, start, end, drop=PAUSE_DROP):
+    """Every stretch more than `drop` dB under the loudest moment inside start..end, as (start, end) in
+    seconds counted from `start`."""
     span = ['-ss', '%.3f' % start, '-t', '%.3f' % (end - start), '-i', str(file), '-vn']
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats'] + span + ['-af', 'volumedetect', '-f', 'null', '-'],
                        capture_output=True, text=True)
     peak = re.search(r'max_volume: (-?[\d.]+) dB', r.stderr)
     if not peak or float(peak.group(1)) < -60:
         return []
-    noise = float(peak.group(1)) - PAUSE_DROP
+    noise = float(peak.group(1)) - drop
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats'] + span + [
         '-af', 'silencedetect=noise=%.1fdB:d=%.2f' % (noise, EDGE), '-f', 'null', '-'],
         capture_output=True, text=True)
@@ -462,9 +653,11 @@ def join_notes(plan, edges):
     return notes
 
 
-def measure(file):
-    """Integrated loudness in LUFS and true peak in dBTP of a finished file. None when it is silent."""
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(file), '-vn',
+def measure(file, start=None, duration=None):
+    """Integrated loudness in LUFS and true peak in dBTP of a file, or of `duration` seconds of it from
+    `start`. None when it is silent."""
+    span = [] if start is None else ['-ss', '%.3f' % start, '-t', '%.3f' % duration]
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats'] + span + ['-i', str(file), '-vn',
                         '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True)
     summary = r.stderr[r.stderr.rfind('Summary:'):]
     loud = re.search(r'I:\s+(-?[\d.]+) LUFS', summary)
@@ -474,13 +667,143 @@ def measure(file):
     return float(loud.group(1)), float(peak.group(1))
 
 
-def level(source, sound, target):
-    """Write `sound` (AAC) from the sound of `source`, at `target` LUFS with the peak under the ceiling.
+def voiced(found, length):
+    """The stretches with sound between the silences `found`, as (start, end) within 0..length."""
+    out, cursor = [], 0.0
+    for begin, finish in sorted(found):
+        if begin - cursor > 0.05:
+            out.append((round(cursor, 3), round(begin, 3)))
+        cursor = max(cursor, finish)
+    if length - cursor > 0.05:
+        out.append((round(cursor, 3), round(length, 3)))
+    return out
+
+
+def speech(file, start, end):
+    """Stretches with voice inside start..end, counted from `start`: within VOICE_DROP of the loudest moment.
+    Nothing when the whole stretch is silent."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-ss', '%.3f' % start, '-t', '%.3f' % (end - start),
+                        '-i', str(file), '-vn', '-af', 'volumedetect', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    peak = re.search(r'max_volume: (-?[\d.]+) dB', r.stderr)
+    if not peak or float(peak.group(1)) < -60:
+        return []
+    return voiced(silences(file, start, end, VOICE_DROP), end - start)
+
+
+def joined(spans, gap=DUCK_LEAD + DUCK_RELEASE):
+    """Spans in order, with the ones closer than `gap` joined: between two close lines the music stays down,
+    and the ramps of two spans never overlap."""
+    out = []
+    for begin, finish in sorted(spans):
+        if out and begin - out[-1][1] < gap:
+            out[-1] = (out[-1][0], max(out[-1][1], finish))
+        else:
+            out.append((begin, finish))
+    return out
+
+
+def ducking(spans, depth):
+    """ffmpeg volume expression (evaluated per frame, t in seconds of the final video) that lowers a sound
+    `depth` dB under every span: going down over DUCK_LEAD before it, back up over DUCK_RELEASE after it."""
+    spans = joined(spans)
+    if not spans or depth <= 0:
+        return None
+    terms = '+'.join('clip(min((t-%.3f)/%.3f,(%.3f-t)/%.3f),0,1)' % (begin - DUCK_LEAD, DUCK_LEAD,
+                                                                      finish + DUCK_RELEASE, DUCK_RELEASE)
+                     for begin, finish in spans)
+    return "volume='pow(10,-%.2f*(%s)/20)':eval=frame" % (depth, terms)
+
+
+def gain_to(loudness, target):
+    """dB that bring a source to `target`, kept within MAX_GAIN. Nothing to do for a silent source."""
+    return 0.0 if loudness is None else max(-MAX_GAIN, min(MAX_GAIN, target - loudness[0]))
+
+
+def _run_mix(args, filters, labels, samples, output):
+    filters.append('%samix=inputs=%d:normalize=0:duration=first,atrim=end_sample=%d[mix]'
+                   % (''.join(labels), len(labels), samples))
+    r = subprocess.run(args + ['-filter_complex', ';'.join(filters), '-map', '[mix]', '-c:a', 'pcm_f32le',
+                               str(output)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise PlanError('ffmpeg failed while mixing the narration and the music:\n%s' % r.stderr.strip()[-800:])
+
+
+def _silence(samples):
+    return 'anullsrc=r=%d:cl=stereo,atrim=end_sample=%d[base]' % (AUDIO_HZ, samples)
+
+
+def voice_bed(plan, raw, output, total, scenes_heard):
+    """Lay the narration over the joined sound of the scenes, into `output` (WAV, not levelled).
+
+    Returns the stretches of voice, in seconds of the final video, that the music ducks under."""
+    samples = round(total * FPS) * SAMPLES_PER_FRAME
+    args = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(raw)]
+    filters, labels, said = [_silence(samples)], ['[base]'], []
+    for n, clip in enumerate(narration(plan)):
+        args += ['-i', str(clip['file'])]
+        cut = clip['end'] - clip['start']
+        length = cut / clip['speed']
+        gain = gain_to(measure(clip['file'], clip['start'], cut), VOICE_REF)
+        filters.append('[%d:a]atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS%s,aresample=%d,'
+                       'aformat=channel_layouts=stereo,volume=%.2fdB,afade=t=in:d=%.3f,afade=t=out:st=%.3f:d=%.3f,'
+                       'adelay=delays=%d:all=1[n%d]'
+                       % (n + 1, clip['start'], clip['end'], _tempo(clip['speed']), AUDIO_HZ, gain, NARRATION_FADE[0],
+                          max(0.0, length - NARRATION_FADE[1]), NARRATION_FADE[1], round(clip['at'] * 1000), n))
+        labels.append('[n%d]' % n)
+        said += [(clip['at'] + a / clip['speed'], clip['at'] + b / clip['speed'])
+                 for a, b in speech(clip['file'], clip['start'], clip['end'])]
+    voices = list(said)
+    mode = scene_sound(plan)
+    if scenes_heard and mode != 'off':
+        # The scenes are brought to the loudness of the narration, so neither buries the other.
+        chain = '[0:a]aformat=channel_layouts=stereo,volume=%.2fdB' % gain_to(measure(raw), VOICE_REF)
+        under = ducking(said, SCENE_UNDER) if mode == 'duck' else None
+        if under:
+            chain += ',' + under
+        filters.append(chain + '[scenes]')
+        labels.append('[scenes]')
+        voices += speech(raw, 0.0, total)
+    _run_mix(args, filters, labels, samples, output)
+    return joined(voices)
+
+
+def add_music(plan, voice, output, total, voices):
+    """Lay the music blocks under `voice` (the levelled voice), ducked under `voices`, into `output` (WAV).
+
+    The music is set against the loudness the voice really has, after levelling."""
+    samples = round(total * FPS) * SAMPLES_PER_FRAME
+    heard = measure(voice)
+    reference = heard[0] if heard else VOICE_REF
+    args = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(voice)]
+    filters, labels = [_silence(samples), '[0:a]aformat=channel_layouts=stereo[voice]'], ['[base]', '[voice]']
+    for n, block in enumerate(music(plan)):
+        args += ['-i', str(block['file'])]
+        length = block['_to'] - block['_from']
+        found = measure(block['file'], block['start'], length)
+        chain = ('[%d:a]atrim=start=%.3f:duration=%.3f,asetpts=PTS-STARTPTS,aresample=%d,aformat=channel_layouts=stereo,'
+                 'volume=%.2fdB,afade=t=in:d=%.3f,afade=t=out:st=%.3f:d=%.3f,adelay=delays=%d:all=1'
+                 % (n + 1, block['start'], length, AUDIO_HZ, gain_to(found, reference + block['level']),
+                    MUSIC_FADE_IN, max(0.0, length - MUSIC_FADE_OUT), MUSIC_FADE_OUT, round(block['_from'] * 1000)))
+        under = ducking(voices, block['duck'])
+        if under:
+            chain += ',' + under
+        filters.append(chain + '[m%d]' % n)
+        labels.append('[m%d]' % n)
+    _run_mix(args, filters, labels, samples, output)
+
+
+def level(source, sound, target, compress=True, codec='aac'):
+    """Write `sound` (AAC, or WAV with codec "wav") from the sound of `source`, at `target` LUFS with the
+    peak under the ceiling. Without `compress`, only the gain and the limiter: for a mix whose voice was
+    already levelled, so that the voice is not squeezed a second time under the music.
 
     The peak is measured in the encoded file, because the encoder raises it. Returns (LUFS, dBTP) or None.
     When the target cannot be reached, the closest try with the peak under the ceiling is the one delivered:
     past a point more gain only raises the room and the breaths, and the search stops there."""
     encode = ['-c:a', 'aac', '-b:a', '192k', '-aac_pns', '0']   # the noise substitution tool can add a click
+    if codec == 'wav':
+        encode = ['-c:a', 'pcm_f32le']
     base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(source), '-vn']
     start = measure(source)
     if target is None or start is None:
@@ -489,8 +812,8 @@ def level(source, sound, target):
 
     def attempt(gain, ceiling):
         # A light compressor makes the voice full and even; the limiter holds the peaks while the gain goes up.
-        chain = ('acompressor=threshold=-18dB:ratio=3:attack=3:release=80,volume=%.2fdB,'
-                 'alimiter=limit=%.4f:attack=4:release=60:level=disabled' % (gain, 10 ** (ceiling / 20)))
+        chain = ('acompressor=threshold=-18dB:ratio=3:attack=3:release=80,' if compress else '') + (
+            'volume=%.2fdB,alimiter=limit=%.4f:attack=4:release=60:level=disabled' % (gain, 10 ** (ceiling / 20)))
         subprocess.run(base + ['-af', chain] + encode + [str(sound)], check=True)
         return measure(sound)
 
@@ -547,6 +870,10 @@ def assemble(plan_file, only_check=False):
     for scene in plan.get('scenes') or []:
         scene['file'] = str((folder / str(scene.get('file', ''))).resolve())
     probes = {s['file']: probe(s['file']) for s in plan.get('scenes') or []}
+    for item in narration(plan) + music(plan):
+        if isinstance(item, dict):
+            item['file'] = str((folder / str(item.get('file', ''))).resolve())
+    sounds = {i['file']: probe_sound(i['file']) for i in narration(plan) + music(plan) if isinstance(i, dict)}
     warnings = check(plan, probes)
     output = folder / str(plan.get('output', 'final-video.mp4'))
     for n, scene in enumerate(plan['scenes'], 1):
@@ -567,7 +894,8 @@ def assemble(plan_file, only_check=False):
             warnings.append('%d pause(s) longer than %.1f s inside the scenes. Set "tighten_pauses" to speed '
                             'through them.' % (len(found), PAUSE_MIN))
         pauses = {}
-    check(plan, probes, pauses)                                # captions must fit the tightened video too
+    # Captions, narration and music are checked against the final video, after the pauses are tightened.
+    warnings += [w for w in check(plan, probes, pauses, sounds) if w not in warnings]
     captions = plan.get('captions') or []
     total = total_duration(plan, pauses)
     untouched = sum(s['end'] - s['start'] for s in plan['scenes'])
@@ -575,23 +903,61 @@ def assemble(plan_file, only_check=False):
                   pauses=found)
     if abs(untouched - total) > 0.02:
         report['duration_before'] = round(untouched, 2)
+    if narration(plan):
+        report['narration'] = [dict(at=c['at'], ends=round(c['at'] + (c['end'] - c['start']) / c['speed'], 2))
+                               for c in narration(plan)]
+        report['scene_sound'] = scene_sound(plan)
+    if music(plan):
+        report['music'] = [dict(start=round(b['_from'], 2), end=round(b['_to'], 2), level=b['level'], duck=b['duck'])
+                           for b in music(plan)]
     if only_check:
         return report
     clean = output.with_name(output.stem + '-no-captions' + output.suffix) if captions else output
     raw, sound = folder / '_joined.mkv', folder / '_sound.m4a'
+    bed, voice, mixed = folder / '_voice.wav', folder / '_voice-levelled.wav', folder / '_mix.wav'
     try:
         r = subprocess.run(command(plan, probes, raw, pauses=pauses), cwd=folder, capture_output=True, text=True)
         if r.returncode != 0:
             raise PlanError('ffmpeg failed while joining the scenes:\n%s' % r.stderr.strip()[-800:])
         target = VOLUMES[plan.get('volume', 'ad')]
-        loud = level(raw, sound, target)
+        if narration(plan) or music(plan):
+            # The voice (scenes and narration) is levelled first, then the music goes under it and only the
+            # peaks are held: levelled together, the limiter squeezes the voice and leaves the music above it.
+            heard = any(probes[s['file']]['has_audio'] for s in plan['scenes'])
+            voices = voice_bed(plan, raw, bed, total, heard)
+            report['voice_stretches'] = len(voices)
+            if music(plan):
+                # Music in the gaps between lines lowers the measured loudness of the whole, so the voice is
+                # aimed a little higher once, by what the music took away.
+                aim, got = target, None
+                for _ in range(2):
+                    if aim is not None and measure(bed) is not None:
+                        level(bed, voice, aim, codec='wav')
+                    else:
+                        shutil.copy(bed, voice)
+                    add_music(plan, voice, mixed, total, voices)
+                    got = measure(mixed)
+                    if aim is None or got is None or abs(got[0] - target) <= LOUDNESS_TOLERANCE / 2:
+                        break
+                    aim += target - got[0]
+                # Only the peaks are held now: more gain on the whole would raise the music and not the voice.
+                loud = level(mixed, sound, got[0] if got and target is not None else None, compress=False)
+            else:
+                loud = level(bed, sound, target)
+        else:
+            loud = level(raw, sound, target)
         if loud is None:
             warnings.append('The video has no sound to level.')
         else:
             report['loudness'] = dict(lufs=round(loud[0], 1), true_peak=round(loud[1], 1))
             if target is not None and abs(loud[0] - target) > LOUDNESS_TOLERANCE:
-                warnings.append('Loudness ended at %.1f LUFS, not at %.0f: past that, more volume only raised '
-                                'the background and the breaths. Listen before delivering.' % (loud[0], target))
+                if music(plan):
+                    warnings.append('Loudness ended at %.1f LUFS, not at %.0f: the voice is as loud as it gets, '
+                                    'and more volume on the whole would only bring the music up over it. Listen '
+                                    'before delivering.' % (loud[0], target))
+                else:
+                    warnings.append('Loudness ended at %.1f LUFS, not at %.0f: past that, more volume only raised '
+                                    'the background and the breaths. Listen before delivering.' % (loud[0], target))
             if loud[1] > PEAK_CEILING + 0.05:
                 warnings.append('The peak is at %.1f dBTP, above %.0f. Listen for distortion.'
                                 % (loud[1], PEAK_CEILING))
@@ -622,7 +988,7 @@ def assemble(plan_file, only_check=False):
                                 'Do not deliver this file.' % (target_file.name, total))
             report['files'].append(str(target_file))
     finally:
-        for leftover in (raw, sound, folder / '_captions.ass'):
+        for leftover in (raw, sound, bed, voice, mixed, folder / '_captions.ass'):
             leftover.unlink(missing_ok=True)
     return report
 
