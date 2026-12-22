@@ -94,8 +94,8 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Video editor
 
-- **Does:** Joins the approved scenes in order, trims, speeds up slow AI speech, tightens pauses, levels the volume, adds captions and on-screen text and exports for each network.
-- **Bring:** The scene files in order, and the words of the captions if you have them.
+- **Does:** Joins the approved scenes in order, trims, speeds up slow AI speech, tightens pauses, lays a narration recorded apart and your music under the voice, levels the volume, adds captions and on-screen text and exports for each network.
+- **Bring:** The scene files in order, the words of the captions if you have them, and the narration and the music track when there are any.
 - **You get:** The video with captions, the video without captions and the caption file. Where the assistant cannot run programs on files, an assembly map to follow in a phone editing app.
 - **Credits:** None.
 - **Say:** "Join these three scenes in order, vertical, with yellow captions. The speech is slow: speed it up."
@@ -231,7 +231,7 @@ The order protects the credits. A video without an approved character comes out 
 - It copies a format, never another person's words, face, voice, brand or music.
 - It does not imitate a real person without permission, and it does not invent a testimonial, number, price or result.
 - It does not hide that a realistic video was made with AI: it reminds you to turn on the network's AI label.
-- It does not create music. Music enters in the edit, and only music you have the right to use.
+- It does not create music. You bring the track, the Video editor lays it under the voice, and only music you have the right to use.
 - It does not trust text drawn by the generator. A price, a phone number or a name on screen is added in the edit, where it always comes out right.
 
 ## If something goes wrong
@@ -254,6 +254,7 @@ Version 2.5.0.
 
 - New: Start here, this guide. Ask "what can you do?" or "show me the guide" at any time.
 - The Opening creator has a sixth kind of opening: two or three silent seconds of someone at work, for people who scroll with the sound off.
+- The Video editor lays a narration recorded apart and your music under the voice, and lowers the music while someone speaks.
 - The Director keeps mouths closed while a narrator speaks, fixes each person's seat at a shared table and stops a saved character from showing up on a screen inside the scene.
 - The Scriptwriter gives the good work a scene of its own, and warns about pictures of easy money in a paid ad.
 - The Character creator sets how animated a character looks by its height in heads, and keeps a cap, glasses or a bag in every view of the sheet.
