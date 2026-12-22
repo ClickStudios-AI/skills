@@ -66,6 +66,8 @@ Read [layout, text and seams](references/layout-and-seams.md) before placing any
 
 **Standard caption.** Yellow, bold, sans serif, with a thin black outline, no box behind. At about two thirds of the height of the screen, counted from the top, away from the app's buttons. Letters near 3% of the height of the frame (about 56 px at 1080 by 1920), a line at most 60% of the width. One short sentence at a time, entering and leaving with the speech. It never covers a face, a mouth or text: if it does, move only that caption. The caption uses the correct spelling, even when the line was written by sound for the voice to get it right.
 
+**A silent opening** keeps its own sound and gets no caption: there is nothing to caption, and a word on screen would spoil the quiet. Make it its own scene with `"keep_pauses": true` and speed 1.0, so `"tighten_pauses": true` does not run through the quiet between two cuts of the knife, and keep its length (2 to 3 seconds): it is the hook, not dead time. Tell the Reviewer how long it lasts.
+
 **Music and speech.** When someone speaks, the music drops 12 to 18 dB, starting a little before the speech and coming back right after. Speech is always the loudest sound. In stretches of action only, the music rises and carries the emotion.
 
 **The music changes when the emotion changes.** Not at every scene. Before assembling, write the map: the mood blocks of the video, from start to finish, and one track per block. The change lands on a picture cut, preferably on the strong beat of the new track, and the one leaving ends at the end of a musical phrase. Changing all the time makes the video nervous. A single track for the whole video kills the turn.

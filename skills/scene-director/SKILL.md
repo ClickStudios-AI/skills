@@ -61,6 +61,8 @@ An alias only works in one place: a video request made from references.
 
 **Objects and people.** Say how many objects there are and which hand holds each, in every take. The object that will be used already appears before. Extras are described one by one, four to six, each doing something, all in the same style as the video. A full place is really full, with a number.
 
+**A silent opening.** When the script opens with a scene nobody speaks in, write it as its own shot of 2 to 3 seconds: the person busy with the task, eyes down on their hands, mouth closed, "no dialogue" in the request and the sound of the action named (knife on a wooden board, oil sizzling). Without that the model often makes the person look at the camera and talk.
+
 **Sound.** Ask for the scene without music, only lines, sounds of the place and effects. Music enters in the edit. A scene with background music gets in the way of the assembly.
 
 **If the generator refuses.** First ask whether the refusal is right: a real person's face or voice, a child in a risky situation, real violence or another company's brand are refused on purpose, and the answer is to change the scene, never to find words that pass. When the scene is harmless, the filter tripped on a word: swap shout for "voice at full volume", fury for "exasperated", punch for "slaps an open hand on the table". Do not write a list of forbidden violence. Reword once; if it is refused again, tell the person and propose another scene.

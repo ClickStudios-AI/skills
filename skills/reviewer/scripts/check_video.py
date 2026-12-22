@@ -14,6 +14,8 @@ Usage:
     --sheets DIR      folder for the picture sheets (one frame a second, every cut, and the seams)
     --zoom T:x,y,w,h  enlarge one part of the picture from 0.5 s before to 0.5 s after second T;
                       x, y, w and h are fractions of the frame, such as 6.0:0.55,0.2,0.3,0.3 for an earring
+    --silent-opening S  the first S seconds are a planned silent opening (nobody talking, only the
+                      sound of the action): a quiet moment inside them is not sent back as a pause
     --before OLD      the version before the fix: says which seconds of the picture changed and writes
                       a sheet with the old version on top and the new one below. When the fix changed
                       the length, the frames are matched from the start and from the end
@@ -38,6 +40,7 @@ import unicodedata
 from pathlib import Path
 
 HOP = 0.01                    # the sound is measured in steps of 10 ms
+SILENT_OPENING_MAX = 3.0      # a silent opening longer than this reads as a still stretch
 PAUSE_MAX = 0.3               # a silence longer than this inside the speech is paid time with nothing in it
 SILENT_STRETCH = 0.7          # no stretch of a story stays this long with nothing but the background
 DEAD_SILENCE = -70.0          # under this level there is no room and no music, only digital silence
@@ -431,7 +434,7 @@ EDITOR, DIRECTOR = 'video-editor', 'scene-director'
 
 
 def review(video, do_transcribe=False, model='medium', language=None, script=None, seams=(), sheet_folder=None,
-           zooms=(), before=None):
+           zooms=(), before=None, silent_opening=0.0):
     info = probe(video)
     if info is None:
         raise ValueError('Could not open "%s" as a video.' % video)
@@ -451,6 +454,9 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
     if abs(info.get('picture_minus_sound', 0.0)) > SYNC:
         problems.append('Picture and sound end %.2f s apart.' % abs(info['picture_minus_sound']))
         send(info['duration'], EDITOR, 'Export again so that picture and sound end on the same frame.')
+    if silent_opening > SILENT_OPENING_MAX:
+        look.append('The silent opening lasts %.1f s. Past about %.0f s it stops being a hook and reads as a '
+                    'still stretch: check that the first line comes in by then.' % (silent_opening, SILENT_OPENING_MAX))
     words = None
     if info['has_audio']:
         db = levels(video)
@@ -472,6 +478,8 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
                                          'background noise all the way through), so a pause in the speech '
                                          'cannot be measured. Listen for them.')
         for p in sound['pauses']:
+            if p['at'] + p['seconds'] <= silent_opening + 0.05:
+                continue                    # the planned silent opening: its quiet is the hook
             kind = 'Pause of'
             if p['seconds'] > SILENT_STRETCH:   # say what is really there: dead silence, or the room or music going on
                 kind = 'No sound at all for' if p['level_db'] < DEAD_SILENCE else 'Nothing but background sound for'
@@ -589,6 +597,7 @@ def main(argv=None):
     cli.add_argument('--sheets')
     cli.add_argument('--zoom', action='append', default=[])
     cli.add_argument('--before')
+    cli.add_argument('--silent-opening', type=float, default=0.0)
     args = cli.parse_args(argv)
     for program in ('ffmpeg', 'ffprobe'):
         if not shutil.which(program):
@@ -597,7 +606,7 @@ def main(argv=None):
     try:
         script = Path(args.script).read_text(encoding='utf8') if args.script else None
         report = review(args.video, args.transcribe, args.model, args.language, script, args.seams, args.sheets,
-                        args.zoom, args.before)
+                        args.zoom, args.before, args.silent_opening)
     except (OSError, ValueError) as error:
         print('ERROR: %s' % error, file=sys.stderr)
         return 1
