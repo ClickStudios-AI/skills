@@ -10,6 +10,7 @@ SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-dir
 RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend','carousel','ad-image'}
 GUIDES={'start-here'}
 ALL=SPECIALISTS|RECIPES|GUIDES
+STEP_CHECKED={'character-creator'}
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
 
 class TestStudio(unittest.TestCase):
@@ -105,6 +106,22 @@ class TestStudio(unittest.TestCase):
             self.assertIn('| '+name+' |',manual,name+' is missing from "Which one for what"')
         self.assertIn('\nVersion '+read('plugin.json')['version']+'.\n',manual,
             'Update "This version" in skills/start-here/references/manual.md')
+    def test_every_step_has_a_check(self):
+        """In a skill with step checks, every numbered step of "How to run it" ends with a **Check:** the assistant runs before moving on."""
+        for name in STEP_CHECKED:
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            section=s.split('## How to run it\n',1)[1].split('\n## ',1)[0]
+            steps=re.split(r'^\d+\. ',section,flags=re.M)[1:]
+            self.assertGreaterEqual(len(steps),3,name)
+            for i,step in enumerate(steps,1):
+                self.assertIn('**Check:** ',step,(name,'step '+str(i)))
+    def test_character_creator_fights_the_ai_face(self):
+        """The first round asks for one exaggeration and one attitude, tests for the AI face before showing, and never asks for a neutral main image."""
+        s=(ROOT/'skills/character-creator/SKILL.md').read_text(encoding='utf8')
+        steps=s.split('## How to run it\n',1)[1].split('\n## ',1)[0]
+        for part in ('one exaggeration','one attitude','AI face test','before showing','two or three different options'):
+            self.assertIn(part,steps,part)
+        self.assertNotIn('Neutral expression',s)
     def test_links(self):
         for p in ROOT.rglob('*.md'):
             if '.git' in p.parts:continue

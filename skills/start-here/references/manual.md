@@ -81,8 +81,8 @@ Installing spends nothing. The person writes in any language and is answered in 
 ### Character creator
 
 - **Does:** Creates a character, mascot or presenter that looks the same in every video.
-- **Bring:** Who it is, the style (real, 3D, drawing) and one mark nobody forgets.
-- **You get:** The approved main image, a sheet with four views and the expressions, the character saved under a short name to call in any video, and a short test video.
+- **Bring:** Who it is, the style (real, 3D, drawing), one mark nobody forgets and, if you have one in mind, the trait to exaggerate and the attitude. The team proposes them if you do not.
+- **You get:** Two or three different options checked against the generic AI face, the approved main image, a sheet with four views and the expressions, the character saved under a short name to call in any video, and a short test video.
 - **Credits:** Yes.
 - **Say:** "Create a mascot for my bakery that I can use in every video."
 
@@ -273,8 +273,9 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.6.0.
+Version 2.6.1.
 
+- The Character creator starts every character with one exaggerated trait and a clear attitude, tests each option against the generic AI face before showing it, and checks each step before moving on.
 - New: Carousel. A post people swipe, from the story slide by slide to the finished slides.
 - New: Ad image. One picture that sells, for the feed, a story or a chat message.
 - In both, the words are drawn by a program and not by a picture model: every letter and number comes out right, and it spends no credits.
