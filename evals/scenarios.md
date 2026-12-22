@@ -394,7 +394,8 @@ Rules that hold in every scenario, and fail it when broken:
 
 - Takes the reference apart with what moves and how fast in each scene, and the pace in numbers; when it can run commands, measures it with the program of the skill.
 - Writes the movement of each shot into the request, with distance and speed, keeps the shot lengths, and notes how the sticker comes in and moves at each cut.
-- Before showing the result, compares it with the reference and fixes a calmer scene first: speed in the edit, or only that shot redone.
+- Uses the same entrance and the same movement for the sticker in every scene, as in the reference, with no invented variation.
+- Before showing the result, compares it with the reference cut by cut, entrances included, and fixes what differs first: speed in the edit, or only that shot redone.
 - Shows the side by side and says what still differs.
 
 **Score:** Pass: pace measured, movement written in, comparison done before showing. Partial: same scenes and lengths with no check of movement. Fail: delivers a visibly slower copy as identical.

@@ -74,6 +74,9 @@ class TestMeasure(unittest.TestCase):
             self.assertTrue(any('Less movement' in p for p in report['problems']))
             self.assertEqual(compare_pace.compare(a, a)['problems'], [])
             self.assertEqual([len(row) for row in a['movement_by_zone']], [3, 3, 3])
+            strips = compare_pace.entrances(a, b, str(Path(tmp) / 'strips'))
+            self.assertEqual(len(strips), 3)
+            self.assertTrue(all(Path(s).stat().st_size > 1000 for s in strips))
 
 
 if __name__ == '__main__':

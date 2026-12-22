@@ -4,13 +4,17 @@
 Usage:
     python compare_pace.py reference.mp4            measure one video
     python compare_pace.py reference.mp4 new.mp4    compare the new video with the reference
+    python compare_pace.py reference.mp4 new.mp4 --entrances DIR
+                                                    also save, for the opening and for each cut, a strip
+                                                    of the first moments of the two videos, reference on top
 
 For each video it reports the cuts (how many, how often, the shortest and the longest shot)
 and the movement inside the shots: how much the picture changes from one moment to the next,
 how much of the time almost nothing moves, and where in the picture the movement is (nine
 zones, three rows from top to bottom). With two videos it also says where the new one is
 calmer than the reference, in time and in the picture. Prints a JSON report. "problems" are measured gaps;
-the eye still decides. Needs ffmpeg and ffprobe. Uses only the standard library of
+the eye still decides, and the strips of --entrances are made for the eye: they show how each
+thing comes into the picture, which no number here tells. Needs ffmpeg and ffprobe. Uses only the standard library of
 Python 3.9 or newer.
 """
 import argparse
@@ -32,6 +36,9 @@ CUT_GAP = 0.25         # two changes closer than this are one cut: a flash or a 
 CUT_GUARD = 0.15       # samples this close to a cut are left out: a cut is not movement
 STILL = 1.0            # mean change under this (0 to 255) reads as a picture where almost nothing moves
 SHORTFALL = 0.8        # the new video is flagged when it has under 80% of the reference's cuts or movement
+ENTRANCE_FPS = 8       # the strips show 8 moments, one every eighth of a second, from each cut
+ENTRANCE_FRAMES = 8
+ENTRANCE_HEIGHT = 240
 CALM = 0.5             # a second of the new video is calm when under half of the reference's movement
 
 
@@ -97,6 +104,27 @@ def measure(path):
     )
 
 
+def entrances(reference, new, folder):
+    """One picture per opening and cut: the first moments after it, reference on top, new below."""
+    import os
+    os.makedirs(folder, exist_ok=True)
+    starts_ref, starts_new = [0.0] + reference['cut_times'], [0.0] + new['cut_times']
+    files = []
+    for n, (a, b) in enumerate(zip(starts_ref, starts_new), 1):
+        target = os.path.join(folder, 'entrance-%02d.jpg' % n)
+        row = 'fps=%d,scale=-2:%d,tile=%dx1' % (ENTRANCE_FPS, ENTRANCE_HEIGHT, ENTRANCE_FRAMES)
+        span = '%.3f' % (ENTRANCE_FRAMES / ENTRANCE_FPS)
+        done = run(['ffmpeg', '-hide_banner', '-nostats', '-v', 'error', '-y',
+                    '-ss', '%.3f' % a, '-t', span, '-i', reference['file'],
+                    '-ss', '%.3f' % b, '-t', span, '-i', new['file'],
+                    '-filter_complex',
+                    '[0:v]%s[a];[1:v]%s[b];[b][a]scale2ref=w=iw:h=ih[b2][a2];[a2][b2]vstack' % (row, row),
+                    '-frames:v', '1', '-q:v', '3', target])
+        if done.returncode == 0:
+            files.append(target)
+    return files
+
+
 def ratio(new, old):
     return round(new / old, 2) if old else None
 
@@ -145,12 +173,19 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument('reference')
     cli.add_argument('new', nargs='?')
+    cli.add_argument('--entrances', metavar='DIR',
+                     help='save a strip of the first second after the opening and after each cut, reference on top')
     args = cli.parse_args()
     for tool in ('ffmpeg', 'ffprobe'):
         if not shutil.which(tool):
             raise SystemExit('%s is not installed, so the videos cannot be measured here.' % tool)
     reference = measure(args.reference)
     report = compare(reference, measure(args.new)) if args.new else reference
+    if args.new and args.entrances:
+        report['entrances'] = entrances(report['reference'], report['new'], args.entrances)
+        report['look'].insert(0, 'Open each strip (reference on top, new below) and compare, cut by cut, how every '
+                                 'element comes in: from which side, with which movement, how long it takes, and '
+                                 'what it does once in place.')
     json.dump(report, sys.stdout, indent=2, ensure_ascii=False)
     print()
 
