@@ -26,7 +26,7 @@ Quem decide se o vídeo é assistido são os dois primeiros segundos. Esta habil
 
 **O ofício aparece por um gesto.** Nos primeiros segundos já se vê onde estamos e o que aquela pessoa faz: alguém sovando massa, varrendo o salão, afiando a faca.
 
-**Ganchos que estão no ar há meses.** Use como ponto de partida, sempre com as palavras e o produto da pessoa: a pergunta de um seguidor em print ("caixinha de perguntas"); o balão "Respondendo ao comentário: ..." com seta; "seu concorrente não quer que você saiba disso"; "e se X for o próximo Y?"; "10.000 a.C.:" com uma situação absurda; "nem tudo é o que parece"; "qual destas é a sua? 1, 2 ou 3"; "quinto vídeo da série..."; uma mão cortando uma fruta com recheio inesperado; "não compre isso antes de ver". Quase sempre o gancho vem escrito na tela já no primeiro segundo.
+**Ganchos que estão no ar há meses.** Use como ponto de partida, sempre com as palavras e o produto da pessoa: a pergunta de um seguidor em print ("caixinha de perguntas"); o balão "Respondendo ao comentário: ..." com seta; "seu concorrente não quer que você saiba disso"; "e se X for o próximo Y?"; "10.000 a.C.:" com uma situação absurda; "nem tudo é o que parece"; "qual destas é a sua? 1, 2 ou 3"; "quinto vídeo da série..."; uma mão cortando uma fruta com recheio inesperado; "não compre isso antes de ver"; o ingrediente que se apresenta ("Meu nome é Iodo!"). Para a chamada do fim, "comenta a palavra X" costuma render mais que "link na bio". Quase sempre o gancho vem escrito na tela já no primeiro segundo.
 
 ## Cuidados
 

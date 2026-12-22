@@ -9,7 +9,7 @@ Para quem viu um vídeo ou anúncio que funciona e quer um no mesmo formato, com
 
 ## Sem vídeo de referência
 
-Abra os [formatos prontos](references/formatos.md): 14 formatos tirados de anúncios que estavam no ar havia meses, como Professor explica, Por dentro do corpo, Novela frita, Fruta cortada, Vendedor de live e Respondendo comentário. Mostre à pessoa os 3 que mais combinam com o produto dela, em uma linha cada, e deixe que ela escolha. Se ela quiser achar outro, siga "Como achar um formato novo" no mesmo arquivo. Se o arquivo não estiver disponível, peça um vídeo de referência.
+Abra os [formatos prontos](references/formatos.md): 16 formatos tirados de anúncios que estavam no ar havia meses, como Professor explica, Por dentro do corpo, Novela frita, Fruta cortada, Vendedor de live e Respondendo comentário. Mostre à pessoa os 3 que mais combinam com o produto dela, em uma linha cada, e deixe que ela escolha. Se ela quiser achar outro, siga "Como achar um formato novo" no mesmo arquivo. Se o arquivo não estiver disponível, peça um vídeo de referência.
 
 ## Como conduzir
 

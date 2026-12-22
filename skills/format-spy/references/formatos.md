@@ -1,6 +1,6 @@
 # Formatos prontos
 
-Catorze formatos tirados de anúncios de vídeo que estavam no ar havia meses na Biblioteca de Anúncios da Meta em dezembro de 2026. Anúncio que fica muito tempo no ar, e em muitas versões, é sinal de que dá resultado. Aqui está só o formato: nenhuma frase, marca, personagem ou música de quem fez.
+Dezesseis formatos tirados de anúncios de vídeo que estavam no ar havia meses na Biblioteca de Anúncios da Meta em dezembro de 2026. Anúncio que fica muito tempo no ar, e em muitas versões, é sinal de que dá resultado. Aqui está só o formato: nenhuma frase, marca, personagem ou música de quem fez.
 
 Use esta lista quando a pessoa não tiver um vídeo de referência, quando pedir "o que está dando certo" ou quando citar um destes nomes.
 
@@ -12,9 +12,9 @@ Use esta lista quando a pessoa não tiver um vídeo de referência, quando pedir
 - **Nos vídeos feitos com IA:** legenda no meio da tela, 1 ou 2 palavras por vez, em caixa alta, e corte a cada 2 a 4 segundos. Ninguém tenta parecer filmado.
 - **Nos vídeos de pessoa real:** um plano só, legenda pequena ou um balão fixo.
 - **Mostrar por dentro** (o corpo, a pele, o tecido com lupa, a peça aberta) é o momento que explica sem precisar de especialista real.
-- **O fim é sempre igual:** produto grande, oferta ou preço, e "link abaixo".
+- **O fim é sempre igual:** produto grande, oferta ou preço, e "link abaixo". Variante forte: "comenta a palavra X" (ex.: "Comenta AULA") para receber o link por mensagem, o que também faz o vídeo ser mais mostrado.
 
-## Os 14 formatos
+## Os 16 formatos
 
 ### 1. Professor explica
 - **Para:** produto que precisa ser explicado (saúde, beleza, curso, serviço).
@@ -118,19 +118,33 @@ Use esta lista quando a pessoa não tiver um vídeo de referência, quando pedir
 - **Ritmo:** 40 a 60 s, um plano só.
 - **Cuidado:** só com uma pessoa real que usou e autorizou. Nunca crie um depoimento falso.
 
+### 15. Os ingredientes se apresentam
+- **Para:** suplemento, alimento, cosmético com componentes conhecidos.
+- **Gancho:** "3 ingredientes que mudam..." com o primeiro já dizendo "Meu nome é ...!".
+- **Estrutura:** cada ingrediente vira um bonequinho, diz quem é e o que faz em 1 frase (5 a 8 s cada) · o especialista entra e junta tudo no produto · garantia · chamada.
+- **Visual:** ingredientes com olhos, braços e tênis, em 3D, ao lado do frasco; letra ou símbolo no corpo. Tudo feito com IA.
+- **Ritmo:** cerca de 1 min, legenda branca embaixo, nome do ingrediente num selo colorido em cima.
+
+### 16. O especialista em versão animada
+- **Para:** médico, nutricionista, professor ou dono que já grava vídeos.
+- **Gancho:** o personagem animado com a cara do especialista se apresenta ("Eu sou o ...").
+- **Estrutura:** a versão animada explica · o vídeo real da pessoa aparece numa janelinha (num tablet ou celular na cena) como prova de que ela existe · produto na mesa · garantia · chamada.
+- **Visual:** a pessoa em 3D estilo animação, mesmo cabelo, roupa e jaleco, no consultório. Tudo feito com IA, a partir de fotos dela.
+- **Cuidado:** só da própria pessoa ou de quem autorizou por escrito. Nunca de outra pessoa real.
+
 ## Formatos por tipo de vídeo
 
 | Tipo de vídeo | Formatos |
 | --- | --- |
 | Meu primeiro vídeo | 6, 5 |
 | Vídeo do meu negócio | 5, 7, 12, 11 |
-| Pessoa falando do produto | 6, 14, 13, 1 |
+| Pessoa falando do produto | 6, 14, 13, 1, 16 |
 | Novelinha animada | 3, 1, 11, 9 |
-| Vídeo viral da moda | 4, 2, 10, 8 |
+| Vídeo viral da moda | 4, 2, 10, 8, 15 |
 
 ## Como achar um formato novo
 
 1. Peça à pessoa o nicho e o país dela.
 2. Ensine a abrir a Biblioteca de Anúncios da Meta (facebook.com/ads/library): país, "Todos os anúncios", tipo de mídia "Vídeos" e uma palavra do nicho ou o nome de uma marca grande.
 3. Peça que ela procure os anúncios ativos mais antigos (a data "Veiculação iniciada em") e os que dizem "várias versões". Esses são os que dão resultado.
-4. Peça o arquivo do vídeo ou prints de 6 a 10 momentos. Desmonte como no passo 2 do Espião de formatos e diga em qual destes 14 ele se encaixa, ou se é um novo.
+4. Peça o arquivo do vídeo ou prints de 6 a 10 momentos. Desmonte como no passo 2 do Espião de formatos e diga em qual destes 16 ele se encaixa, ou se é um novo.
