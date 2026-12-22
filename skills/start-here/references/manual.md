@@ -64,7 +64,7 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Ad spy
 
-- **Does:** Studies a video you liked and makes a new one in the same format, with your product and your words. With no reference, it offers 16 ready formats taken from ads that ran for months.
+- **Does:** Studies a video you liked and makes a new one in the same format, with your product and your words. With no reference, it offers 16 ready formats taken from ads that ran for months. Ask for the video menu to see those same numbers plus 23 showcase formats and nine experiments. Answer one question at a time or ask for suggestions.
 - **Bring:** The video file, or screenshots of its main moments. A link to a social network cannot be opened by the assistant.
 - **You get:** The format taken apart scene by scene, your version next to the reference for approval, the scenes generated one by one and a comparison of pace with the original.
 - **Credits:** Yes, when it generates. Studying the reference and rewriting it spend nothing.
@@ -273,7 +273,9 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.6.1.
+Version 2.7.0.
+
+- New video menu with 48 choices. Try 17 for a live seller, 20 for a teacher or 31 for a romantic drama. Choosing and planning spend nothing.
 
 - The Character creator starts every character with one exaggerated trait and a clear attitude, tests each option against the generic AI face before showing it, and checks each step before moving on.
 - New: Carousel. A post people swipe, from the story slide by slide to the finished slides.

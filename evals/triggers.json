@@ -330,5 +330,21 @@
   {
     "query": "Explain how the Google search algorithm works.",
     "skill": null
+  },
+  {
+    "query": "Show me the Click Studios video format menu",
+    "skill": "format-spy"
+  },
+  {
+    "query": "Quero escolher um formato de vídeo da vitrine pelo número",
+    "skill": "format-spy"
+  },
+  {
+    "query": "Video menu 31, help me plan a K-drama",
+    "skill": "format-spy"
+  },
+  {
+    "query": "Customize the live shop template from the video menu",
+    "skill": "format-spy"
   }
 ]

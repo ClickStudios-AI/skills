@@ -1,5 +1,10 @@
 # Click Studios Skills
 
+## 2.7.0
+
+- Ask for the video format menu and pick a number. The original 1 to 16 stay in place. The 23 showcase formats occupy 17 to 39. Nine experiments extend the menu to 48.
+- Each choice has a short interview, a customizable English direction and a shot check. Planning spends no credits.
+
 ## 2.6.1
 
 The Character creator no longer hands over the generic AI face.
