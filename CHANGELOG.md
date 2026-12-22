@@ -11,6 +11,17 @@ A guide for the first day, and lessons from a long animated series.
 - Scriptwriter: the good work gets a scene of its own, nobody in the story is the villain, and pictures of easy money are flagged in a paid ad.
 - Ad spy: in a narrated story, nobody on screen moves the lips while the narrator speaks.
 - Character creator: the height in heads sets how animated a 3D character looks (more heads when it came out too cartoonish, fewer when too human); the skin under the eyes is never darker than around it; whatever the character always wears is declared in all four views of the sheet.
+
+## 2.4.3
+
+The silent opening: two or three seconds of a scene with nobody talking, made to stop someone who scrolls with the sound off.
+
+- Opening creator: a sixth kind of opening, the silent scene. Someone in the middle of an ordinary task of their trade, eyes down on their hands and not on the camera, only the sound of the action, no text or one short line, and the first line around the third second continuing the same action. Nothing important is said before then, because whoever tapped to hear did not hear it. It is tested against a hook written on screen.
+- Scriptwriter: the silent opening is a valid start for the first two seconds.
+- Director: how to ask the model for it (its own shot of 2 to 3 seconds, eyes down, mouth closed, "no dialogue", the sound of the action named), because without that the person tends to look at the camera and talk.
+- Video editor: `assemble.py` takes `"keep_pauses": true` on a scene, so `tighten_pauses` leaves the quiet of a silent opening alone. No caption over it.
+- Reviewer: `check_video.py --silent-opening S` does not send back the quiet inside the planned opening as a pause, and points out an opening longer than 3 seconds as a still stretch. The score sheet counts three seconds for the promise when the video opens silent, and the ad test accepts a silent opening in place of a hook written on screen.
+
 ## 2.4.2
 
 A review of the Character creator, Set creator, Video editor, Reviewer and Translator, with the two programs run on real scenes.

@@ -56,9 +56,9 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 - **Does:** Creates several openings for the same video without touching the rest, so you can test which one holds attention.
 - **Bring:** The video or its script.
-- **You get:** Five openings of different kinds, each with its image, line and on-screen text, the exact point where each joins the video, and the two worth testing first.
+- **You get:** Six openings of different kinds, one of them a silent scene with nobody talking, each with its image, line and on-screen text, the exact point where each joins the video, and the two worth testing first.
 - **Credits:** None. Generating the new opening is the Director's job, with the price shown first.
-- **Say:** "Here is my script. Give me five openings and tell me which two you would test first."
+- **Say:** "Here is my script. Give me six openings and tell me which two you would test first."
 
 ### Ad spy
 
@@ -253,6 +253,7 @@ The order protects the credits. A video without an approved character comes out 
 Version 2.5.0.
 
 - New: Start here, this guide. Ask "what can you do?" or "show me the guide" at any time.
+- The Opening creator has a sixth kind of opening: two or three silent seconds of someone at work, for people who scroll with the sound off.
 - The Director keeps mouths closed while a narrator speaks, fixes each person's seat at a shared table and stops a saved character from showing up on a screen inside the scene.
 - The Scriptwriter gives the good work a scene of its own, and warns about pictures of easy money in a paid ad.
 - The Character creator sets how animated a character looks by its height in heads, and keeps a cap, glasses or a bag in every view of the sheet.
