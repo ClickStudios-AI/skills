@@ -123,8 +123,10 @@ def parse(text):
                     # Writing without spaces between words breaks at any character, except before a closing sign.
                     for i, c in enumerate(word):
                         closes = unicodedata.category(c) in ('Pe', 'Pf', 'Po')
+                        # A band that follows such writing with no space between may still start a line.
+                        parts = i > 0 or free or (wide(c) and bool(out) and out[-1].text != '\n')
                         out.append(Tok(c, style, free and i == 0 and not wide(c),
-                                       (free or i > 0) and not closes and not (whole and len(out) > opened)))
+                                       parts and not closes and not (whole and len(out) > opened)))
                 else:
                     out.append(Tok(word, style, free, free and not (whole and len(out) > opened)))
                 glued = False
