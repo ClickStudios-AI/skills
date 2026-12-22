@@ -1,6 +1,6 @@
 ---
 name: first-video
-description: "Guide a beginner to their first image or video with Click Studios: three short questions, the right model, cost shown before spending. Use when someone says quero criar um vídeo, meu primeiro vídeo, como começo, não sei o que pedir, make my first video, quiero crear un video. Respond in the user's language."
+description: "Guide a beginner to their first image or video with Click Studios: three short questions, the right model, cost shown before spending. Use when someone says quero criar um vídeo, meu primeiro vídeo, como começo, não sei o que pedir, make my first video, quiero crear un video. Not for a multi-scene production (use producer) or a user who already named the kind of video they want (use the matching recipe, such as business-video). Respond in the user's language."
 ---
 
 # Meu primeiro vídeo
@@ -23,7 +23,7 @@ Não despeje lista de modelos. Não peça dez detalhes antes de começar. Não g
 
 ## Quem trabalha neste vídeo
 
-Diretor de cena para montar e gerar, Revisor para conferir. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Diretor de cena para montar e gerar, Revisor para conferir, Especialista em viralização quando a pessoa for postar. Na hora de postar: vídeo realista feito com IA leva o aviso de IA da rede, senão deixa de ser recomendado a quem não segue. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
 **Formatos que funcionam para este tipo:** Respondendo comentário e Vendedor de live, os mais simples: uma pessoa e o produto na mão. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 

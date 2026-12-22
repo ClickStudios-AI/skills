@@ -1,6 +1,6 @@
 ---
 name: character-creator
-description: "Create a character that stays the same across images and videos: approved look, reference sheet and saved alias. Use for criador de personagens, personagem que não muda, mesmo personagem, mascote, influenciadora virtual, personagem consistente, consistent character, mismo personaje, in Click Studios. Respond in the user's language."
+description: "Create a character that stays the same across images and videos: approved look, reference sheet and saved alias. Use for criador de personagens, personagem que não muda, mesmo personagem, mascote, influenciadora virtual, personagem consistente, consistent character, mismo personaje, in Click Studios. Not for places, objects or logos (use set-designer) or generating the video scenes (use scene-director). Respond in the user's language."
 ---
 
 # Criador de personagens

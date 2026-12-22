@@ -1,6 +1,6 @@
 ---
 name: product-talk
-description: "Create a video of a person talking to the camera about a product or service, selfie style or presenter style, with exact lines and natural delivery. Use for pessoa falando do produto, UGC, depoimento, apresentadora, avatar falando, vídeo de review, talking head, persona hablando del producto, in Click Studios. Respond in the user's language."
+description: "Create a video of a person talking to the camera about a product or service, selfie style or presenter style, with exact lines and natural delivery. Use for pessoa falando do produto, UGC, depoimento, apresentadora, avatar falando, vídeo de review, talking head, persona hablando del producto, in Click Studios. Not for an ad made of product photos with no presenter (use business-video) or a recurring character alone (use character-creator). Respond in the user's language."
 ---
 
 # Pessoa falando do produto
@@ -17,13 +17,13 @@ Para criar o vídeo em que alguém fala com a câmera, como se fosse gravado no 
 
 ## Limites
 
-Não invente depoimento de cliente real nem resultado que o produto não entrega. Se o vídeo for anúncio, diga à pessoa que algumas redes pedem aviso de conteúdo feito com IA. Não copie rosto ou voz de pessoa real sem autorização.
+Não invente depoimento de cliente real nem resultado que o produto não entrega. Este tipo de vídeo parece filmagem, então diga à pessoa para ligar o aviso de conteúdo feito com IA ao postar: sem ele, o Instagram deixa de recomendar o vídeo a quem não segue. Não copie rosto ou voz de pessoa real sem autorização.
 
 **Exemplo** — Moça no carro, selfie: "Gente, eu duvidava desse sérum... olha minha pele depois de duas semanas." Mostra o frasco e sorri.
 
 ## Quem trabalha neste vídeo
 
-Roteirista para a fala, Criador de personagens para a pessoa, Diretor de cena para gerar, Revisor para conferir boca e produto. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Roteirista para a fala, Criador de personagens para a pessoa, Diretor de cena para gerar, Revisor para conferir boca e produto, Especialista em viralização para a nota e o pacote da postagem. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
 **Formatos que funcionam para este tipo:** Respondendo comentário, Depoimento de criador, Professor no quadro, Professor explica e O especialista em versão animada. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 

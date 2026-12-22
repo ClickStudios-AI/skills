@@ -4,6 +4,13 @@ Dezesseis formatos tirados de anúncios de vídeo que estavam no ar havia meses 
 
 Use esta lista quando a pessoa não tiver um vídeo de referência, quando pedir "o que está dando certo" ou quando citar um destes nomes.
 
+## Conteúdo
+
+- O que se repete nos anúncios que duram
+- Os 16 formatos: 1 Professor explica · 2 Por dentro do corpo · 3 Novela frita · 4 Fruta cortada · 5 Vendedor de live · 6 Respondendo comentário · 7 Teste de resistência · 8 O que esconderam de você · 9 Outra época · 10 Produto vira personagem · 11 Desenho do dia a dia · 12 Quiz animado · 13 Professor no quadro · 14 Depoimento de criador · 15 Os ingredientes se apresentam · 16 O especialista em versão animada
+- Formatos por tipo de vídeo
+- Como achar um formato novo
+
 ## O que se repete nos anúncios que duram
 
 - **Um formato, muitas versões.** Os mesmos anunciantes rodam o mesmo formato em 10 a 20 vídeos, trocando só o gancho ou a duração. O que dura é a fórmula.

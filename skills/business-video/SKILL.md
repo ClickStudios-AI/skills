@@ -1,6 +1,6 @@
 ---
 name: business-video
-description: "Turn photos, price and offer of a small business into a short ad video. Use for vídeo do meu negócio, anúncio da minha loja, salão, pet shop, restaurante, imóvel, carro, clínica, promoção, product ad, video para mi negocio, in Click Studios. Respond in the user's language."
+description: "Turn photos, price and offer of a small business into a short ad video. Use for vídeo do meu negócio, anúncio da minha loja, salão, pet shop, restaurante, imóvel, carro, clínica, promoção, product ad, video para mi negocio, in Click Studios. Not for a person talking to the camera (use product-talk) or remaking a reference ad the user saw (use format-spy). Respond in the user's language."
 ---
 
 # Vídeo do meu negócio
@@ -24,7 +24,7 @@ Comida: vapor, corte e close valem mais que cenário. Beleza e saúde: nada de p
 
 ## Quem trabalha neste vídeo
 
-Roteirista para o texto, Diretor de cena para as cenas, Editor de vídeo para preço e nome na tela, Revisor antes de postar. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Roteirista para o texto, Diretor de cena para as cenas, Editor de vídeo para preço e nome na tela, Revisor antes de postar, Especialista em viralização para a legenda, a chamada e o horário. Na hora de postar: vídeo realista feito com IA leva o aviso de IA da rede, senão deixa de ser recomendado a quem não segue. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
 **Formatos que funcionam para este tipo:** Vendedor de live, Teste de resistência, Quiz animado e Desenho do dia a dia. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 

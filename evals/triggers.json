@@ -1,0 +1,238 @@
+[
+ {
+  "query": "Quero produzir um vídeo completo da minha loja, do roteiro até a edição final. Por onde a gente começa?",
+  "skill": "producer"
+ },
+ {
+  "query": "Onde estamos na produção do vídeo da academia? Qual é o próximo passo?",
+  "skill": "producer"
+ },
+ {
+  "query": "I need a full 45-second video for my restaurant, from start to finish, with everything approved step by step.",
+  "skill": "producer"
+ },
+ {
+  "query": "Escreve o roteiro de um vídeo de 20 segundos para vender meu curso de inglês.",
+  "skill": "scriptwriter"
+ },
+ {
+  "query": "Preciso das falas e do texto de tela para um anúncio da minha clínica de estética.",
+  "skill": "scriptwriter"
+ },
+ {
+  "query": "Necesito el guion de un video corto para mi tienda de ropa.",
+  "skill": "scriptwriter"
+ },
+ {
+  "query": "Cria 5 ganchos diferentes para a abertura do meu vídeo de receita.",
+  "skill": "hook-specialist"
+ },
+ {
+  "query": "Os primeiros segundos do meu vídeo estão fracos. Me dá outras aberturas para testar, sem mudar o resto.",
+  "skill": "hook-specialist"
+ },
+ {
+  "query": "Give me hook variants for the opening of my product video.",
+  "skill": "hook-specialist"
+ },
+ {
+  "query": "Vi um anúncio que está bombando e quero fazer igual, só que com o meu produto. Tenho os prints.",
+  "skill": "format-spy"
+ },
+ {
+  "query": "O que está dando certo em anúncio de vídeo? Me mostra formatos prontos para suplemento.",
+  "skill": "format-spy"
+ },
+ {
+  "query": "Quiero hacer un video como este que vi en TikTok, con el mismo formato, para mi negocio.",
+  "skill": "format-spy"
+ },
+ {
+  "query": "O roteiro está aprovado. Divide em cenas e gera cada uma para mim.",
+  "skill": "scene-director"
+ },
+ {
+  "query": "Monta o plano de cenas com enquadramento e câmera para esse roteiro de 30 segundos.",
+  "skill": "scene-director"
+ },
+ {
+  "query": "Turn this approved script into a shot list and generate the scenes.",
+  "skill": "scene-director"
+ },
+ {
+  "query": "Quero uma influenciadora virtual que seja sempre a mesma pessoa em todos os meus vídeos.",
+  "skill": "character-creator"
+ },
+ {
+  "query": "Cria uma mascote para minha marca que não mude de um vídeo para o outro.",
+  "skill": "character-creator"
+ },
+ {
+  "query": "Necesito el mismo personaje en todas las escenas de mi serie.",
+  "skill": "character-creator"
+ },
+ {
+  "query": "Preciso que a cozinha da história apareça igual em todas as cenas.",
+  "skill": "set-designer"
+ },
+ {
+  "query": "Cria a fachada da loja e o logo para eu usar em vários vídeos.",
+  "skill": "set-designer"
+ },
+ {
+  "query": "Quero um cenário fixo de consultório para todos os episódios.",
+  "skill": "set-designer"
+ },
+ {
+  "query": "Junta essas quatro cenas num vídeo só e põe legenda.",
+  "skill": "video-editor"
+ },
+ {
+  "query": "Corta o começo dessa cena e exporta o vídeo em pé para o Reels e deitado para o YouTube.",
+  "skill": "video-editor"
+ },
+ {
+  "query": "Add captions to these clips and join them in order.",
+  "skill": "video-editor"
+ },
+ {
+  "query": "Confere esse vídeo antes de eu postar, acho que tem algo estranho na mão dela.",
+  "skill": "reviewer"
+ },
+ {
+  "query": "Revisa as cenas: o rosto do personagem está igual do começo ao fim?",
+  "skill": "reviewer"
+ },
+ {
+  "query": "Review my generated video for mistakes before I publish it.",
+  "skill": "reviewer"
+ },
+ {
+  "query": "Traduz meu vídeo aprovado para o espanhol, mantendo o tempo das falas.",
+  "skill": "translator"
+ },
+ {
+  "query": "Quero a versão em inglês desse anúncio para rodar nos Estados Unidos.",
+  "skill": "translator"
+ },
+ {
+  "query": "Dubla esse vídeo para o francês e traduz a legenda.",
+  "skill": "translator"
+ },
+ {
+  "query": "Postei ontem e o vídeo flopou, só 200 visualizações. O que eu mudo?",
+  "skill": "virality-specialist"
+ },
+ {
+  "query": "Qual o melhor horário para postar no TikTok e que legenda eu uso?",
+  "skill": "virality-specialist"
+ },
+ {
+  "query": "Dá uma nota para o meu vídeo antes de eu postar: ele segura a pessoa até o fim?",
+  "skill": "virality-specialist"
+ },
+ {
+  "query": "How do I make my Reel go viral? It is ready, I just need to post it right.",
+  "skill": "virality-specialist"
+ },
+ {
+  "query": "Quero criar um vídeo, mas nunca fiz isso. Como começo?",
+  "skill": "first-video"
+ },
+ {
+  "query": "Acabei de assinar e não sei o que pedir. Me ajuda a fazer meu primeiro vídeo?",
+  "skill": "first-video"
+ },
+ {
+  "query": "Quiero crear un video y no sé por dónde empezar.",
+  "skill": "first-video"
+ },
+ {
+  "query": "Faz um anúncio curto da minha barbearia com o preço do corte.",
+  "skill": "business-video"
+ },
+ {
+  "query": "Tenho uma loja de carros seminovos e quero um vídeo de oferta desse Onix com o preço.",
+  "skill": "business-video"
+ },
+ {
+  "query": "Video promocional para mi restaurante con la oferta del almuerzo.",
+  "skill": "business-video"
+ },
+ {
+  "query": "Quero uma pessoa falando do meu produto para a câmera, estilo UGC.",
+  "skill": "product-talk"
+ },
+ {
+  "query": "Cria uma apresentadora explicando o meu serviço de contabilidade.",
+  "skill": "product-talk"
+ },
+ {
+  "query": "Talking head video of someone reviewing my skincare cream.",
+  "skill": "product-talk"
+ },
+ {
+  "query": "Quero uma novelinha animada com dois personagens, em três episódios.",
+  "skill": "animated-story"
+ },
+ {
+  "query": "Faz um desenho animado curto com a história de um cachorro que vira detetive.",
+  "skill": "animated-story"
+ },
+ {
+  "query": "Historia animada para niños con los mismos personajes en cada escena.",
+  "skill": "animated-story"
+ },
+ {
+  "query": "Quero fazer um vídeo de novela de frutas igual aos que estão em alta.",
+  "skill": "viral-trend"
+ },
+ {
+  "query": "Faz um vídeo de ASMR de fruta de vidro sendo cortada.",
+  "skill": "viral-trend"
+ },
+ {
+  "query": "Make a talking cat street interview video, the viral AI kind.",
+  "skill": "viral-trend"
+ },
+ {
+  "query": "Sou aluno do Super Studios, anexei o manual e quero começar a animação pela etapa 1.",
+  "skill": "animation-studio"
+ },
+ {
+  "query": "Retoma meu projeto do curso na etapa 4, os personagens já estão aprovados no painel.",
+  "skill": "animation-studio"
+ },
+ {
+  "query": "Segue o método das sete etapas do manual do curso para a minha novelinha.",
+  "skill": "animation-studio"
+ },
+ {
+  "query": "Resume este contrato em PDF para mim.",
+  "skill": null
+ },
+ {
+  "query": "Monta uma planilha com os gastos do mês da minha loja.",
+  "skill": null
+ },
+ {
+  "query": "Escreve um e-mail para o meu contador pedindo a guia de imposto.",
+  "skill": null
+ },
+ {
+  "query": "Traduz este texto do site para o inglês.",
+  "skill": null
+ },
+ {
+  "query": "Qual a diferença entre MEI e microempresa?",
+  "skill": null
+ },
+ {
+  "query": "Cria um logo em vetor para imprimir no cartão de visita.",
+  "skill": null
+ },
+ {
+  "query": "Me explica como funciona o algoritmo de busca do Google.",
+  "skill": null
+ }
+]

@@ -1,7 +1,13 @@
 # Click Studios Skills
 
-## Unreleased
+## 2.1.0
 
+- New specialist: the virality specialist. It scores a script or finished video before posting, prepares the post (cover, caption, call to action, time, AI label) and reads the numbers afterwards. It ships with four reference files and three fill-in sheets, states which platform rules come from the platform itself and which are only observed, and never promises virality.
+- Realistic AI video now gets the AI label reminder. Since December 2026 Instagram stops recommending unlabeled realistic AI content to people who do not follow the account.
+- The video editor gets a program that trims, joins, resizes, captions and checks the result with ffmpeg, instead of describing the commands. It delivers the video with and without captions.
+- Every description now says what the skill is not for and names the skill to use instead, so the assistant picks the right specialist. The course skill no longer points to a skill removed in 2.0.0.
+- Maintainers get behavior scenarios, trigger queries and written rules in CONTRIBUTING.md. Tests now fail when a skill has no boundary, no scenario or an unreferenced file.
+- The version is bumped so that people who installed 2.0.0 receive this release and the format library below, which was published without a version change.
 - Format spy gets a library of 16 ready formats taken from video ads that ran for months (Professor explains, Inside the body, Over-the-top soap opera, Cut fruit, Live seller, Replying to a comment, Ingredients introduce themselves, The expert as a cartoon and more), plus how to find new ones in the Meta Ad Library.
 - Hook specialist, video editor, reviewer and producer get what those long-running ads have in common: hooks, captions and cut rhythm, an ad check and the one-format-many-versions plan.
 - Each of the five video recipes names the formats that fit it.

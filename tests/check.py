@@ -8,7 +8,7 @@ from resolve import resolve
 def read(p):
     return json.loads((ROOT/p).read_text(encoding='utf8'))
 
-SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
+SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator','virality-specialist'}
 RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend'}
 COURSE={'animation-studio'}
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
@@ -43,6 +43,58 @@ class TestStudio(unittest.TestCase):
         for name in SPECIALISTS|RECIPES:
             s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
             self.assertTrue(('estimate_cost' in s) != ('nada aqui gasta créditos' in s),name)
+    def test_descriptions_have_boundaries(self):
+        """Each description says when to use the skill and when not to, naming a real skill to use instead."""
+        names={p.parent.name for p in (ROOT/'skills').glob('*/SKILL.md')}
+        for name in names:
+            d=json.loads((ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8').split('\n')[2].removeprefix('description: '))
+            self.assertLessEqual(len(d),1024,name)
+            self.assertRegex(d,r'\bUse (for|when)\b',name)
+            self.assertIn('Not for ',d,name)
+            groups=re.findall(r'\(use ([^)]+)\)',d.split('Not for ',1)[1])
+            self.assertTrue(groups,name)
+            for group in groups:
+                named=[t for t in re.findall(r'[a-z]+(?:-[a-z]+)*',group) if '-' in t or t in names]
+                self.assertTrue(named,(name,group))
+                for other in named:
+                    self.assertIn(other,names-{name},(name,other))
+    def test_skill_files_are_short_and_reachable(self):
+        """SKILL.md stays under 300 lines; every bundled file is linked from it; nothing leaves the folder."""
+        for entry in (ROOT/'skills').glob('*/SKILL.md'):
+            folder=entry.parent
+            s=entry.read_text(encoding='utf8')
+            self.assertLess(len(s.splitlines()),300,folder.name)
+            if folder.name in COURSE: continue
+            for p in folder.rglob('*'):
+                if not p.is_file() or p==entry or '__pycache__' in p.parts: continue
+                rel=p.relative_to(folder).as_posix()
+                self.assertIn(rel,s,(folder.name,rel))
+                if p.suffix=='.md':
+                    text=p.read_text(encoding='utf8')
+                    if len(text.splitlines())>100: self.assertIn('## Conteúdo',text,rel)
+                    for x in re.findall(r'\]\(([^)]+)\)',text):
+                        if not x.startswith(('http','#')):
+                            self.assertTrue((p.parent/x).resolve().is_relative_to(folder),(rel,x))
+            for x in re.findall(r'\]\(([^)]+)\)',s):
+                self.assertFalse(x.startswith('..'),(folder.name,x))
+    def test_evals_cover_every_skill(self):
+        names={p.parent.name for p in (ROOT/'skills').glob('*/SKILL.md')}
+        rows=read('evals/triggers.json')
+        self.assertEqual({r['skill'] for r in rows}-{None},names)
+        self.assertEqual(len({r['query'] for r in rows}),len(rows))
+        for name in names:
+            self.assertGreaterEqual(sum(r['skill']==name for r in rows),3,name)
+        self.assertGreaterEqual(sum(r['skill'] is None for r in rows),5)
+        headings=re.findall(r'^## ([a-z-]+)',(ROOT/'evals/scenarios.md').read_text(encoding='utf8'),re.M)
+        self.assertEqual(set(headings),names)
+    def test_release_notes_match_version(self):
+        """Installed copies only update when the version changes, so every change ships under a new version."""
+        version=read('plugin.json')['version']
+        log=(ROOT/'CHANGELOG.md').read_text(encoding='utf8')
+        self.assertIn('\n## '+version+'\n',log)
+        self.assertNotIn('## Unreleased',log)
+        self.assertEqual(log.index('\n## '),log.index('\n## '+version+'\n'))
+        self.assertNotIn('version',read('.claude-plugin/marketplace.json')['plugins'][0])
     def test_links(self):
         for p in ROOT.rglob('*.md'):
             if '.git' in p.parts:continue

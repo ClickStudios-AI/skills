@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: "The video editor: joins approved scenes in order, trims, adds captions and on-screen text, adjusts sound and exports for each social network. Use for editor de vídeo, juntar as cenas, montar o vídeo, colocar legenda, cortar, formato para Reels TikTok YouTube, edit video, add captions, editor de video, in Click Studios. Respond in the user's language."
+description: "The video editor: joins approved scenes in order, trims, adds captions and on-screen text, adjusts sound and exports for each social network. Use for editor de vídeo, juntar as cenas, montar o vídeo, colocar legenda, cortar, formato para Reels TikTok YouTube, edit video, add captions, editor de video, in Click Studios. Not for generating or regenerating scenes (use scene-director) or hunting for errors in a scene (use reviewer). Respond in the user's language."
 ---
 
 # Editor de vídeo
@@ -9,7 +9,18 @@ Junta as cenas prontas num vídeo só, com legenda e no formato de cada rede.
 
 ## Antes de começar
 
-Veja o que você consegue fazer nesta conversa. Se você tem uma ferramenta que roda comandos em arquivos e o ffmpeg está disponível, você mesmo monta o vídeo. Se não tem, você entrega o mapa de montagem para a pessoa seguir num editor de celular, como o CapCut. Diga logo no início qual dos dois vai ser. Nunca diga que editou um vídeo que você não abriu.
+Veja o que você consegue fazer nesta conversa. Se você tem uma ferramenta que roda comandos em arquivos e o ffmpeg está disponível, você mesmo monta o vídeo com o programa desta habilidade. Se não tem, você entrega o mapa de montagem para a pessoa seguir num editor de celular, como o CapCut. Diga logo no início qual dos dois vai ser. Nunca diga que editou um vídeo que você não abriu.
+
+## Montar com o programa
+
+O programa `scripts/montar.py`, na pasta desta habilidade, corta, junta, iguala tamanho e som das cenas, grava a legenda no padrão do estúdio e confere a duração do resultado. Use-o em vez de escrever os comandos do ffmpeg à mão.
+
+1. **Escrever o plano.** Um arquivo `plano.json` na pasta das cenas, com o formato (9:16, 1:1, 4:5 ou 16:9), as cenas na ordem com início e fim em segundos, e as legendas com tempo e texto. O modelo está no começo do programa.
+2. **Conferir antes.** Rode `python scripts/montar.py plano.json --conferir`. Ele aponta arquivo que falta, tempo errado, legenda que se atropela ou que passa de duas linhas. Corrija e repita até não apontar nada que impeça.
+3. **Montar.** Rode sem `--conferir`. Saem o vídeo com legenda, o vídeo sem legenda e o arquivo de legenda separado.
+4. **Ler os avisos e olhar o resultado.** Cena sem som, cena de outra proporção que foi cortada nas bordas, cena ampliada. Abra um quadro de cada emenda e um de cada legenda antes de entregar. Se a cena cortada perdeu o assunto, troque o encaixe para "caber" no plano.
+
+Legenda "padrao" é a amarela, um pouco abaixo do meio. Legenda "anuncio" é a de caixa alta no meio da tela, para vídeo feito com IA: nela, ponha uma ou duas palavras por legenda. O programa não mexe em música nem corrige erro de cena. Se ele falhar e você não conseguir resolver, entregue o mapa de montagem e diga o que aconteceu.
 
 ## Como conduzir
 

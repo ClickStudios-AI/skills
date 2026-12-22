@@ -14,6 +14,7 @@
 | [video-editor](../skills/video-editor/SKILL.md) | Editor de vídeo | Junta as cenas, põe legenda e entrega no formato de cada rede. | Joins the scenes, adds captions and exports for each network. |
 | [reviewer](../skills/reviewer/SKILL.md) | Revisor | Confere rosto, roupa, mãos, texto e tempo antes de postar. | Checks face, clothes, hands, text and timing before posting. |
 | [translator](../skills/translator/SKILL.md) | Tradutor | Leva o mesmo vídeo para outra língua. | Takes the same video to another language. |
+| [virality-specialist](../skills/virality-specialist/SKILL.md) | Especialista em viralização | Dá nota ao vídeo antes de postar, monta a postagem e lê os números depois. | Scores the video before posting, prepares the post and reads the numbers afterwards. |
 
 ## Tipos de vídeo · Video recipes
 
