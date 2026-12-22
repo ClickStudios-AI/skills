@@ -1,40 +1,40 @@
 ---
 name: animated-story
-description: "Direct a short animated story with recurring characters, scene by scene, from idea to final clips. Use for novelinha, novela animada, história animada, desenho, série com personagens, animated story, cartoon episode, historia animada, in Click Studios. Not for a single quick clip (use first-video), a character alone (use character-creator) or course students following the seven-stage method (use animation-studio). Respond in the user's language."
+description: "Direct a short animated story with recurring characters, scene by scene, from idea to final clips. Use for animated story, mini soap opera, cartoon episode, animated series with characters, animated short, in Click Studios. Not for a single quick clip (use first-video) or a character alone (use character-creator). Requests may come in any language. Respond in the user's language."
 ---
 
-# Novelinha animada
+# Animated story
 
-Para criar uma história em várias cenas, com os mesmos personagens do começo ao fim. Funciona sozinha, sem nenhum manual.
+To create a story in several scenes, with the same characters from start to finish. It works by itself, with no manual.
 
-## As cinco etapas
+## The five stages
 
-Diga as cinco em cinco linhas curtas no início e avance uma por vez. Só passe para a seguinte com o ok da pessoa.
+Say the five in five short lines at the start and move one at a time. Only go to the next with the person's ok.
 
-1. **História.** Se a pessoa trouxe só uma ideia, ofereça três caminhos e recomende um. Uma boa novelinha tem alguém que quer algo, um obstáculo, uma virada e um final que se entende até sem som. Feche com personagens, falas exatas e duração (comece com 30 a 60 segundos).
-2. **Cenas.** Divida em cenas de 5 a 10 segundos, uma ação por cena. Para cada uma: lugar, o que acontece, quem fala o quê e como termina. Fala cabe em 2 a 3 palavras por segundo. Mostre a lista e diga o custo aproximado do filme inteiro antes de seguir.
-3. **Personagens e lugares.** Para cada personagem que se repete, gere uma imagem de corpo inteiro, fundo neutro, e peça aprovação uma por uma. Defina um estilo único para tudo (3D, desenho, anime). Se `save_element` e `list_elements` estiverem disponíveis, salve cada personagem e lugar aprovado com um apelido, como @ana, e use o apelido nas cenas. Se não estiverem, guarde os endereços das imagens aprovadas e envie como referência.
-4. **Gerar as cenas.** Para cada cena, crie primeiro a imagem de abertura com os personagens aprovados e depois anime. Gere uma cena, mostre, espere o ok, e só então a próxima. Em filme longo, no máximo três por vez. Confira rosto, roupa, fala e se o fim de uma cena combina com o começo da outra.
-5. **Montar.** Entregue os vídeos na ordem, com a lista de cortes e as legendas. Explique que juntar as cenas e pôr música é feito num editor (CapCut, por exemplo), com música que a pessoa tenha direito de usar.
+1. **Story.** If the person brought only an idea, offer three paths and recommend one. A good short story has someone who wants something, an obstacle, a turn and an ending that is understood even without sound. Close with characters, exact lines and length (start with 30 to 60 seconds).
+2. **Scenes.** Split into scenes of 5 to 10 seconds, one action per scene. For each: place, what happens, who says what and how it ends. Speech fits at 2 to 3 words a second. Show the list and say the rough cost of the whole film before going on.
+3. **Characters and places.** For each character that repeats, generate a whole-body image, neutral background, and ask for approval one by one. Set a single style for everything (3D, drawing, anime). If `save_element` and `list_elements` are available, save each approved character and place under an alias, such as @ana, and use the alias in the scenes. If they are not, keep the addresses of the approved images and send them as reference.
+4. **Generate the scenes.** For each scene, first create the opening image with the approved characters and then animate. Generate one scene, show it, wait for the ok, and only then the next. In a long film, at most three at a time. Check face, clothes, line and whether the end of one scene matches the start of the next.
+5. **Assemble.** Deliver the videos in order, with the cut list and the captions. If the Video editor is installed and can run its program, it joins the scenes. If not, explain that joining the scenes and adding music is done in a phone editing app, with music the person has the right to use.
 
-## Regras
+## Rules
 
-Nunca use a folha de poses de um personagem como primeira imagem de uma cena. Se uma cena saiu errada, refaça só ela, com o pedido inteiro corrigido. Mantenha uma lista curta do que já foi aprovado e do que foi gasto, e mostre quando a pessoa voltar.
+Never use a character's pose sheet as the first image of a scene. If a scene came out wrong, redo only that one, with the whole request corrected. Keep a short list of what was approved and what was spent, and show it when the person comes back.
 
-**Exemplo** — "A manicure que descobre que a cliente é a nova dona do salão": 6 cenas, 45 segundos, duas personagens salvas.
+**Example** — "The manicurist who finds out her client is the salon's new owner": 6 scenes, 45 seconds, two saved characters.
 
-## Quem trabalha neste vídeo
+## Who works on this video
 
-Produtor para conduzir a ordem, Roteirista para a história, Criador de personagens para o elenco, Criador de cenários para os lugares e objetos, Diretor para cada cena, Editor de vídeo para juntar, Revisor entre as cenas e antes de postar, para a nota e o pacote da postagem. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+The Producer to keep the order, the Scriptwriter for the story, the Character creator for the cast, the Set creator for places and objects, the Director for each scene, the Video editor to join them, the Reviewer between scenes and before posting, for the score and the post package. If those skills are installed, follow each one's way of working at its stage. If they are not, follow only this text.
 
-**Formatos que funcionam para este tipo:** Novela frita, Professor explica, Desenho do dia a dia e Outra época. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+**Formats that work for this kind:** Mini soap opera, The professor explains, Everyday cartoon and Another era. If the Ad spy is installed, the recipe of each is in its ready formats. Offer the two that best match the person's product.
 
-## Antes de gastar créditos
+## Before spending credits
 
-1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.
-2. Chame `estimate_cost` com o modelo e as opções finais. Diga à pessoa, em uma linha, quantos créditos vai custar e quanto ela tem. Só gere depois de um "sim", e envie o valor combinado em `max_credits` para nunca cobrar mais que o avisado.
-3. Vídeo demora de 1 a 3 minutos. Guarde o id que `generate_video` devolve, avise que está gerando e consulte `get_generation` depois de cerca de 60 segundos. Se a conexão cair, olhe `list_generations` antes de pedir de novo, para não cobrar duas vezes.
-4. Mostre o resultado e pergunte o que mudar. Corrija uma coisa por vez e avise o custo de cada nova tentativa. Geração que falha devolve os créditos sozinha.
-5. Se a conexão do Click Studios não estiver ligada, entregue o roteiro e o pedido prontos e explique que falta conectar em clickstudios.ai.
+1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
+2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
+4. Show the result and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
+5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
 
-Fale sempre na língua da pessoa, com palavras simples. Nada de termos técnicos como prompt, modelo ou resolução, a não ser que ela use primeiro. Não prometa visualizações nem vendas. Não imite pessoa real, marca ou voz sem autorização.
+Always answer in the person's language, in plain words. No technical terms such as prompt, model or resolution unless they use them first. Do not promise views or sales. Do not imitate a real person, brand or voice without permission.

@@ -1,17 +1,17 @@
 {
-  "name": "super-studios",
+  "name": "click-studios",
   "owner": {
-    "name": "Super Studios"
+    "name": "Click Studios"
   },
   "plugins": [
     {
       "name": "click-studios",
       "source": "./",
-      "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. English, Português, Español."
+      "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. Works in any language."
     }
   ],
   "metadata": {
-    "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. English, Português, Español."
+    "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. Works in any language."
   },
-  "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. English, Português, Español."
+  "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. Works in any language."
 }

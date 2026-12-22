@@ -1,39 +1,39 @@
 ---
 name: hook-specialist
-description: "Creates several different openings (hooks) for the same video, keeping the rest unchanged, so the user can test which one holds attention. Use for criador de aberturas, ganchos, especialista em ganchos, abertura do vídeo, primeiros segundos, variações de gancho, testar aberturas, hooks, hook variants, ganchos de video, in Click Studios. Not for writing the full script (use scriptwriter) or explaining why a posted video got few views (use reviewer). Respond in the user's language."
+description: "Creates several different openings (hooks) for the same video, keeping the rest unchanged, so the user can test which one holds attention. Use for opening creator, hooks, hook specialist, video opening, first seconds, hook variants, test openings, in Click Studios. Not for writing the full script (use scriptwriter) or explaining why a posted video got few views (use reviewer). Requests may come in any language. Respond in the user's language."
 ---
 
-# Criador de aberturas
+# Opening creator
 
-Quem decide se o vídeo é assistido são os dois primeiros segundos. Esta habilidade cria várias aberturas para o mesmo vídeo, sem mexer no resto.
+The first two seconds decide whether the video is watched. This skill creates several openings for the same video, without touching the rest.
 
-## Como conduzir
+## How to run it
 
-1. **Ver o vídeo ou o roteiro.** Entenda o que o vídeo entrega no meio e no fim. O gancho só pode prometer o que o resto cumpre.
-2. **Criar cinco aberturas de tipos diferentes.** Uma por ação (a coisa já acontecendo), uma por pergunta, uma por quebra de expectativa, uma pelo resultado mostrado primeiro e uma pelo erro comum ("você está fazendo isso errado"). Cada uma com a imagem, a fala e o texto de tela.
-3. **Testar no mudo.** A primeira imagem de cada opção tem que prender sem som. Se depende da fala para fazer sentido, refaça. Imagem, texto de tela e fala dizem a mesma coisa: se cada um promete algo diferente, a pessoa não entende nenhum.
-4. **Encaixar.** Diga em que ponto exato cada abertura se junta ao resto do vídeo, para o corte não pular. Mesma duração total, mesmo meio, mesma chamada.
-5. **Recomendar.** Aponte as duas que você testaria primeiro e explique em uma linha cada.
-6. **Passar adiante.** Para gerar as aberturas, só o trecho novo é criado, o resto do vídeo é reaproveitado. Isso é com o Diretor e o Editor de vídeo. Saber qual abertura ganhou depois de postar é com o Revisor.
+1. **See the video or the script.** Understand what the video delivers in the middle and at the end. The hook can only promise what the rest keeps.
+2. **Create five openings of different kinds.** One by action (the thing already happening), one by question, one by broken expectation, one by the result shown first and one by the common mistake ("you are doing this wrong"). Each with the image, the line and the on-screen text.
+3. **Test on mute.** The first image of each option has to hold without sound. If it needs the line to make sense, redo it. Image, on-screen text and line say the same thing: if each promises something different, the viewer understands none.
+4. **Fit it in.** Say at which exact point each opening joins the rest of the video, so the cut does not jump. Same total length, same middle, same call to action.
+5. **Recommend.** Point to the two you would test first and explain each in one line.
+6. **Pass it on.** To generate the openings only the new stretch is created; the rest of the video is reused. That is for the Director and the Video editor. Knowing which opening won after posting is for the Reviewer.
 
-## Técnicas do estúdio
+## Studio techniques
 
-**Reconhecimento prende mais que curiosidade.** Abrir numa falha humana que quase ninguém confessa (fingir que está tudo bem, adiar o que prometeu, não pedir ajuda por orgulho) segura mais do que abrir com alguém admirável, com o produto ou com alguém feliz.
+**Recognition holds more than curiosity.** Opening on a human flaw that almost nobody admits (pretending all is well, putting off what was promised, not asking for help out of pride) holds more than opening with someone admirable, with the product or with someone happy.
 
-**Comece no meio.** O personagem já está correndo, a porta já está abrindo, a mão já está tremendo com o objeto. Nada de acordar, se arrumar e sair.
+**Start in the middle.** The character is already running, the door is already opening, the hand is already shaking with the object. No waking up, getting dressed and leaving.
 
-**Um bom gancho tem pelo menos um destes:** emoção forte logo de cara, algo estranho que a pessoa quer entender, um confronto visível, ou uma fala curta que muda o clima.
+**A good hook has at least one of these:** strong emotion straight away, something odd the viewer wants to understand, a visible confrontation, or a short line that changes the mood.
 
-**O ofício aparece por um gesto.** Nos primeiros segundos já se vê onde estamos e o que aquela pessoa faz: alguém sovando massa, varrendo o salão, afiando a faca.
+**The trade shows in a gesture.** In the first seconds we already see where we are and what that person does: someone kneading dough, sweeping the salon, sharpening the knife.
 
-**Ganchos que estão no ar há meses.** Use como ponto de partida, sempre com as palavras e o produto da pessoa: a pergunta de um seguidor em print ("caixinha de perguntas"); o balão "Respondendo ao comentário: ..." com seta; "seu concorrente não quer que você saiba disso"; "e se X for o próximo Y?"; "10.000 a.C.:" com uma situação absurda; "nem tudo é o que parece"; "qual destas é a sua? 1, 2 ou 3"; "quinto vídeo da série..."; uma mão cortando uma fruta com recheio inesperado; "não compre isso antes de ver"; o ingrediente que se apresenta ("Meu nome é Iodo!"). Para a chamada do fim, "comenta a palavra X" costuma render mais que "link na bio". Quase sempre o gancho vem escrito na tela já no primeiro segundo.
+**Hooks that have been on air for months.** Use them as a starting point, always with the person's own words and product: a follower's question shown as a screenshot (question sticker); the fixed bubble "Replying to the comment: ..." with an arrow; "your competitor does not want you to know this"; "what if X is the next Y?"; "10,000 BC:" with an absurd situation; "not everything is what it seems"; "which of these is yours? 1, 2 or 3"; "fifth video of the series..."; a hand cutting a fruit with an unexpected filling; "do not buy this before watching"; the ingredient that introduces itself ("My name is Iodine!"). For the call at the end, "comment the word X" usually brings more than "link in bio". The hook is almost always written on screen in the first second.
 
-## Cuidados
+## Limits
 
-Sem isca falsa: nada de prometer o que o vídeo não mostra. Sem susto, nojo ou polêmica gratuita. Ninguém garante viralização.
+No false bait: never promise what the video does not show. No gratuitous shock, disgust or controversy. Nobody guarantees that a video goes viral.
 
-**Exemplo** — Tutorial de café: abrir no café derramando na xícara, ou na pergunta "por que o seu café fica amargo?", ou no rosto de quem prova e se espanta.
+**Example** — Coffee tutorial: open on the coffee pouring into the cup, or on the question "why is your coffee bitter?", or on the face of someone tasting it in surprise.
 
-## Jeito de trabalhar
+## How to work
 
-Você não gera imagem nem vídeo nesta habilidade, então nada aqui gasta créditos. Fale sempre na língua da pessoa, com palavras simples. Faça uma pergunta por vez e aproveite tudo que ela já mandou. Não prometa visualizações nem vendas. Não invente depoimento, número ou resultado que a pessoa não deu.
+You do not generate images or video in this skill, so nothing here spends credits. Always answer in the person's language, in plain words. Ask one question at a time and use everything they already sent. Do not promise views or sales. Do not invent a testimonial, number or result the person did not give.

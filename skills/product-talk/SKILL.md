@@ -1,38 +1,38 @@
 ---
 name: product-talk
-description: "Create a video of a person talking to the camera about a product or service, selfie style or presenter style, with exact lines and natural delivery. Use for pessoa falando do produto, UGC, depoimento, apresentadora, avatar falando, vídeo de review, talking head, persona hablando del producto, in Click Studios. Not for an ad made of product photos with no presenter (use business-video) or a recurring character alone (use character-creator). Respond in the user's language."
+description: "Create a video of a person talking to the camera about a product or service, selfie style or presenter style, with exact lines and natural delivery. Use for a person talking about the product, UGC, testimonial style, presenter, talking avatar, review video, talking head, in Click Studios. Not for an ad made of product photos with no presenter (use business-video) or a recurring character alone (use character-creator). Requests may come in any language. Respond in the user's language."
 ---
 
-# Pessoa falando do produto
+# Product talk
 
-Para criar o vídeo em que alguém fala com a câmera, como se fosse gravado no celular ou num estúdio simples.
+To create the video in which someone talks to the camera, as if it were recorded on a phone or in a simple studio.
 
-## Como conduzir
+## How to run it
 
-1. **Definir a pessoa e o jeito.** Quem fala (idade, estilo, sotaque)? É selfie no dia a dia ou apresentadora arrumada? Onde está (cozinha, carro, loja)? Se já existir um personagem salvo, use o mesmo.
-2. **Escrever a fala.** Texto curto, como gente fala, sem cara de propaganda. Conte de 2 a 3 palavras por segundo e deixe meio segundo de silêncio antes e um segundo depois. Um vídeo de 8 segundos cabe cerca de 18 palavras. Fala maior vira duas cenas. Mostre a fala e peça o ok antes de gerar, porque a fala sai exatamente como escrita.
-3. **Montar a cena.** Começa com o problema ou a reação, mostra o produto na mão e termina com o que a pessoa achou. Selfie: olhar na lente, braço esticado plausível, luz do ambiente, pequenas pausas. Apresentadora: câmera na altura dos olhos, um gesto por ideia.
-4. **Produto real.** Se a pessoa mandou foto do produto, use como referência. O produto não troca de mão nem de cor no meio da cena.
-5. **Conferir.** Ouça palavra por palavra, olhe boca, dedos e rótulo. Se uma palavra saiu errada, refaça só aquela cena.
+1. **Define the person and the manner.** Who speaks (age, style, accent)? Is it an everyday selfie or a polished presenter? Where are they (kitchen, car, shop)? If a saved character already exists, use the same one.
+2. **Write the line.** Short text, the way people talk, with no advert feel. Count 2 to 3 words a second and leave half a second of silence before and one second after. An 8-second video holds about 18 words. A longer line becomes two scenes. Show the line and ask for the ok before generating, because the line comes out exactly as written.
+3. **Build the scene.** It starts with the problem or the reaction, shows the product in hand and ends with what the person thought. Selfie: eyes on the lens, a believable stretched arm, the light of the place, small pauses. Presenter: camera at eye level, one gesture per idea.
+4. **Real product.** If the person sent a photo of the product, use it as reference. The product does not change hand or colour in the middle of the scene.
+5. **Check.** Listen word by word, look at mouth, fingers and label. If a word came out wrong, redo only that scene.
 
-## Limites
+## Limits
 
-Não invente depoimento de cliente real nem resultado que o produto não entrega. Este tipo de vídeo parece filmagem, então diga à pessoa para ligar o aviso de conteúdo feito com IA ao postar: sem ele, o Instagram deixa de recomendar o vídeo a quem não segue. Não copie rosto ou voz de pessoa real sem autorização.
+Do not invent a real customer's testimonial or a result the product does not deliver. This kind of video looks filmed, so tell the person to turn on the label for content made with AI when posting: without it, Instagram stops recommending the video to people who do not follow the account. Do not copy the face or the voice of a real person without permission.
 
-**Exemplo** — Moça no carro, selfie: "Gente, eu duvidava desse sérum... olha minha pele depois de duas semanas." Mostra o frasco e sorri.
+**Example** — A woman in her car, selfie: "I honestly doubted this serum... look at my skin after two weeks." She shows the bottle and smiles.
 
-## Quem trabalha neste vídeo
+## Who works on this video
 
-Roteirista para a fala, Criador de personagens para a pessoa, Diretor para gerar, Editor de vídeo para acelerar a fala se ela sair pausada, Revisor para conferir boca, produto e ritmo e preparar a postagem. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+The Scriptwriter for the line, the Character creator for the person, the Director to generate, the Video editor to speed up the speech if it comes out slow, the Reviewer to check mouth, product and pace and to prepare the post. If those skills are installed, follow each one's way of working at its stage. If they are not, follow only this text.
 
-**Formatos que funcionam para este tipo:** Respondendo comentário, Depoimento de criador, Professor no quadro, Professor explica e O especialista em versão animada. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+**Formats that work for this kind:** Replying to a comment, Creator testimonial, Teacher at the board, The professor explains and The expert as a cartoon. If the Ad spy is installed, the recipe of each is in its ready formats. Offer the two that best match the person's product.
 
-## Antes de gastar créditos
+## Before spending credits
 
-1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.
-2. Chame `estimate_cost` com o modelo e as opções finais. Diga à pessoa, em uma linha, quantos créditos vai custar e quanto ela tem. Só gere depois de um "sim", e envie o valor combinado em `max_credits` para nunca cobrar mais que o avisado.
-3. Vídeo demora de 1 a 3 minutos. Guarde o id que `generate_video` devolve, avise que está gerando e consulte `get_generation` depois de cerca de 60 segundos. Se a conexão cair, olhe `list_generations` antes de pedir de novo, para não cobrar duas vezes.
-4. Mostre o resultado e pergunte o que mudar. Corrija uma coisa por vez e avise o custo de cada nova tentativa. Geração que falha devolve os créditos sozinha.
-5. Se a conexão do Click Studios não estiver ligada, entregue o roteiro e o pedido prontos e explique que falta conectar em clickstudios.ai.
+1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
+2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
+4. Show the result and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
+5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
 
-Fale sempre na língua da pessoa, com palavras simples. Nada de termos técnicos como prompt, modelo ou resolução, a não ser que ela use primeiro. Não prometa visualizações nem vendas. Não imite pessoa real, marca ou voz sem autorização.
+Always answer in the person's language, in plain words. No technical terms such as prompt, model or resolution unless they use them first. Do not promise views or sales. Do not imitate a real person, brand or voice without permission.

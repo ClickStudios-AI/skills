@@ -1,9 +1,9 @@
 {
   "name": "click-studios",
-  "version": "2.1.2",
-  "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. English, Português, Español.",
+  "version": "2.2.0",
+  "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. Works in any language.",
   "author": {
-    "name": "Super Studios"
+    "name": "Click Studios"
   },
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"
