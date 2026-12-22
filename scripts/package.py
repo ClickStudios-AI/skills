@@ -19,7 +19,7 @@ SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json'
 EXTRA = {
     'ad-image': ['scripts/make_slide.py'],
     'carousel': ['scripts/make_slide.py', 'references/fit-and-review.md'],
-    'format-spy': ['references/formats.md', 'references/format-requirements.md', 'scripts/compare_pace.py'],
+    'format-spy': ['references/formats.md', 'references/format-requirements.md', 'references/guide-01-08.md', 'references/guide-09-16.md', 'references/guide-17-24.md', 'references/guide-25-32.md', 'references/guide-33-40.md', 'references/guide-41-48.md', 'references/menu.md', 'references/production.md', 'scripts/compare_pace.py'],
     'producer': ['references/gates.md'],
     'start-here': ['references/manual.md'],
     'scriptwriter': ['references/ad-script.md'],
