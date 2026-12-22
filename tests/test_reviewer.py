@@ -81,9 +81,42 @@ class TestVideo(unittest.TestCase):
             names = sorted(Path(p).name for p in report['sheets'])
             self.assertEqual(len([n for n in names if n.startswith('seam-')]), 2)
             self.assertIn('second-by-second-01.jpg', names)
+            self.assertTrue(report['work_orders'])
+            self.assertTrue(all(w['send_to'] in ('video-editor', 'scene-director') for w in report['work_orders']))
+            self.assertTrue(report['verdict'].startswith('send back'))
             with contextlib.redirect_stderr(io.StringIO()) as shown:
                 self.assertEqual(c.main([str(folder / 'missing.mp4')]), 1)
             self.assertIn('ERROR', shown.getvalue())
+
+
+    def test_frozen_picture_cuts_and_before_after(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            old, new = folder / 'old.mp4', folder / 'new.mp4'
+            # 6 s with a hard cut at 3 s (the picture turns into a red field) and the picture frozen from 1 s to 2 s
+            base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi',
+                    '-i', 'testsrc=size=270x480:rate=30:duration=6', '-c:v', 'libx264', '-preset', 'ultrafast',
+                    '-pix_fmt', 'yuv420p']
+            cut = "drawbox=t=fill:color=red:enable='gte(t,3)',split[a][b];[a][b]freezeframes=first=30:last=60:replace=30"
+            subprocess.run(base[:-6] + ['-vf', cut] + base[-6:] + [str(old)], check=True)
+            # the fix: the same video with a box drawn from 4 s to 4.5 s, nothing else touched
+            subprocess.run(base[:-6] + ['-vf', cut + ",drawbox=x=20:y=20:w=80:h=80:t=fill:color=blue:"
+                                        "enable='between(t,4,4.5)'"] + base[-6:] + [str(new)], check=True)
+            report = c.review(old, sheet_folder=folder / 'a', zooms=['3.0:0.25,0.25,0.5,0.5'])
+            self.assertTrue(any(abs(t - 3.0) < 0.05 for t in report['picture']['cuts']), report['picture']['cuts'])
+            self.assertTrue(any(abs(f['at'] - 1.0) < 0.1 for f in report['picture']['frozen']), report['picture'])
+            self.assertIn('freezes', ' '.join(report['problems']))
+            self.assertIn('video-editor', [w['send_to'] for w in report['work_orders']])
+            names = [Path(x).name for x in report['sheets']]
+            self.assertTrue(any(n.startswith('cut-0003.0') for n in names), names)
+            self.assertTrue(Path(report['zooms'][0]).exists())
+            diff = c.review(new, sheet_folder=folder / 'b', before=old)['before_after']
+            self.assertEqual(len(diff['changed']), 1, diff)
+            self.assertAlmostEqual(diff['changed'][0]['start'], 4.0, delta=0.1)
+            self.assertAlmostEqual(diff['changed'][0]['end'], 4.5, delta=0.1)
+            self.assertTrue(Path(diff['sheets'][0]).exists())
+            with self.assertRaises(ValueError):
+                c.review(old, zooms=['3.0:0.9,0.9,0.5,0.5'], sheet_folder=folder / 'c')
 
 
 if __name__ == '__main__':

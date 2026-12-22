@@ -18,7 +18,7 @@ The Click Studios connection gives the assistant access to image and video model
 | [Character creator](skills/character-creator/SKILL.md) | Creates a character that stays the same across videos. |
 | [Set creator](skills/set-designer/SKILL.md) | Creates recurring places, objects, logo and screens. |
 | [Video editor](skills/video-editor/SKILL.md) | Joins the scenes, sets pace and volume, adds captions and exports for each network. |
-| [Reviewer](skills/reviewer/SKILL.md) | Checks and measures the video, says whether it holds attention and prepares the post. |
+| [Reviewer](skills/reviewer/SKILL.md) | Checks the video frame by frame, sends each fix back to the right specialist until it passes, says whether it holds attention and prepares the post. |
 | [Translator](skills/translator/SKILL.md) | Takes the same video to another language. |
 
 The producer, scriptwriter, opening creator, reviewer and video editor generate no images or video. They spend no credits.

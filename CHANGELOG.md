@@ -1,5 +1,14 @@
 # Click Studios Skills
 
+## 2.4.0
+
+The reviewer sends the work back until the video is good.
+
+- Reviewer: it no longer fixes or approves on its own. Every problem becomes a work order with the second, the frame, the evidence, the severity and the smallest change that solves it, addressed to the specialist who owns that fix: the Video editor for cuts, pauses, speed, text and volume; the Director for a shot to regenerate; the Character creator or Set creator when a face or a place drifts; the Scriptwriter, Opening creator or Translator for words. It checks the new version, closes or reopens each order, goes three rounds at most and never hands over a video with a serious or medium order open.
+- Reviewer: four tests before an order is sent (visible on a phone at normal speed, not on purpose, not a normal edit, still there when enlarged), so that no round is spent on a false alarm.
+- `check_video.py` finds the cuts by itself and writes a strip at each one (two frames before, two after), finds picture that freezes while the video plays, enlarges any part of the picture around a moment with `--zoom`, and with `--before` says which seconds changed against the previous version and writes a before and after sheet. Every measured failure comes out as a work order already addressed to its owner.
+- Video editor and Director: how to answer a work order (only the change asked, a new file, the seconds that changed).
+
 ## 2.3.0
 
 What years of ads that sold taught, written into the team.
