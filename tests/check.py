@@ -8,6 +8,8 @@ def read(p):
 
 SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
 RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend'}
+GUIDES={'start-here'}
+ALL=SPECIALISTS|RECIPES|GUIDES
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
 
 class TestStudio(unittest.TestCase):
@@ -17,7 +19,7 @@ class TestStudio(unittest.TestCase):
         self.assertEqual(read('.mcp.json')['mcpServers']['click-studios']['url'],'https://clickstudios.ai/mcp')
     def test_skills(self):
         entries=list((ROOT/'skills').glob('*/SKILL.md'))
-        self.assertEqual({p.parent.name for p in entries},SPECIALISTS|RECIPES)
+        self.assertEqual({p.parent.name for p in entries},ALL)
         catalog=(ROOT/'docs/catalog.md').read_text(encoding='utf8')
         for p in entries:
             s=p.read_text(encoding='utf8')
@@ -26,13 +28,13 @@ class TestStudio(unittest.TestCase):
             self.assertGreater(len(s),750)
             self.assertIn('/'+p.parent.name+'/SKILL.md',catalog)
     def test_only_real_tools(self):
-        """A team skill may only name tools the Click Studios connection really has."""
-        for name in SPECIALISTS|RECIPES:
+        """A skill may only name tools the Click Studios connection really has."""
+        for name in ALL:
             for tool in re.findall(r'`([a-z_0-9]+)`',(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')):
                 if '_' in tool: self.assertIn(tool,TOOLS,(name,tool))
     def test_spending_block(self):
-        """A team skill that can generate shows the cost first; the planning ones say they spend nothing."""
-        for name in SPECIALISTS|RECIPES:
+        """A skill that can generate shows the cost first; the ones that cannot say they spend nothing."""
+        for name in ALL:
             s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
             self.assertTrue(('estimate_cost' in s) != ('nothing here spends credits' in s),name)
     def test_descriptions_have_boundaries(self):
@@ -86,6 +88,23 @@ class TestStudio(unittest.TestCase):
         self.assertNotIn('## Unreleased',log)
         self.assertEqual(log.index('\n## '),log.index('\n## '+version+'\n'))
         self.assertNotIn('version',read('.claude-plugin/marketplace.json')['plugins'][0])
+    def test_manual_covers_the_whole_pack(self):
+        """The guide's manual has an entry for every skill, agrees with each one about credits and states the current version."""
+        manual=(ROOT/'skills/start-here/references/manual.md').read_text(encoding='utf8')
+        rows=re.findall(r'^\| \[([a-z-]+)\]\([^)]+\) \| ([^|]+?) \|',(ROOT/'docs/catalog.md').read_text(encoding='utf8'),re.M)
+        self.assertEqual({folder for folder,_ in rows},ALL)
+        for folder,name in rows:
+            if folder in GUIDES: continue
+            entry=re.search(r'^### '+re.escape(name)+r'\n(.*?)(?=^##)',manual,re.M|re.S)
+            self.assertTrue(entry,'No entry for '+name+' in the manual')
+            for part in ('Does','Bring','You get','Credits','Say'):
+                self.assertIn('- **'+part+':** ',entry.group(1),(name,part))
+            said=re.search(r'^- \*\*Credits:\*\* (\w+)',entry.group(1),re.M).group(1)
+            free='nothing here spends credits' in (ROOT/'skills'/folder/'SKILL.md').read_text(encoding='utf8')
+            self.assertEqual(said,'None' if free else 'Yes',name)
+            self.assertIn('| '+name+' |',manual,name+' is missing from "Which one for what"')
+        self.assertIn('\nVersion '+read('plugin.json')['version']+'.\n',manual,
+            'Update "This version" in skills/start-here/references/manual.md')
     def test_links(self):
         for p in ROOT.rglob('*.md'):
             if '.git' in p.parts:continue

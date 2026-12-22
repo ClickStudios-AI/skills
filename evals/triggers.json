@@ -244,6 +244,34 @@
     "skill": "viral-trend"
   },
   {
+    "query": "I just installed the Click Studios skills. What can I do with them?",
+    "skill": "start-here"
+  },
+  {
+    "query": "Show me the Click Studios guide.",
+    "skill": "start-here"
+  },
+  {
+    "query": "What does each specialist of the Click Studios team do? I want the full list.",
+    "skill": "start-here"
+  },
+  {
+    "query": "What is new in this version of the Click Studios skills?",
+    "skill": "start-here"
+  },
+  {
+    "query": "I just installed this and I do not know where to start. How does it work?",
+    "skill": "start-here"
+  },
+  {
+    "query": "Acabo de instalar Click Studios. ¿Qué puedo hacer con esto?",
+    "skill": "start-here"
+  },
+  {
+    "query": "Je viens d'installer Click Studios. Qu'est-ce que ça fait exactement ?",
+    "skill": "start-here"
+  },
+  {
     "query": "Summarize this PDF contract for me.",
     "skill": null
   },

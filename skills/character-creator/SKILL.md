@@ -30,13 +30,15 @@ For the person to have a character, mascot or presenter that looks the same in e
 
 **A cast of opposites.** Side by side, nobody repeats height, width, head shape or nose. The generator mixes two characters that look alike. Note each one's height and the relation between them ("her head reaches his shoulder").
 
-**Details that give life.** Eyes with white showing on both sides and eyelids with thickness. Hair in big locks, matte, with a few loose strands at the edge. Skin with texture and warmer colour on nose, cheeks and ears. Hands a little large and simple. Age in a drawing: drooping eyelids, larger ears and nose, a few deep folds.
+**Animated, not a toy and not a person.** In a 3D animated style the animated look lives in the body, not in the face: a head too large for the body and body proportions pushed, with a face of ordinary proportions. Write the height in heads: about five heads tall reads as a feature animation. Too cartoonish? Add heads and take exaggeration off the face. Too human? Take heads away and say that the head is too large for the body.
+
+**Details that give life.** Eyes with white showing on both sides and eyelids with thickness. Hair in big locks, matte, with a few loose strands at the edge. Skin with texture and warmer colour on nose, cheeks and ears: on dark skin, a deep red-orange. Under the eyes the skin is only a little cooler than around it, never darker, or the face looks bruised. A beard is a soft matte tint over the skin, not strand by strand. Hands a little large and simple. Age in a drawing: drooping eyelids, larger ears and nose, a few deep folds.
 
 **Clothes with a story.** A fabric you can recognize, a pattern, a seam, wear where the hand holds. One identity piece that appears in every video and carries the only strong colour. The rest stays more muted.
 
 **In the main image.** Neutral expression, empty hands, nothing drawn on the skin without a reason (a pen mark becomes a tattoo). The acting stays for the sheet and the video, where the character is free to cry, shout and jump.
 
-**Full sheet.** On top, four whole-body views at the same scale: front, three-quarter, profile and back. Below, a row of eight faces: neutral, closed smile, laughing, sad, surprised, confused, angry and speaking. Plain grey background, no text or dividers. The sheet is always generated from the approved image.
+**Full sheet.** On top, four whole-body views at the same scale: front, three-quarter, profile and back. Below, a row of eight faces: neutral, closed smile, laughing, sad, surprised, confused, angry and speaking. Plain grey background, no text or dividers. Whatever the character always wears or carries (a cap, glasses, a bag) is declared in all four views, profile and back included. The sheet is always generated from the approved image.
 
 **The approved image becomes the truth.** If it came out different from the text and the person liked it, the character is now the one in the image. Describe what is in the image.
 

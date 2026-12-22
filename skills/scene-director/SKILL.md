@@ -28,6 +28,7 @@ Read the [generation rules](references/generation-rules.md) before writing the r
 - **Nothing in quotes except the lines.** Whatever looks like a line gets spoken.
 - **Fixed count of objects, one per hand, screens lit,** and positions anchored to the frame, never to another person.
 - **A tail of 2 seconds** after the last line, faces still moving.
+- **Lips closed where nobody on screen speaks,** such as under a narrator, and a seating line when several people share a table.
 - **A voice generated apart from the picture uses the best voice model the catalog has,** with the cost said first. Mouth and sound only match in the clip's own sound. The Video editor lays that voice over the scenes.
 
 ## How a saved element enters a request

@@ -37,6 +37,7 @@ The person in the problem, the turn, the payoff.
 - Required takes: the delivery arriving and the person using the product, with a card of the real product.
 - The end is the seller's standard closing, the one that already sold, inviting to the next step.
 - The narration runs a little faster than recorded; lines of a real person inside the story stay at normal speed.
+- While the narrator speaks, nobody on screen moves the lips: every request of a narrated scene says so.
 - No small-print notice at the top.
 
 ## Round-table conversation

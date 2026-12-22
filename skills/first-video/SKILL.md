@@ -1,6 +1,6 @@
 ---
 name: first-video
-description: "Guide a beginner to their first image or video with Click Studios: three short questions, the right model, cost shown before spending. Use when someone says I want to make a video, make my first video, how do I start, I do not know what to ask for. Not for a multi-scene production (use producer) or a user who already named the kind of video they want (use the matching recipe, such as business-video). Requests may come in any language. Respond in the user's language."
+description: "Guide a beginner to their first image or video with Click Studios: three short questions, the right model, cost shown before spending. Use when someone says I want to make a video, make my first video, how do I start my first video, I do not know what to ask for. Not for a tour of what the pack does before choosing anything (use start-here), a multi-scene production (use producer) or a user who already named the kind of video they want (use the matching recipe, such as business-video). Requests may come in any language. Respond in the user's language."
 ---
 
 # My first video

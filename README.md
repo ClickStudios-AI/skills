@@ -2,9 +2,17 @@
 
 **A video team inside your assistant.** Ten specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
-[Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
+[Manual](skills/start-here/references/manual.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
 The Click Studios connection gives the assistant access to image and video models. The skills teach it to work like a video team: ask little, show the cost before spending and deliver scene by scene. Write to your assistant in your own language: it answers in the language you use.
+
+## Start here
+
+After installing, say this to your assistant, in your own language:
+
+> I just installed Click Studios. Show me the guide.
+
+[Start here](skills/start-here/SKILL.md) welcomes you, shows what the team does and asks what you want to make first. It answers from the pack's [manual](skills/start-here/references/manual.md): what each specialist does, what to bring, what comes back, what spends credits and what to do when something goes wrong. It spends no credits.
 
 ## The specialists
 
