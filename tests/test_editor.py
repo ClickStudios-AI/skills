@@ -2,12 +2,16 @@
 import contextlib
 import io
 import json
+import math
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/video-editor/scripts'))
@@ -35,6 +39,21 @@ class TestPlan(unittest.TestCase):
         lines = m.wrap('Is your coffee bitter? Look at this right now', 20)
         self.assertEqual(' '.join(lines), 'Is your coffee bitter? Look at this right now')
         self.assertTrue(all(len(x) <= 20 for x in lines))
+
+    def test_wrap_in_scripts_without_spaces(self):
+        japanese = 'あなたのコーヒーは苦いですか今すぐこれを見てください'
+        lines = m.wrap(japanese, 28)                                     # a wide letter takes the room of two
+        self.assertEqual(''.join(lines), japanese)
+        self.assertEqual(len(lines), 2)
+        self.assertTrue(all(m.letters(x) <= 28 for x in lines))
+        thai = 'กาแฟของคุณขมไหมดูสิ่งนี้เดี๋ยวนี้เลยครับ'
+        lines = m.wrap(thai, 16)
+        self.assertEqual(''.join(lines), thai)
+        self.assertTrue(all(m.letters(x) <= 16 for x in lines))
+        self.assertFalse(any(unicodedata.category(x[0])[0] == 'M' for x in lines))   # no mark torn from its letter
+        self.assertEqual(m.wrap('커피가 쓴가요? 지금 바로 이걸 보세요', 16), ['커피가 쓴가요?', '지금 바로 이걸', '보세요'])
+        notes = m.check(self.plan(captions=[dict(start=0, end=2, text=japanese * 2)]), self.probes())
+        self.assertIn('more than 2 lines', ' '.join(notes))              # and a long one is caught, as in any language
 
     def test_defaults_and_total(self):
         plan = self.plan()
@@ -64,6 +83,13 @@ class TestPlan(unittest.TestCase):
             self.plan(speed=3),
             self.plan(speed='fast'),
             self.plan(speed=1.2, captions=[dict(start=7, end=8.5, text='after the faster end')]),
+            dict(scenes=[dict(file='a.mp4', start='0:01', end=3)]),      # said as a clear error, not a crash
+            self.plan(captions=[dict(end=1, text='no start')]),
+            self.plan(captions=[dict(start=0, end=1, text=5)]),
+            self.plan(captions=[dict(start=0, end=1, text='hi', y=1.4)]),
+            self.plan(captions=[dict(start=0, end=1, text='hi', y='top')]),
+            dict(scenes=[dict(file='a.mp4', focus='left')]),
+            dict(scenes=[dict(file='a.mp4', focus=[0.5, 2])]),
         ]
         for plan in cases:
             with self.assertRaises(m.PlanError, msg=plan):
@@ -121,6 +147,83 @@ class TestPlan(unittest.TestCase):
         ad = m.ass(caps, 1080, 1920, 'ad')
         self.assertIn('IS YOUR COFFEE\\NBITTER?', ad)
         self.assertIn(',5,', ad.split('\nStyle: ')[1].split('\n')[0])     # middle of the screen
+
+    def test_one_caption_can_move_off_a_face(self):
+        caps = [dict(start=0, end=1, text='Stays in the standard place'), dict(start=1, end=2, text='Moved up', y=0.25)]
+        lines = m.ass(caps, 1080, 1920).strip().split('\n')
+        self.assertTrue(lines[-2].endswith(',Caption,Stays in the standard place'))
+        self.assertTrue(lines[-1].endswith(',Caption,{\\an5\\pos(540,480)}Moved up'))
+        self.assertEqual(m.check(self.plan(captions=caps), self.probes()), [])
+        low = [dict(start=0, end=1, text='Under the app buttons', y=0.9)]
+        self.assertIn('4:5', ' '.join(m.check(self.plan(captions=low), self.probes())))
+        wide = m.check(self.plan(format='16:9', captions=low), self.probes())
+        self.assertNotIn('4:5', ' '.join(wide))                          # a wide video has no such crop
+
+    def test_focus_keeps_the_subject_in_the_crop(self):
+        plan = self.plan(format='1:1')
+        plan['scenes'][0]['focus'] = [0.5, 0.2]                          # the face is near the top of scene 1
+        probes = self.probes()
+        m.check(plan, probes)
+        args = m.command(plan, probes, 'out.mkv')
+        graph = args[args.index('-filter_complex') + 1]
+        first, second = graph.split('[v0];')[0], graph.split('[1:v]')[1].split('[v1];')[0]
+        self.assertIn('crop=1080:1080:clip(iw*0.5000-540\\,0\\,iw-1080):clip(ih*0.2000-540\\,0\\,ih-1080)', first)
+        self.assertIn('crop=1080:1080,setsar', second)                   # the other scene stays centred
+
+    def test_silence_at_the_edges_of_a_scene(self):
+        found = [(0.0, 0.2), (1.0, 1.5), (2.0, 2.1), (4.4, 5.0)]         # a scene from 1 s to 6 s of its file
+        self.assertEqual(m.inner_pauses(found, 1.0, 6.0), [(2.0, 2.5)])  # only the long one inside is sped through
+        self.assertEqual(m.edge_silence(found, 1.0, 6.0), (0.2, 0.6))
+        plan = self.plan()
+        m.check(plan, self.probes())
+        self.assertEqual(m.join_notes(plan, {0: (0.1, 0.1), 1: (0.1, 0.4)}), [])   # 0.2 s where they meet is fine
+        notes = m.join_notes(plan, {0: (0.5, 0.4), 1: (0.2, 0.0)})
+        self.assertEqual(len(notes), 2)
+        self.assertIn('starts with 0.50 s', notes[0])
+        self.assertIn('scenes 1 and 2 meet', notes[1])
+        self.assertIn('"end" of scene 1 near 4.20', notes[1])            # 4.5 - 0.4 + a tenth of a second kept
+        plan['speed'] = 2.0
+        self.assertEqual(m.join_notes(plan, {0: (0.5, 0.3), 1: (0.2, 0.0)}), [])    # at double speed it is 0.25 s
+
+    def level(self, loudness_at):
+        """Run the volume search against a pretend voice. Returns (result, the gains tried, in order)."""
+        tried = []
+
+        def run(args, **kw):
+            if '-af' in args:
+                chain = args[args.index('-af') + 1]
+                tried.append((float(re.search(r'volume=(-?[\d.]+)dB', chain).group(1)),
+                              float(re.search(r'limit=([\d.]+)', chain).group(1))))
+            return subprocess.CompletedProcess(args, 0, '', '')
+
+        def measure(file):
+            if str(file) == 'joined.mkv':
+                return -19.0, -3.0
+            gain, limit = tried[-1]
+            return round(loudness_at(gain), 2), round(20 * math.log10(limit) + 0.3, 2)   # the encoder adds a little
+
+        with mock.patch.object(m.subprocess, 'run', run), mock.patch.object(m, 'measure', measure):
+            return m.level('joined.mkv', 'sound.m4a', -9.0), [gain for gain, _ in tried]
+
+    def test_volume_stops_when_more_gain_stops_paying(self):
+        # a voice that follows the gain up to -13 LUFS and then barely moves, as real speech does under a limiter
+        result, gains = self.level(lambda gain: -19.0 + gain if gain <= 6 else -13.0 + (gain - 6) * 0.05)
+        self.assertLessEqual(max(gains), 10.0 + m.MAX_PUSH)              # never tens of decibels of room noise
+        self.assertLessEqual(len(gains), 4)
+        self.assertLess(result[0], -12.0)                                # reported as it is: the caller warns
+        self.assertLessEqual(result[1], m.PEAK_CEILING)
+
+    def test_volume_delivers_the_best_try_not_the_last(self):
+        # past 10 dB of gain this sound gets quieter again: the file on disk must be the first try
+        result, gains = self.level(lambda gain: -10.5 - max(0.0, gain - 10.0) * 0.5)
+        self.assertEqual(result[0], -10.5)
+        self.assertGreater(max(gains), 10.0)
+        self.assertEqual(gains[-1], 10.0)                                # written again with the best setting
+
+    def test_volume_reaches_the_target_when_the_sound_allows(self):
+        result, gains = self.level(lambda gain: -19.0 + gain * 0.7)     # a limiter that gives 0.7 per decibel
+        self.assertAlmostEqual(result[0], -9.0, delta=m.LOUDNESS_TOLERANCE / 2)
+        self.assertLessEqual(len(gains), 6)
 
     def test_command(self):
         plan = self.plan()
@@ -228,6 +331,32 @@ class TestRender(unittest.TestCase):
             plan.update(volume='social', output='social.mp4')
             (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
             self.assertAlmostEqual(m.assemble(folder / 'plan.json')['loudness']['lufs'], -14.0, delta=0.5)
+            plan.update(output='talk.mp4')                               # the result may never replace an original
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            with self.assertRaises(m.PlanError):
+                m.assemble(folder / 'plan.json', only_check=True)
+
+    def test_dead_time_where_two_scenes_meet_is_pointed_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.clip(folder, 'one.mp4', '240x426', 3, True, gap=(2.4, 3))      # ends on 0.6 s of silence
+            self.clip(folder, 'two.mp4', '240x426', 3, True, gap=(0, 0.3))      # starts on 0.3 s of silence
+            plan = dict(tighten_pauses=True, scenes=[dict(file='one.mp4'), dict(file='two.mp4')])
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            report = m.assemble(folder / 'plan.json', only_check=True)
+            self.assertEqual(report['pauses'], [])                       # nothing inside a scene to tighten
+            note = ' '.join(report['warnings'])
+            self.assertIn('scenes 1 and 2 meet', note)
+            self.assertRegex(note, r'"end" of scene 1 near 2\.[45]')
+
+    def test_a_phone_video_stored_lying_down(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.clip(folder, 'flat.mp4', '320x180', 1, False)
+            subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-display_rotation', '90',
+                            '-i', str(folder / 'flat.mp4'), '-c', 'copy', str(folder / 'phone.mp4')], check=True)
+            made = m.probe(folder / 'phone.mp4')
+            self.assertEqual((made['width'], made['height']), (180, 320))   # read the way it is shown: upright
 
 
 if __name__ == '__main__':

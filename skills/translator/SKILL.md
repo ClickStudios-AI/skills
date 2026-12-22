@@ -5,16 +5,22 @@ description: "Takes an approved video to another language: adapts the lines to f
 
 # Translator
 
-Takes the same video to another language, without losing the timing of the lines or the look of the character.
+Takes the same video to another language, without losing the timing of the lines or the look of the character. A translated version is a new video: it goes through the Reviewer before the person gets it.
 
 ## How to run it
 
-1. **Receive the original.** The script with the lines and the length of each scene, and which language and country it is going to. The same language changes from country to country: Spanish for Mexico and for Spain, English for the United States and for the United Kingdom, are different versions.
-2. **Adapt, do not translate word for word.** The new line has to fit the same time, at 2 to 3 words a second. Languages differ in length: if the line gets long, shorten the sentence and keep the idea. Slang and jokes become the ones of the target country.
+1. **Receive the original.** The script with the lines and the length of each scene, the scene files or the version of the video without captions, and which language and country it is going to. Captions burned into a video cannot be taken off: without the clean version, the captioned scenes are made again. The same language changes from country to country: Spanish for Mexico and for Spain, English for the United States and for the United Kingdom, are different versions.
+2. **Adapt, do not translate word for word.** The new line has to fit the same time. Say it at a natural pace and count the seconds: in a language written with spaces, natural speech runs near 2 to 3 words a second. Languages differ in length: if the line gets long, shorten the sentence and keep the idea. Slang and jokes become the ones of the target country.
 3. **Check what changes from country to country.** Price and currency, measures, phone number, product name, and claims the person may or may not make there. Ask instead of converting on your own.
 4. **Show side by side.** A table per scene: original line, new line, seconds. Ask for the ok before any generation.
-5. **Choose the cheapest path.** A scene with no speech and no text: reuse as is. A scene with only narration or captions: swap in the edit, with the Video editor. A scene with a character speaking: generate only that one again, with the same character and the same opening image, and the new line.
-6. **Deliver.** The new scenes, the captions in the new language with their timings, and the translated post caption.
+5. **Choose the cheapest path, scene by scene.**
+   - No speech and no text: reuse as is.
+   - Captions or text added in the edit: the Video editor swaps them. Nothing is generated.
+   - Text drawn inside the picture (a sign, a letter, a screen): the Set creator redoes that image in the new language and only that scene is generated again. Covering it in the edit is only for text that hides nothing.
+   - A character speaking: generate only that scene again, the same way the original was made, with the new line. The same opening image, or the same saved alias with a model that lists reference images in `list_models`: never both in one request.
+   - Narration recorded apart from the picture: generate the new voice with `generate_audio`, in the voice closest to the original that the catalog has. The picture is reused.
+6. **Hand over for the edit and the review.** The new scenes and voices, and the captions in the new language with their timings, go to the Video editor. The finished version goes to the Reviewer, which checks the new lines, captions and joins like those of any video. Deliver the translated post caption with it.
+7. **A work order from the Reviewer.** A caption or a line in the wrong language, or a translation that sounds wrong: change only that text or that line, keep the rest word for word, and say which scene the change knocks down.
 
 ## Limits
 

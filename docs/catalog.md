@@ -12,8 +12,8 @@
 | [character-creator](../skills/character-creator/SKILL.md) | Character creator | Creates a character that stays the same across videos. |
 | [set-designer](../skills/set-designer/SKILL.md) | Set creator | Creates recurring places, objects, logo and screens. |
 | [video-editor](../skills/video-editor/SKILL.md) | Video editor | Joins the scenes, sets pace and volume, adds captions and exports for each network. |
-| [reviewer](../skills/reviewer/SKILL.md) | Reviewer | Checks the video frame by frame, sends each fix back to the right specialist until it passes, says whether it holds attention and prepares the post. |
 | [translator](../skills/translator/SKILL.md) | Translator | Takes the same video to another language. |
+| [reviewer](../skills/reviewer/SKILL.md) | Reviewer | Checks the video frame by frame, sends each fix back to the right specialist until it passes, says whether it holds attention and prepares the post. |
 
 ## Video recipes
 
