@@ -208,6 +208,18 @@
   "skill": "animation-studio"
  },
  {
+  "query": "Meu vídeo de IA ficou com a fala muito pausada, acelera uns 20% sem deixar a voz fina.",
+  "skill": "video-editor"
+ },
+ {
+  "query": "Deixa esse vídeo mais dinâmico, só na velocidade, sem cortar.",
+  "skill": "video-editor"
+ },
+ {
+  "query": "Acelerei o vídeo, vê se passou do ponto ou se ainda está lento.",
+  "skill": "reviewer"
+ },
+ {
   "query": "Resume este contrato em PDF para mim.",
   "skill": null
  },

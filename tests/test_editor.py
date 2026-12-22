@@ -60,10 +60,30 @@ class TestPlan(unittest.TestCase):
             self.plan(legendas=[dict(inicio=2, fim=1, texto='oi')]),
             self.plan(legendas=[dict(inicio=0, fim=2, texto='a'), dict(inicio=1, fim=3, texto='b')]),
             self.plan(legendas=[dict(inicio=8, fim=12, texto='tarde demais')]),
+            self.plan(velocidade=3),
+            self.plan(velocidade='rapido'),
+            self.plan(velocidade=1.2, legendas=[dict(inicio=7, fim=8.5, texto='depois do fim acelerado')]),
         ]
         for plan in cases:
             with self.assertRaises(m.ErroDoPlano, msg=plan):
                 m.conferir(plan, self.probes())
+
+    def test_speed(self):
+        plan = self.plan(velocidade=1.25)
+        plan['cenas'][1]['velocidade'] = 1.0                             # a scene can keep its own speed
+        probes = self.probes()
+        self.assertEqual(m.conferir(plan, probes), [])
+        self.assertAlmostEqual(m.duracao_total(plan), 4.0 / 1.25 + 5.0)
+        graph = ' '.join(m.comando(plan, probes, 'out.mp4'))
+        self.assertIn('[0:v]trim=start=0.500:end=4.500,setpts=(PTS-STARTPTS)/1.2500', graph)
+        self.assertIn('asetpts=PTS-STARTPTS,atempo=1.2500', graph)      # voice follows the picture, pitch kept
+        self.assertIn('[1:v]trim=start=0.000:end=5.000,setpts=PTS-STARTPTS,', graph)
+        self.assertEqual(graph.count('atempo'), 1)
+        self.assertIn('afade=t=out:st=3.160', graph)                     # fade lands at the new, shorter end
+        self.assertIn('40% mais rápida', ' '.join(m.conferir(self.plan(velocidade=1.4), self.probes())))
+        plain = self.plan()
+        m.conferir(plain, probes)
+        self.assertNotIn('atempo', ' '.join(m.comando(plain, probes, 'out.mp4')))
 
     def test_caption_files(self):
         caps = [dict(inicio=0.1, fim=1.4, texto='Seu café fica amargo?'), dict(inicio=61.5, fim=63, texto='Chama {já}')]
@@ -106,6 +126,15 @@ class TestRender(unittest.TestCase):
         subprocess.run(args + ['-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p',
                                str(folder / name)], check=True)
 
+    def pitch(self, video):
+        """Tone of the first half second, in Hz rounded to 10, counted from zero crossings."""
+        raw = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-i', str(video), '-t', '0.5',
+                              '-ss', '0.1', '-ac', '1', '-ar', '48000', '-f', 's16le', '-'],
+                             capture_output=True, check=True).stdout
+        samples = [int.from_bytes(raw[i:i + 2], 'little', signed=True) for i in range(0, len(raw) - 1, 2)]
+        crossings = sum(1 for a, b in zip(samples, samples[1:]) if a < 0 <= b)
+        return round(crossings / (len(samples) / 48000) / 10) * 10
+
     def test_joins_two_scenes(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -126,6 +155,14 @@ class TestRender(unittest.TestCase):
                 self.assertEqual((made['largura'], made['altura'], made['tem_audio']), (1080, 1080, True))
                 self.assertAlmostEqual(made['duracao'], 1.8, delta=0.2)
             self.assertFalse((folder / '_legenda.ass').exists())
+            plan.update(velocidade=1.25, saida='rapido.mp4', legendas=[])
+            (folder / 'plano.json').write_text(json.dumps(plan), encoding='utf8')
+            fast = m.montar(folder / 'plano.json')
+            self.assertAlmostEqual(fast['duracao'], 1.44)
+            self.assertAlmostEqual(fast['duracao_sem_acelerar'], 1.8)
+            self.assertAlmostEqual(m.sondar(folder / 'rapido.mp4')['duracao'], 1.44, delta=0.2)
+            self.assertEqual(self.pitch(folder / 'final-sem-legenda.mp4'), 440)
+            self.assertEqual(self.pitch(folder / 'rapido.mp4'), 440)   # faster, same tone: the voice does not go thin
             with contextlib.redirect_stderr(io.StringIO()) as shown:
                 self.assertEqual(m.main([str(folder / 'missing.json')]), 1)
             self.assertIn('ERRO', shown.getvalue())

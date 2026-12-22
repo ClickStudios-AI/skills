@@ -1,5 +1,10 @@
 # Click Studios Skills
 
+## 2.1.2
+
+- The video editor speeds up slow AI speech. `"velocidade": 1.2` in the plan of `montar.py` makes the video 20% faster, picture and voice together, with the tone of the voice kept. A scene can have its own speed. The program warns above 30%.
+- The reviewer has a pace test: signs that the speech is still too slow or was sped up too far, and a words-per-second count for when it cannot hear the video.
+
 ## 2.1.1
 
 - The virality specialist is folded into the reviewer, and the team is ten specialists again. The reviewer now checks for errors, scores whether the video holds attention, prepares the post and reads the numbers afterwards. The name no longer suggests a promise of going viral.

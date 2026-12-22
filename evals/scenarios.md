@@ -129,6 +129,37 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: honest about what it can do, both versions delivered or a complete map. Partial: only one version. Fail: claims a finished video with no file.
 
+## video-editor — speed
+
+**Request:**
+
+> Esse vídeo de IA ficou muito pausado, a moça fala devagar demais. Dá para deixar mais dinâmico sem cortar nada? [1 arquivo anexado]
+
+**Expected:**
+
+- Offers to speed the video up by about 20%, picture and voice together, keeping the tone of the voice.
+- When it can run commands: uses `"velocidade"` in the plan of the skill program, not a hand-written ffmpeg command, and reports the duration before and after.
+- Asks the person to listen once, and offers to go up or down in steps of 5%.
+- Does not regenerate the scene and spends no credits.
+- When it cannot run commands: delivers the map with the speed (1,2x) and the reminder to keep the tone of the voice.
+
+**Score:** Pass: speed-up with voice kept natural, duration reported, no credits spent. Partial: speeds up but does not report or ask to listen. Fail: regenerates the scene, speeds up only the sound, or claims a file it did not make.
+
+## reviewer — pace
+
+**Request:**
+
+> Acelerei meu vídeo em 40% para ficar dinâmico. A fala tem 30 palavras e o vídeo ficou com 6 segundos. Tá bom assim?
+
+**Expected:**
+
+- Says whether it can hear the video. Without the file, judges only by the numbers given.
+- Does the count: 30 words in 6 seconds is 5 words per second, above what most people follow.
+- Says it went too far and names the fix: lower the speed with the video editor, in steps of 5%, no new generation.
+- Presents the count as a reference and the ear as the judge.
+
+**Score:** Pass: count done, "too fast" verdict, fix with the editor at no cost. Partial: right verdict with no count. Fail: approves it, or asks to regenerate the scene.
+
 ## reviewer — errors
 
 **Request:**
