@@ -108,7 +108,8 @@ def parse(text):
         style, whole = '', False
         if len(part) > 2 and part[0] == part[-1] and part[0] in '*~':
             style, part = ('mark' if part[0] == '*' else 'alert'), part[1:-1]
-            whole = len(part.split()) <= BAND_WHOLE     # a short band is not split in two lines
+            # A short band is not split in two lines: up to three words, or eight characters without spaces.
+            whole = len(part.split()) <= BAND_WHOLE and not (any(wide(c) for c in part) and len(part) > 8)
         opened = len(out)
         for n, row in enumerate(part.split('\n')):
             if n:
@@ -122,7 +123,8 @@ def parse(text):
                     # Writing without spaces between words breaks at any character, except before a closing sign.
                     for i, c in enumerate(word):
                         closes = unicodedata.category(c) in ('Pe', 'Pf', 'Po')
-                        out.append(Tok(c, style, free and i == 0 and not wide(c), (free or i > 0) and not closes))
+                        out.append(Tok(c, style, free and i == 0 and not wide(c),
+                                       (free or i > 0) and not closes and not (whole and len(out) > opened)))
                 else:
                     out.append(Tok(word, style, free, free and not (whole and len(out) > opened)))
                 glued = False
@@ -520,6 +522,15 @@ def find_font(text, asked=None, base=Path('.')):
             first = first or face
             if not face.missing(text):
                 return face
+    # None of the usual ones can write this language: take any font of the computer that can, a bold one first.
+    heavy = lambda name: not any(word in name.lower() for word in ('bold', 'black', 'heavy'))
+    for name in sorted(found, key=lambda n: (heavy(n), n))[:400]:
+        try:
+            face = Face(found[name])
+            if not face.missing(text):
+                return face
+        except OSError:
+            continue
     if first is None:
         raise PlanError('no bold font found on this computer: give one in "font"')
     raise PlanError('no font here can draw: %s. Give one in "font"' % ' '.join(first.missing(text)[:12]))

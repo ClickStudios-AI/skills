@@ -65,6 +65,10 @@ class TestWords(unittest.TestCase):
         lines = m.wrap(tokens, measure('\u4eca') * 4, measure)
         self.assertGreater(len(lines), 1)
         self.assertNotEqual(lines[-1][0].text, '\u3002')      # a full stop does not open a line
+        band = m.parse('\u4eca\u65e5\u4f5c\u3063\u3066*\u4eca\u65e5\u5c4a\u304f*')
+        self.assertEqual([t.breaks for t in band if t.style], [True, False, False, False])   # a short band stays whole
+        for line in m.wrap(band, measure('\u4eca') * 7, measure):
+            self.assertIn(len([t for t in line if t.style]), (0, 4))
 
     def test_wrap_keeps_words_whole_and_inside(self):
         tokens = m.parse('Is your coffee bitter? Look at this right now')
