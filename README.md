@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-**A video team inside your assistant.** Ten specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
+**A video team inside your assistant.** Ten specialists, five ready video recipes and two recipes for carousels and pictures, for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
 [Manual](skills/start-here/references/manual.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
@@ -40,6 +40,13 @@ The producer, scriptwriter, opening creator, reviewer and video editor generate 
 | [Product talk](skills/product-talk/SKILL.md) | Selfie or presenter style video with exact lines. |
 | [Animated story](skills/animated-story/SKILL.md) | Animated story with recurring characters, scene by scene. |
 | [Viral trend](skills/viral-trend/SKILL.md) | Talking animals, fruit dramas, ASMR and other trending formats. |
+
+## Carousel and picture recipes
+
+| Recipe | What it does |
+|---|---|
+| [Carousel](skills/carousel/SKILL.md) | A post people swipe: the story slide by slide and the finished pictures, with the words drawn by a program that spends no credits. |
+| [Ad image](skills/ad-image/SKILL.md) | One picture that sells: the product large, what it is, what the buyer gets and the price, for the feed, a story or a chat message. |
 
 ## Install
 
@@ -97,4 +104,4 @@ Installing spends no credits. Generating images or video does, and every skill s
 
 ## For maintainers
 
-Use Python 3.10+ and run `python -m unittest discover -s tests -p '*.py'` from the repository root. The tests need no account and no external dependencies; the tests that render a video are skipped when ffmpeg is not installed. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing a skill, and run the [behavior scenarios](evals/README.md) after changing what a skill does.
+Use Python 3.10+ and run `python -m unittest discover -s tests -p '*.py'` from the repository root. The tests need no account and no external dependencies; the tests that render a video are skipped when ffmpeg is not installed, and the ones that draw a slide when Pillow is not. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing a skill, and run the [behavior scenarios](evals/README.md) after changing what a skill does.

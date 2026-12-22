@@ -4,12 +4,22 @@
 
 A check at the end of each step, so a rule written in a skill is run and not only read.
 
-- Every specialist and every recipe: the steps now end with a **Check**, two to six yes-or-no questions the assistant answers to itself before the next step. One "no" means the step is fixed first, and the person only sees work that passed. The questions are the rules of that step that were easiest to skip: words counted against the seconds, the image approved before it is animated, an alias only where it works, nothing in quotes except the lines, a price read letter by letter, one question at a time.
+- Every specialist and every recipe, Carousel and Ad image included: the steps now end with a **Check**, two to six yes-or-no questions the assistant answers to itself before the next step. One "no" means the step is fixed first, and the person only sees work that passed. The questions are the rules of that step that were easiest to skip: words counted against the seconds, the image approved before it is animated, an alias only where it works, nothing in quotes except the lines, a price read letter by letter, one question at a time.
 - Before spending credits: one check before any generation. The model comes from today's catalog, the cost and the balance were said, the person said yes to this exact request and the ceiling is the amount agreed.
 - Scriptwriter, Set creator and Video editor: the "before delivering, check" lists moved from the techniques into the step where they apply.
 - The Reviewer is still the last step of every production. The checks catch a skipped rule early; they do not replace the review of the finished video.
 - Character creator gets its checks in its own change.
 - A test fails when a step loses its check, when a check grows long or when the Reviewer stops being last.
+
+## 2.6.0
+
+The first recipes that are not a video: the carousel and the single picture.
+
+- New skill: Carousel. It takes a post people swipe from the first question to the finished slides: one idea told as a story, a cover that speaks of a real worry without judging the reader, four things on a slide at most, real photos first, and one ask at the end. A reference holds the fit of each slide and the review of the whole, for a carousel that sells, one that teaches and a promotion.
+- `make_slide.py`, in the Carousel: draws the slides from a plan with Python and Pillow, with no connection and no credits. Title, photo in a rounded card, text, list, price, a call and the swipe call always at the same place; a highlight band and an alert band that never cut a letter; the title at the largest size that keeps its lines; two photos side by side at the same height; 4:5, 1:1 and 9:16 with the bars of the app left clear. It says what does not fit, which photo repeats or is too small, and how much of a photo the card cuts. It saves a sheet of the slides as the feed shows them and, against an older version, the before and after with only the slides that changed. The font and the colours of the brand go in the plan. Text that runs right to left is refused with a message, not drawn wrong.
+- New skill: Ad image. One picture that sells, for the feed, a story or a chat message: a title that says what the product is, one large picture, what the buyer gets on the left and the price on the right, no drawn button. It keeps real things real (each item of a bundle, the face of a person), and states with their weight the platform rules on personal attributes and on promised results.
+- `make_slide.py` serves both: a list and a price on the same slide go side by side, with the price in a block of its own; the old price is struck out; a product cut out of its background stands whole, with no card around it. The same file lives in both skills and a test keeps the two copies equal.
+- Start here lists the two new recipes, and its manual says that putting a carousel or an ad image together spends nothing.
 
 ## 2.5.0
 

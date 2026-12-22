@@ -7,7 +7,7 @@ def read(p):
     return json.loads((ROOT/p).read_text(encoding='utf8'))
 
 SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
-RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend'}
+RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend','carousel','ad-image'}
 GUIDES={'start-here'}
 ALL=SPECIALISTS|RECIPES|GUIDES
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
@@ -28,6 +28,8 @@ STEP_CHECKS={
     'animated-story':('## The five stages',(1, 2, 3, 4, 5)),
     'viral-trend':('## How to run it',(1, 2, 3, 4, 5, 6)),
     'start-here':('## The first answer',(5,)),
+    'carousel':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 8, 9)),
+    'ad-image':('## How to run it',(1, 2, 3, 4, 5, 6, 7)),
 }
 # Character creator gets its checks in its own change.
 CHECKED_ELSEWHERE={'character-creator'}
@@ -132,7 +134,7 @@ class TestStudio(unittest.TestCase):
         for name,(heading,steps) in STEP_CHECKS.items():
             s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
             self.assertEqual(s.count(gate),1,name)
-            self.assertEqual(last in s,name not in {'reviewer','start-here'},name)
+            self.assertEqual(last in s,name not in {'reviewer','start-here','carousel','ad-image'},name)
             section=s.split('\n'+heading+'\n',1)[1].split('\n## ',1)[0]
             self.assertLess(section.index(gate),section.index('\n1. '),name)
             blocks=dict((int(n),b) for n,b in re.findall(r'^(\d+)\. (.*?)(?=^\d+\. |\n\n|\Z)',section,re.M|re.S))
