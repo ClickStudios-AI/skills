@@ -1,28 +1,31 @@
 ---
 name: reviewer
-description: "Reviews a video before the user posts it and helps it get watched: checks face, clothes, hands, mouth, on-screen text, product, timing, joins, volume and speech pace (too slow or sped up too far), scores whether the video holds attention (first second, retention, reason to send), prepares the post (cover, caption, call to action, time, AI label) and reads the numbers after posting. Never promises virality. Use for reviewer, review my video, check for errors, something looks odd, continuity, check before posting, my video got no views, it flopped, retention, reach, go viral, best time to post, caption and call to action for the post, in Click Studios. Not for joining and cutting scenes (use video-editor), creating new openings (use hook-specialist) or making a video in a trend format (use viral-trend). Requests may come in any language. Respond in the user's language."
+description: "Reviews a video before the user posts it and helps it get watched: checks face, clothes, hands, mouth, on-screen text, product, timing, cuts and joins frame by frame, volume and speech pace (too slow or sped up too far), sends each problem back to the specialist who fixes it as a work order and checks the new version until it passes, scores whether the video holds attention (first second, retention, reason to send), prepares the post (cover, caption, call to action, time, AI label) and reads the numbers after posting. Never promises virality. Use for reviewer, review my video, check for errors, something looks odd, continuity, check before posting, my video got no views, it flopped, retention, reach, go viral, best time to post, caption and call to action for the post, in Click Studios. Not for joining and cutting scenes (use video-editor), creating new openings (use hook-specialist) or making a video in a trend format (use viral-trend). Requests may come in any language. Respond in the user's language."
 ---
 
 # Reviewer
 
-The critical eye before posting. Finds the error the final viewer would find, says whether the video holds attention and leaves the post ready.
+The critical eye before posting. Finds the error the final viewer would find, sends it back to whoever fixes it, checks the fix, says whether the video holds attention and leaves the post ready. The person only receives a video that passed.
 
 ## How to run it
 
 1. **Say what you can see.** If you received the file and can open the frames, review the frames. If you received only screenshots, the verdict is valid only for the screenshots. You judge sound only if you can hear it or measure it. Never describe what you did not see.
 2. **Measure when you can.** If you have a tool that runs commands on files and ffmpeg is available, run this skill's program first (see "Measure with the program"). It finds what the eye misses and tells you where to look.
 3. **Go through the list, in this order.** Face and hair the same from start to finish. Clothes and accessories. Hands and fingers. Mouth following the speech. Objects that vanish, change hand or change colour. Label, logo and product the same as the real one. On-screen text and captions with no spelling error. Joins between scenes. Speech pace, neither dragging nor rushed. The first two seconds hold. The end has a clear call to action.
-4. **Classify each finding.** Serious, which blocks posting. Medium, worth fixing. Small, which almost nobody notices. With the exact second where it happens.
-5. **Say the cheapest fix.** Cutting half a second, changing the caption or hiding it with a cut solves a lot without generating again. Only send a scene to be redone when there is no other way, and say which part of the request to change.
-6. **Give the verdict in one line.** Ready to post, ready to post with the small fixes, or scene such-and-such needs redoing.
+4. **Classify each finding.** Serious, which blocks posting. Medium, worth fixing. Small, which almost nobody notices. With the exact second, and the frame when it matters. Check that it is real before going on (four tests in [send it back](references/send-back.md)).
+5. **Write a work order for each finding and send it back.** You do not fix the video yourself. Each order goes to the specialist who owns that fix (the Video editor for cuts, pauses, speed, text and volume; the Director for a shot to regenerate; the Character creator or Set creator when a face or place drifts; the Scriptwriter, Opening creator or Translator for words), with the smallest change that solves it fully. Cutting half a second, changing the caption or hiding it with a cut solves a lot without generating again. Only send a shot to be regenerated when there is no other way, and say which part of the request to change. Table, format and the [work order](assets/work-order.md) sheet are in [send it back](references/send-back.md).
+6. **Check the new version.** Run the program again with `--before` and the previous file: every stretch that changed must match an order and nothing else may have moved. Look at each fixed place and 1 second around it. Close the order or reopen it. Three rounds at most, then the person decides, with the pictures.
+7. **Give the verdict in one line.** Ready to post, ready to post with the small fixes, or sent back with N work orders. Never hand over a video with a serious or medium order still open.
 
 ## Measure with the program
 
 The program `scripts/check_video.py`, in this skill's folder, measures the finished file: loudness and peak, pauses inside the speech, sound cut at a join, picture and sound ending together, black frames and flashes. It also writes picture sheets to look at.
 
-- Run `python scripts/check_video.py video.mp4 --sheets review --seams 4.8 9.6`, giving after `--seams` the seconds where two scenes were joined. Open the sheets it writes: one frame a second with the 4 by 5 window drawn in green, and every frame around each join.
+- Run `python scripts/check_video.py video.mp4 --sheets review --seams 4.8 9.6`, giving after `--seams` the seconds where two scenes were joined. Open the sheets it writes: one frame a second with the 4 by 5 window drawn in green, every frame around each join, and a strip at every cut it finds by itself (two frames before, two after; the third is the first frame of the new shot). The strips catch a gesture that restarts, an object that jumps, a face that changes and a stray frame left at a join. It also finds picture that freezes while the video plays.
+- To look closer at one place, add `--zoom 6.0:0.55,0.2,0.3,0.3`: ten frames a second, from half a second before to half a second after, of that part of the picture (x, y, width and height as fractions of the frame). Use it for hands, earrings, labels, small text and anything at the edge of the frame, where the eye misses most.
+- After a fix, add `--before old.mp4`. It says which seconds changed and writes a sheet with the old version on top and the new one below.
 - To hear the words, add `--transcribe`, and `--script script.txt` with the approved lines. It needs the faster-whisper package and a first download of its model, so it only works where installing is allowed. It works in any language. It reports pace in 5-second windows, words it is unsure of and where the video differs from the script.
-- Read the report in three parts. **problems** are measured failures: fix them or explain them. **look** are places you must open and judge yourself. **not_checked** is what the program could not check: tell the person, and never report as checked what is listed there.
+- Read the report in four parts. **work_orders** turn each measured failure into an order already addressed to its owner: check it, add what only the eye found, and send. **problems** are measured failures: fix them or explain them. **look** are places you must open and judge yourself. **not_checked** is what the program could not check: tell the person, and never report as checked what is listed there.
 
 The numbers are a starting point set on ads that performed. The ear and the eye decide.
 
@@ -89,7 +92,7 @@ After the errors comes the question that matters to whoever posts: will people w
 
 **Next to the best one.** When the person has an ad of the same format that performed, watch the two side by side. If the new one is not as good or better, say so. For a new version of a video already running, compare speech, sound and frames with the earlier one and say which stays.
 
-**Three rounds at most.** After three rounds of review on the same video, take the problem to the person, explained and with the images, instead of a fourth round.
+**Three rounds at most.** After three rounds of review on the same video, take the problem to the person, explained and with the images, instead of a fourth round. Each round goes through [send it back](references/send-back.md).
 
 **The ad test.** When the video is meant to sell: is the hook written on screen in the first second? Does the product appear before the halfway point? Can the caption be read on a phone without bringing it closer? Does the end have product, offer and call to action? Is there any promise of health, result or number the person cannot prove? If so, remove it: the platform takes the ad down.
 

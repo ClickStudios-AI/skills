@@ -11,10 +11,15 @@ Usage:
     --model NAME      transcription model: medium (default), or large-v3 to settle a doubtful word
     --script FILE     text of the approved lines, to compare with what is heard
     --seams T ...     seconds where two takes were joined; writes every frame from 1 s before to 1 s after
-    --sheets DIR      folder for the picture sheets (one frame a second, and the seams)
+    --sheets DIR      folder for the picture sheets (one frame a second, every cut, and the seams)
+    --zoom T:x,y,w,h  enlarge one part of the picture from 0.5 s before to 0.5 s after second T;
+                      x, y, w and h are fractions of the frame, such as 6.0:0.55,0.2,0.3,0.3 for an earring
+    --before OLD      the version before the fix: says which seconds changed and writes a sheet
+                      with the old version on top and the new one below
 
 Prints a JSON report. "problems" are measured failures. "look" are places a person, or the
-assistant, must open and judge. The numbers were set by ear on ads that performed: treat them
+assistant, must open and judge. "work_orders" sends each measured failure to the specialist
+who fixes it, with the smallest change that solves it. The numbers were set by ear on ads that performed: treat them
 as a starting point. Needs ffmpeg and ffprobe. Uses only the standard library of Python 3.9 or
 newer, unless --transcribe is given.
 """
@@ -43,6 +48,10 @@ WORD_GAP = 0.2                # gaps between words longer than this do not count
 LOW_CONFIDENCE = 0.5          # a word the transcriber is unsure of counts as wrong until someone listens
 FLASH = 0.5                   # two changes of picture closer than this: an image appeared and vanished
 SYNC = 0.1                    # picture and sound must end together
+CUT_SCORE = 0.25              # change of picture between two frames that counts as a cut
+FREEZE = 0.5                  # a picture that does not move for this long, while the video plays, looks broken
+CHANGED_PSNR = 40.0           # below this a frame of the new version differs from the old one
+MAX_CUT_STRIPS = 40           # past this many cuts, only the first ones get a strip
 
 VOWELS = set('aeiouy' 'аеёиоуыэюя' 'αεηιουω')
 
@@ -224,18 +233,95 @@ def transcribe(video, model, language):
 
 
 def picture_report(video):
-    """Black frames and images that appear and vanish in under half a second."""
+    """Cuts, black frames, frozen picture and images that appear and vanish in under half a second."""
     r = run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(video), '-an',
-             '-vf', "blackdetect=d=0.03:pix_th=0.10,select='gt(scene,0.25)',showinfo", '-f', 'null', '-'])
+             '-vf', "blackdetect=d=0.03:pix_th=0.10,freezedetect=n=0.003:d=%s,select='gt(scene,%s)',showinfo"
+             % (FREEZE, CUT_SCORE), '-f', 'null', '-'])
     black = [dict(at=round(float(a), 2), seconds=round(float(b), 2))
-             for a, b in re.findall(r'black_start:([\d.]+).*?black_duration:([\d.]+)', r.stderr)]
+             for a, b in re.findall(r'black_start:([\d.]+).*?black_duration:([\d.]+)', r.stderr, re.S)]
+    starts = [float(x) for x in re.findall(r'freeze_start: ([\d.]+)', r.stderr)]
+    lengths = [float(x) for x in re.findall(r'freeze_duration: ([\d.]+)', r.stderr)]
+    frozen = [dict(at=round(a, 2), seconds=round(b, 2)) for a, b in zip(starts, lengths)]
+    if len(starts) > len(lengths):           # still frozen when the video ends
+        frozen.append(dict(at=round(starts[-1], 2), seconds=None))
     changes = [float(x) for x in re.findall(r'pts_time:([\d.]+)', r.stderr)]
     flashes = [round(a, 2) for a, b in zip(changes, changes[1:]) if b - a < FLASH]
-    return dict(black_frames=black, flashes=flashes, picture_changes=len(changes))
+    return dict(cuts=[round(t, 3) for t in changes], black_frames=black, frozen=frozen, flashes=flashes,
+                picture_changes=len(changes))
 
 
-def sheets(video, info, folder, seams):
-    """One frame a second with the 4:5 window drawn, and every frame around each seam."""
+def cut_strips(video, info, folder, cuts):
+    """For each cut, the two frames before it and the two after it, side by side.
+
+    The third frame of each strip is the first frame of the new shot. A gesture that restarts, an
+    object that jumps or a stray frame left at the join shows up here and not on the second-by-second sheet."""
+    frame = 1.0 / (info['fps'] or 30)
+    made = []
+    for t in cuts[:MAX_CUT_STRIPS]:
+        out = Path(folder) / ('cut-%07.2f.jpg' % t)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.4f' % max(0.0, t - 2 * frame), '-i', str(video),
+                        '-an', '-vf', 'scale=320:-2,tile=4x1:padding=6:color=white', '-frames:v', '1',
+                        '-q:v', '3', str(out)])
+        if out.exists():
+            made.append(str(out))
+    return made
+
+
+def zoom(video, info, folder, spec):
+    """Ten frames a second of one part of the picture, around one moment, enlarged."""
+    at, _, box = spec.partition(':')
+    x, y, w, h = (float(v) for v in box.split(','))
+    if not (0 <= x < 1 and 0 <= y < 1 and 0 < w <= 1 - x + 1e-9 and 0 < h <= 1 - y + 1e-9):
+        raise ValueError('--zoom %s: x, y, w and h are fractions of the frame, inside it.' % spec)
+    at = float(at)
+    out = Path(folder) / ('zoom-%07.2f.jpg' % at)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0.0, at - 0.5), '-t', '1', '-i', str(video),
+                    '-an', '-vf', 'fps=10,crop=iw*%s:ih*%s:iw*%s:ih*%s,scale=360:-2,tile=5x2:padding=6:color=white'
+                    % (w, h, x, y), '-frames:v', '1', '-q:v', '3', str(out)])
+    return str(out) if out.exists() else None
+
+
+def changed_parts(old, new, info, folder=None):
+    """Which seconds of the new version differ from the old one, so that a fix touched only what it should."""
+    before = probe(old)
+    if before is None:
+        raise ValueError('Could not open "%s" as a video.' % old)
+    frame = 1.0 / (info['fps'] or 30)
+    out = dict(before=before, seconds_longer=round(info['duration'] - before['duration'], 2))
+    if folder:
+        sheet = Path(folder) / 'before-after-%02d.jpg'
+        width = 216
+        height = int(round(width * info['height'] / info['width'] / 2)) * 2
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(old), '-i', str(new), '-an', '-filter_complex',
+                        '[0:v]fps=1,scale=%d:%d[a];[1:v]fps=1,scale=%d:%d[b];[a][b]vstack,tile=8x1:padding=6:color=white'
+                        % (width, height, width, height), '-q:v', '4', str(sheet)])
+        out['sheets'] = sorted(str(p) for p in Path(folder).glob('before-after-*.jpg'))
+    if abs(out['seconds_longer']) > frame or (before['width'], before['height']) != (info['width'], info['height']):
+        out['note'] = ('The two versions do not share one timeline (different length or size), so frames were not '
+                       'compared one by one. Use the before-after sheet.')
+        return out
+    r = run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(new), '-i', str(old), '-an', '-lavfi',
+             '[0:v]settb=AVTB,setpts=PTS-STARTPTS[a];[1:v]settb=AVTB,setpts=PTS-STARTPTS[b];[a][b]psnr=stats_file=-',
+             '-f', 'null', '-'])
+    values = []
+    for line in r.stdout.splitlines():
+        found = re.search(r'psnr_avg:(\S+)', line)
+        if found:
+            values.append(float('inf') if found.group(1) == 'inf' else float(found.group(1)))
+    ranges, start = [], None
+    for i, value in enumerate(values + [float('inf')]):
+        if value < CHANGED_PSNR and start is None:
+            start = i
+        elif value >= CHANGED_PSNR and start is not None:
+            ranges.append(dict(start=round(start * frame, 2), end=round(i * frame, 2)))
+            start = None
+    out['changed'] = ranges
+    out['frames_compared'] = len(values)
+    return out
+
+
+def sheets(video, info, folder, seams, cuts=()):
+    """One frame a second with the 4:5 window drawn, a strip at every cut, and every frame around each seam."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     made = []
@@ -252,17 +338,27 @@ def sheets(video, info, folder, seams):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0.0, t - 1), '-t', '2', '-i', str(video),
                         '-an', '-vf', 'scale=160:-2,tile=10x6', '-q:v', '4', str(pattern)])
         made += sorted(str(p) for p in folder.glob('seam-%07.2f-*.jpg' % t))
-    return made
+    return made + cut_strips(video, info, folder, cuts)
 
 
-def review(video, do_transcribe=False, model='medium', language=None, script=None, seams=(), sheet_folder=None):
+EDITOR, DIRECTOR = 'video-editor', 'scene-director'
+
+
+def review(video, do_transcribe=False, model='medium', language=None, script=None, seams=(), sheet_folder=None,
+           zooms=(), before=None):
     info = probe(video)
     if info is None:
         raise ValueError('Could not open "%s" as a video.' % video)
-    report = dict(file=info, problems=[], look=[], not_checked=[])
-    problems, look = report['problems'], report['look']
+    report = dict(file=info, problems=[], look=[], not_checked=[], work_orders=[])
+    problems, look, orders = report['problems'], report['look'], report['work_orders']
+
+    def send(at, owner, fix):
+        """The last problem goes back to the specialist who fixes it, with the smallest change that solves it."""
+        orders.append(dict(id='W%02d' % (len(orders) + 1), at=at, problem=problems[-1], send_to=owner, fix=fix))
+
     if abs(info.get('picture_minus_sound', 0.0)) > SYNC:
         problems.append('Picture and sound end %.2f s apart.' % abs(info['picture_minus_sound']))
+        send(info['duration'], EDITOR, 'Export again so that picture and sound end on the same frame.')
     words = None
     if info['has_audio']:
         db = levels(video)
@@ -274,12 +370,16 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
             report['loudness'] = loud
             if loud['true_peak'] > PEAK_CEILING:
                 problems.append('Peak at %.1f dBTP, above %.0f: it can distort on a phone.' % (loud['true_peak'], PEAK_CEILING))
+                send(None, EDITOR, 'Level the volume again with the peak under %.0f dBTP.' % PEAK_CEILING)
             if loud['lufs'] < LOUD_QUIET:
                 problems.append('Loudness at %.1f LUFS: too quiet for a phone speaker. Ads sit near %.0f.'
                                 % (loud['lufs'], LOUD_AD))
+                send(None, EDITOR, 'Level the volume to about %.0f LUFS for an ad, -14 for a social post.' % LOUD_AD)
         for p in sound['pauses']:
             kind = 'No sound at all' if p['seconds'] > SILENT_STRETCH else 'Pause'
             problems.append('%s of %.2f s at %.1f s.' % (kind, p['seconds'], p['at']))
+            send(p['at'], EDITOR, 'Speed through the pause (tighten_pauses) or cut it at the silence, '
+                                  'unless it is a planned beat.')
         for t in sound['seams_on_sound']:
             look.append('The join at %.2f s lands on sound: listen 1 s before and after for a cut word '
                         '(music gives a false alarm).' % t)
@@ -307,6 +407,7 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
             report['pace'] = rate
             for w in rate['windows_off']:
                 problems.append('Pace %s against the rest at %.1f s: "%s".' % (w['against_median'], w['at'], w['words']))
+                send(w['at'], EDITOR, 'Change the speed of that scene only, 5 points at a time, until it matches the rest.')
         else:
             report['not_checked'].append('Pace: too little speech to compare windows.')
         unsure = [dict(at=round(w[0], 1), word=w[2], confidence=round(w[3], 2)) for w in words if w[3] < LOW_CONFIDENCE]
@@ -317,6 +418,9 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
             report['script_differences'] = differences = compare(script, words)
             for d in differences:
                 problems.append('At %.1f s the script says "%s" and the video says "%s".' % (d['at'], d['script'], d['heard']))
+                send(d['at'], DIRECTOR, 'Listen first. If the word is wrong, look for the line said right in another '
+                                        'take (video editor). If there is none, regenerate only that shot, 4 to 8 s, '
+                                        'with the word spelled as it sounds.')
     elif script and info['has_audio'] and report.get('sound', {}).get('speaking_seconds'):
         count = len(tokens(script))
         report['pace'] = dict(words_per_minute=round(count / report['sound']['speaking_seconds'] * 60),
@@ -324,16 +428,47 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
     report['picture'] = picture = picture_report(video)
     for b in picture['black_frames']:
         problems.append('Black picture at %.2f s for %.2f s.' % (b['at'], b['seconds']))
+        send(b['at'], EDITOR, 'Trim the black frames, or cover them with the end of the shot before.')
+    for f in picture['frozen']:
+        ending = f['seconds'] is None or f['at'] + f['seconds'] >= info['duration'] - 0.1
+        if ending:
+            look.append('The picture stands still from %.2f s to the end: fine for a planned end card, '
+                        'not for a person who should be moving.' % f['at'])
+        else:
+            problems.append('The picture freezes at %.2f s for %.2f s.' % (f['at'], f['seconds']))
+            send(f['at'], EDITOR, 'Cut the frozen stretch or cover it with another take. If it falls in the middle '
+                                  'of a line, the Director regenerates only that shot.')
     for t in picture['flashes']:
-        look.append('Picture changes twice within half a second at %.2f s: check for an image that flashes.' % t)
-    if sheet_folder:
-        report['sheets'] = sheets(video, info, sheet_folder, seams)
+        look.append('Picture changes twice within half a second at %.2f s: open the strip of that cut and check '
+                    'for an image that flashes or a stray frame left at a join.' % t)
+    folder = Path(sheet_folder) if sheet_folder else None
+    if folder:
+        report['sheets'] = sheets(video, info, folder, seams, picture['cuts'])
         look.append('Open the sheets: nothing over a face or the product, everything that matters inside the green '
-                    '4:5 window, and every frame around each seam.')
+                    '4:5 window, every frame around each seam, and every cut strip (the third frame starts the '
+                    'new shot: a gesture that restarts, an object that jumps or a face that changes is a finding).')
+        if len(picture['cuts']) > MAX_CUT_STRIPS:
+            report['not_checked'].append('Cuts after the first %d: no strip was written.' % MAX_CUT_STRIPS)
     elif seams:
         report['not_checked'].append('Seams: give --sheets to write the frames around each one.')
     else:
-        report['not_checked'].append('Seams and layout: give --sheets, and --seams with the join times.')
+        report['not_checked'].append('Seams, cuts and layout: give --sheets, and --seams with the join times.')
+    if zooms or before:
+        if folder is None:
+            raise ValueError('--zoom and --before write pictures: give --sheets with a folder too.')
+        folder.mkdir(parents=True, exist_ok=True)
+    for spec in zooms:
+        report.setdefault('zooms', []).append(zoom(video, info, folder, spec))
+    if before:
+        report['before_after'] = diff = changed_parts(before, video, info, folder)
+        if 'changed' in diff:
+            look.append('Changed against the version before: %s. Check that these are exactly the places the work '
+                        'orders asked for, and that nothing else moved.'
+                        % (', '.join('%.2f-%.2f s' % (c['start'], c['end']) for c in diff['changed']) or 'nothing'))
+        else:
+            look.append(diff['note'])
+    report['verdict'] = ('send back: %d work order(s)' % len(orders)) if orders else \
+        'nothing measured is wrong: finish the look list and the frame review before saying it is ready'
     return report
 
 
@@ -346,6 +481,8 @@ def main(argv=None):
     cli.add_argument('--script')
     cli.add_argument('--seams', type=float, nargs='*', default=[])
     cli.add_argument('--sheets')
+    cli.add_argument('--zoom', action='append', default=[])
+    cli.add_argument('--before')
     args = cli.parse_args(argv)
     for program in ('ffmpeg', 'ffprobe'):
         if not shutil.which(program):
@@ -353,7 +490,8 @@ def main(argv=None):
             return 1
     try:
         script = Path(args.script).read_text(encoding='utf8') if args.script else None
-        report = review(args.video, args.transcribe, args.model, args.language, script, args.seams, args.sheets)
+        report = review(args.video, args.transcribe, args.model, args.language, script, args.seams, args.sheets,
+                        args.zoom, args.before)
     except (OSError, ValueError) as error:
         print('ERROR: %s' % error, file=sys.stderr)
         return 1

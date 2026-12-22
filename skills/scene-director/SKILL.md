@@ -17,6 +17,7 @@ Takes the approved script and turns it into finished scenes. This is who talks t
 6. **Write the video request.** In English for the model, in this order: who and where, what happens second by second, camera, light and style, sound, and what must not appear. Lines in quotes, in the language they will be heard in, one line per person who speaks.
 7. **One scene at a time.** Generate, show, wait for the ok. If a line or a shot went wrong, redo only that shot as a short clip of 4 to 8 seconds, with the whole request corrected. Two retakes per line at most: after that, change the word or cut it.
 8. **Pass it on.** With every scene approved, the Video editor joins them.
+9. **A work order from the Reviewer.** Regenerate only the shot it names, with the cause fixed in the request (never the same request again), show the cost first and hand the new clip to the Video editor with the second where it goes.
 
 ## Before a scene with speech or a product
 

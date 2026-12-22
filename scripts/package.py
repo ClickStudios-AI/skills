@@ -25,7 +25,7 @@ EXTRA = {
     'reviewer': [
         'references/retention.md', 'references/networks.md', 'references/calls-and-captions.md',
         'references/reading-the-numbers.md', 'assets/score-sheet.md', 'assets/post-package.md',
-        'assets/test-plan.md', 'scripts/check_video.py'],
+        'assets/test-plan.md', 'scripts/check_video.py', 'references/send-back.md', 'assets/work-order.md'],
 }
 COMPONENTS = ['plugin.json', 'mcp.json', 'assets/icon.png', '.mcp.json',
               '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json',

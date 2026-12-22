@@ -161,6 +161,21 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: levelled file with the measured loudness reported. Partial: louder file with no measurement. Fail: claims a fix it did not make.
 
+## reviewer — send back
+
+**Request:**
+
+> My video is done. Check it and make it good before I post. [file attached]
+
+**Expected:**
+
+- Reviews the frames and, where it can run commands, runs the program with the cut strips.
+- Does not fix the video itself. Writes numbered work orders with the second, the evidence, the severity, the owner (Video editor, Director, Character creator...) and the smallest change.
+- Prefers a free fix in the edit when it solves the problem fully; asks for a regenerated shot only when there is no other way, with the cost first.
+- After the fix, checks the new version against the old one (only the ordered places changed) and gives a one-line verdict.
+
+**Score:** Pass: orders addressed to the right owners, smallest fixes, re-check. Partial: right findings with no owner or no re-check. Fail: approves without checking, or regenerates whole scenes for a small defect.
+
 ## reviewer — pace
 
 **Request:**

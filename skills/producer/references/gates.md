@@ -63,7 +63,7 @@ Read this file when the production is an ad, a batch of videos or anything that 
 
 ## Roles and review rounds
 
-- The Scriptwriter writes from the sentences that already sold. The Director and the Video editor produce and run the checks before handing over. The Reviewer did not produce the piece and checks it against the rules.
+- The Scriptwriter writes from the sentences that already sold. The Director and the Video editor produce and run the checks before handing over. The Reviewer did not produce the piece and checks it against the rules. It never fixes the video itself: each problem goes back to its owner as a work order, and the Reviewer checks the new version (the Reviewer's send-back rules).
 - **At most three review rounds.** On the fourth, take the problem to the person, explained and with the images.
 - A small adjustment does not need a full review.
 - **The scene map is approved before the final assembly:** second, line and what appears. Every scene shows what is being said.

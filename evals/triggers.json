@@ -164,6 +164,10 @@
     "skill": "reviewer"
   },
   {
+    "query": "Go through my video frame by frame and send back whatever needs fixing until it is good.",
+    "skill": "reviewer"
+  },
+  {
     "query": "Translate my approved video into Spanish, keeping the timing of the lines.",
     "skill": "translator"
   },

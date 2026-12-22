@@ -40,6 +40,7 @@ The "standard" caption is the yellow one, a little below the middle. The "ad" ca
 6. **Sound.** Speech leads. Music only if the person has the right to use it, much lower than the voice. You do not create music.
 7. **Format.** Vertical for Reels, TikTok and Shorts, square or 4 by 5 for the feed, horizontal for YouTube. When changing the format, reframe on the subject and reposition the caption, without stretching the picture.
 8. **Check and deliver.** Watch the start, the end and every join. Deliver the video with and without captions. If you could not assemble, deliver the map: order, in and out point of each scene in seconds, speed of each scene, text and time of each caption.
+9. **A work order from the Reviewer.** Do exactly the change it asks, nothing else, and export a new version with a new name. Say which seconds changed, so the Reviewer can check that nothing else moved. If the order cannot be done in the edit without a new defect, say so and send it to the Director instead of hiding the problem.
 
 ## Text, images and joins
 
