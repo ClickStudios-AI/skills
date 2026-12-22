@@ -1,5 +1,14 @@
 # Click Studios Skills
 
+## 2.4.4
+
+The Video editor lays a narration recorded apart and music under the voice. The Director and the Translator already counted on it.
+
+- `assemble.py`: `"narration"` places voice clips recorded or generated apart from the picture on the final video (`"at"`, with `"start"`, `"end"` and `"speed"` for each clip). Clips cannot overlap or run past the end. Each clip and the sound of the scenes are brought to one loudness before mixing, and `"scene_sound"` says what the scenes do while the narration speaks: `duck` (10 dB under it, the default), `keep` or `off`.
+- `assemble.py`: `"music"` takes one track or one block per mood (`"from"`, `"to"`, `"start"` inside the track). The music drops 12 dB under every line, from the narration and from the scenes, a quarter of a second before the voice and back after it, and sits 6 dB under the voice between lines (`"duck"` and `"level"` change that). Room sound in a generated scene does not count as a line. The check warns when a change of music does not land on a cut and when a track ends before its block. Music is added after the speed-up, so its tempo never changes.
+- Volume with music: the voice is levelled first and the music goes under it, then only the peaks are held. Levelled all together, the limiter squeezed the voice and the music came out louder than it (measured with real scenes). The master stays at -9 LUFS with the peak at or under -1 dBTP when the voice allows; when the music in the gaps keeps the whole under it, the program keeps the voice in front and says the loudness it reached.
+- Video editor, Translator, Director and Animated story say how the narration and the music go in. A silent opening keeps the narration and the music out until it ends.
+
 ## 2.4.3
 
 The silent opening: two or three seconds of a scene with nobody talking, made to stop someone who scrolls with the sound off.

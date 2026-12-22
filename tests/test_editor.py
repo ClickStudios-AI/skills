@@ -225,6 +225,74 @@ class TestPlan(unittest.TestCase):
         self.assertAlmostEqual(result[0], -9.0, delta=m.LOUDNESS_TOLERANCE / 2)
         self.assertLessEqual(len(gains), 6)
 
+    def mixed(self, **extra):
+        plan = self.plan(**extra)
+        sounds = {'voice.mp3': dict(duration=3.0, has_audio=True), 'track.mp3': dict(duration=20.0, has_audio=True),
+                  'mute.mp4': dict(duration=3.0, has_audio=False)}
+        return plan, sounds
+
+    def test_narration_and_music_defaults(self):
+        plan, sounds = self.mixed(narration=[dict(file='voice.mp3', at=0.5)], music=dict(file='track.mp3'))
+        self.assertEqual(m.check(plan, self.probes(), sounds=sounds), [])
+        self.assertEqual(plan['narration'][0], dict(file='voice.mp3', at=0.5, start=0.0, end=3.0, speed=1.0))
+        block = m.music(plan)[0]
+        self.assertEqual((block['_from'], block['_to'], block['level'], block['duck']), (0.0, 9.0, -6.0, 12.0))
+        self.assertNotIn('to', block)                                    # the plan keeps what the person wrote
+        self.assertEqual(m.scene_sound(plan), 'duck')                    # with narration the scenes go under it
+        self.assertEqual(m.scene_sound(self.plan()), 'keep')
+        self.assertEqual(m.check(plan, self.probes()), [])               # before the final length is known: not checked
+
+    def test_blocks_bad_narration_and_music(self):
+        cases = [
+            dict(narration=dict(file='voice.mp3', at=0)),
+            dict(narration=[dict(file='missing.mp3', at=0)]),
+            dict(narration=[dict(file='mute.mp4', at=0)]),
+            dict(narration=[dict(file='voice.mp3')]),
+            dict(narration=[dict(file='voice.mp3', at=7)]),                       # ends after the video
+            dict(narration=[dict(file='voice.mp3', at=0), dict(file='voice.mp3', at=2)]),   # two voices at once
+            dict(narration=[dict(file='voice.mp3', at=0, end=4)]),
+            dict(narration=[dict(file='voice.mp3', at=0, speed=3)]),
+            dict(narration=[dict(file='voice.mp3', at=0)], scene_sound='loud'),
+            dict(scene_sound='loud'),
+            dict(music=[]),
+            dict(music=[dict(file='track.mp3'), dict(file='track.mp3')]),      # the first block needs "to"
+            dict(music=[dict(file='track.mp3', to=5), dict(file='track.mp3', **{'from': 4})]),
+            dict(music=dict(file='track.mp3', to=12)),
+            dict(music=dict(file='track.mp3', start=25)),
+            dict(music=dict(file='track.mp3', duck=40)),
+            dict(music=dict(file='track.mp3', level=12)),
+        ]
+        for extra in cases:
+            plan, sounds = self.mixed(**extra)
+            with self.subTest(extra=extra), self.assertRaises(m.PlanError):
+                m.check(plan, self.probes(), sounds=sounds)
+
+    def test_music_warnings(self):
+        plan, sounds = self.mixed(music=[dict(file='track.mp3', to=3.0, duck=6),
+                                         dict(file='track.mp3', start=15.0)])
+        notes = ' '.join(m.check(plan, self.probes(), sounds=sounds))
+        self.assertEqual(m.cuts(plan), [4.0])                            # scene 1 lasts 4 s
+        self.assertIn('"to" at 3.00 s is not on a cut', notes)
+        self.assertIn('the nearest is at 4.00 s', notes)
+        self.assertIn('drops only 6 dB', notes)
+        self.assertIn('the track ends 8.00 s into the video', notes)    # 5 s of track left for a 6 s block
+        plan, sounds = self.mixed(music=[dict(file='track.mp3', to=4.05), dict(file='track.mp3')])
+        self.assertEqual(m.check(plan, self.probes(), sounds=sounds), [])   # on the cut: nothing to say
+
+    def test_ducking(self):
+        self.assertEqual(m.voiced([(0.0, 0.5), (1.2, 1.5)], 3.0), [(0.5, 1.2), (1.5, 3.0)])
+        self.assertEqual(m.voiced([], 2.0), [(0.0, 2.0)])
+        self.assertEqual(m.joined([(3.0, 4.0), (0.0, 1.0), (1.3, 2.0)]), [(0.0, 2.0), (3.0, 4.0)])
+        self.assertIsNone(m.ducking([], 12))
+        self.assertIsNone(m.ducking([(0, 1)], 0))
+        expression = m.ducking([(1.0, 2.0), (2.2, 3.0), (5.0, 6.0)], 12)
+        self.assertEqual(expression.count('clip('), 2)                    # close lines keep the music down between them
+        self.assertIn('-12.00*', expression)
+        self.assertIn('(t-0.750)/0.250', expression)                     # starts going down before the voice
+        self.assertIn('(3.400-t)/0.400', expression)                     # and comes back after it
+        self.assertEqual(m.gain_to(None, -18), 0.0)
+        self.assertEqual(m.gain_to((-60.0, -40.0), -18), m.MAX_GAIN)
+
     def test_command(self):
         plan = self.plan()
         probes = self.probes(audio=False)
@@ -353,6 +421,62 @@ class TestRender(unittest.TestCase):
             note = ' '.join(report['warnings'])
             self.assertIn('scenes 1 and 2 meet', note)
             self.assertRegex(note, r'"end" of scene 1 near 2\.[45]')
+
+    def band(self, video, start, seconds, hz):
+        """Loudness in dB of one tone of the sound, between start and start + seconds."""
+        out = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-ss', str(start), '-t', str(seconds),
+                              '-i', str(video), '-vn', '-af', 'bandpass=f=%d:width_type=q:w=8,volumedetect' % hz,
+                              '-f', 'null', '-'], capture_output=True, text=True).stderr
+        return float(re.search(r'mean_volume: (-?[\d.]+) dB', out).group(1))
+
+    def tone(self, folder, name, hz, seconds, volume=0.3):
+        subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i',
+                        'sine=frequency=%d:duration=%s' % (hz, seconds), '-af', 'volume=%s' % volume,
+                        str(folder / name)], check=True)
+
+    def test_narration_over_the_scenes_and_music_under_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.clip(folder, 's1.mp4', '240x426', 2, False)
+            self.clip(folder, 's2.mp4', '240x426', 2, False)
+            self.tone(folder, 'voice.wav', 300, 1.5, volume=0.02)          # a quiet voice recorded apart
+            self.tone(folder, 'track.mp3', 1000, 8)
+            plan = dict(output='narrated.mp4', scenes=[dict(file='s1.mp4'), dict(file='s2.mp4')],
+                        narration=[dict(file='voice.wav', at=0.5)], music=dict(file='track.mp3', start=1.0))
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            checked = m.assemble(folder / 'plan.json', only_check=True)
+            self.assertEqual(checked['narration'], [dict(at=0.5, ends=2.0)])
+            self.assertEqual(checked['music'], [dict(start=0.0, end=4.0, level=-6.0, duck=12.0)])
+            self.assertNotIn('silent', ' '.join(checked['warnings']))     # the scenes are meant to have no sound
+            report = m.assemble(folder / 'plan.json')
+            video = folder / 'narrated.mp4'
+            self.assertAlmostEqual(m.probe(video)['duration'], 4.0, delta=0.1)
+            self.assertAlmostEqual(report['loudness']['lufs'], -9.0, delta=0.5)   # the master holds with music
+            self.assertLessEqual(report['loudness']['true_peak'], -1.0 + 0.05)
+            self.assertEqual(report['voice_stretches'], 1)
+            voice, music_under = self.band(video, 0.8, 0.9, 300), self.band(video, 0.8, 0.9, 1000)
+            music_alone = self.band(video, 2.8, 1.0, 1000)
+            self.assertLess(self.band(video, 2.8, 1.0, 300), voice - 25)  # the voice is only where it was placed
+            self.assertGreater(voice, music_under + 12)                   # speech is the loudest sound
+            self.assertGreater(music_alone - music_under, 10)             # the music drops under the voice
+            self.assertGreater(voice, music_alone)                        # and never rises above it
+            self.assertEqual([p.name for p in folder.glob('_*')], [])
+
+    def test_the_scenes_go_under_the_narration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.clip(folder, 'talk.mp4', '240x426', 4, True)              # the scene's own sound: 440 Hz
+            self.tone(folder, 'voice.wav', 300, 1.0)
+            plan = dict(output='under.mp4', scenes=[dict(file='talk.mp4')], narration=[dict(file='voice.wav', at=2.0)])
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            m.assemble(folder / 'plan.json')
+            video = folder / 'under.mp4'
+            drop = self.band(video, 0.5, 1.0, 440) - self.band(video, 2.2, 0.6, 440)
+            self.assertAlmostEqual(drop, m.SCENE_UNDER, delta=3)
+            plan.update(output='off.mp4', scene_sound='off')
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            m.assemble(folder / 'plan.json')
+            self.assertLess(self.band(folder / 'off.mp4', 0.5, 1.0, 440), -60)
 
     def test_a_phone_video_stored_lying_down(self):
         with tempfile.TemporaryDirectory() as tmp:
