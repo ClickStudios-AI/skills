@@ -25,6 +25,14 @@ def texts(line):
     return [t.text for t in line]
 
 
+class TestCopies(unittest.TestCase):
+    def test_every_skill_that_draws_carries_the_same_program(self):
+        """Each skill folder stands alone, so the program is bundled in each. The copies must not drift apart."""
+        copies = sorted(ROOT.glob('skills/*/scripts/make_slide.py'))
+        self.assertEqual([p.parts[-3] for p in copies], ['ad-image', 'carousel'])
+        self.assertEqual(len({p.read_bytes() for p in copies}), 1)
+
+
 class TestWords(unittest.TestCase):
     def test_marks(self):
         tokens = m.parse('Is your *coffee* bitter, ~not~ sweet?')
@@ -161,6 +169,26 @@ class TestFit(unittest.TestCase):
         self.assertLessEqual(pair['h'] * 1.25 + m.PAIR_GAP, pair['w'])
         self.assert_in_order(plan)
 
+    def test_list_and_price_go_side_by_side(self):
+        plan = self.compose(title='Try the house blend', image='a.jpg', text='Roasted here.',
+                            list=['Roasted this week', 'Ground to order', 'Free delivery'],
+                            price_label='250 g', price_was='$15', price='$12', price_note='Until Sunday')
+        kinds = [b['kind'] for b in plan['blocks']]
+        self.assertEqual(kinds, ['title', 'image', 'text', 'offer'])
+        offer = self.block(plan, 'offer')
+        self.assertEqual(offer['h'], max(offer['list']['h'], offer['card']))
+        self.assertEqual([key for key, _ in offer['price']['rows']], ['price_label', 'price_was', 'price', 'price_note'])
+        self.assert_in_order(plan)
+        alone = self.compose(title='Title', image='a.jpg', price='$12')
+        self.assertEqual([b['kind'] for b in alone['blocks']], ['title', 'image', 'price'])
+
+    def test_long_price_shrinks_to_one_line_of_its_block(self):
+        plan = self.compose(title='Title', image='a.jpg', list=['One'], price='$1,299.00')
+        price = dict(self.block(plan, 'offer')['price']['rows'])['price']
+        self.assertLess(price['size'], m.PRICE)
+        self.assertEqual(len(price['lines']), 1)
+        self.assertFalse(price['too_wide'])
+
     def test_story_keeps_clear_of_the_bars_of_the_app(self):
         plan = self.compose(fmt='9:16', title='Title', image='a.jpg', text='A line.')
         self.assertGreaterEqual(plan['blocks'][0]['y'], 250)
@@ -216,6 +244,12 @@ class TestPlan(unittest.TestCase):
         same = m.read_plan(self.plan(*[dict(title='T', background='paper') for _ in range(3)]))
         self.assertIn('same background', ' '.join(m.review(same)))
 
+    def test_one_picture_with_a_drawn_button_is_pointed_out(self):
+        one = m.read_plan(self.plan(dict(title='Try it', image='a.jpg', button='Order today')))
+        self.assertIn('drawn button', ' '.join(m.review(one)))
+        self.assertEqual(one['slides'][0]['swipe'], '')
+        self.assertNotIn('drawn button', ' '.join(m.review(m.read_plan(self.plan(dict(title='Try it', image='a.jpg'))))))
+
     def test_colours(self):
         self.assertEqual(m.mix('#000000', '#FFFFFF', 0.5), '#808080')
         self.assertTrue(m.dark('#141414'))
@@ -264,6 +298,29 @@ class TestDrawing(unittest.TestCase):
             self.assertLess(sum(page.getpixel((540, 700))), sum(paper) - 120)       # the photo is there
         with Image.open(self.base / 'out/04.jpg') as page:
             self.assertLess(sum(page.getpixel((5, 5))), 120)                        # the dark slide is dark
+
+    def test_single_picture_with_cut_out_product_and_offer(self):
+        product = Image.new('RGBA', (900, 900), (0, 0, 0, 0))
+        product.paste((200, 30, 30, 255), (300, 100, 600, 800))
+        product.save(self.base / 'product.png')
+        clean, said = self.run_plan(dict(format='1:1', output='ad', slides=[dict(
+            title='Try the *house blend*', image='product.png', list=['Roasted this week', 'Ground to order'],
+            price_label='250 g', price_was='$15', price='$12', price_note='Until Sunday')]))
+        self.assertTrue(clean, said)
+        with Image.open(self.base / 'ad/01.jpg') as page:
+            self.assertEqual(page.size, (1080, 1080))
+            plan = m.compose(m.read_plan(json.loads((self.base / 'plan.json').read_text()))['slides'][0], '1:1',
+                             m.find_font('x').measure, False)
+            box = next(b for b in plan['blocks'] if b['kind'] == 'image')
+            paper = m.rgb(m.COLOURS['paper'])
+            corner = page.getpixel((box['x'] + 6, box['y'] + 6))           # no card: the paper shows around the product
+            self.assertLess(max(abs(a - b) for a, b in zip(corner, paper)), 8)
+            middle = page.getpixel((540, box['y'] + box['h'] // 2))
+            self.assertGreater(middle[0], 150)
+            self.assertLess(middle[1], 80)
+            offer = next(b for b in plan['blocks'] if b['kind'] == 'offer')
+            block = page.getpixel((box['x'] + box['w'] - 20, offer['y'] + offer['h'] // 2))
+            self.assertLess(max(abs(a - b) for a, b in zip(block, m.rgb(m.COLOURS['highlight']))), 12)
 
     def test_check_saves_nothing(self):
         clean, said = self.run_plan(self.carousel(), check=True)

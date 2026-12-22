@@ -17,6 +17,7 @@ BASE = 'https://github.com/' + REPO + '/releases/download/' + TAG + '/'
 SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json'
 # Only reviewed public files enter an archive. Ignore local projects and caches.
 EXTRA = {
+    'ad-image': ['scripts/make_slide.py'],
     'carousel': ['scripts/make_slide.py', 'references/fit-and-review.md'],
     'format-spy': ['references/formats.md', 'references/format-requirements.md', 'scripts/compare_pace.py'],
     'producer': ['references/gates.md'],
@@ -92,7 +93,7 @@ def build(folder, tag=TAG):
         (folder/key).write_bytes(archive)
         index.append(dict(name=name, type='archive', description=desc, url=BASE+key,
                           digest='sha256:'+digest(archive)))
-    require(len(index)==17, 'Unexpected number of skills')
+    require(len(index)==18, 'Unexpected number of skills')
     (folder/'index.json').write_text(json.dumps({'$schema':SCHEMA,'skills':index},
         indent=2,ensure_ascii=False)+'\n', encoding='utf8',newline='\n')
     bundle = folder/('click-studios-'+tag+'.zip')

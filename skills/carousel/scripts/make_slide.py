@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw carousel slides from a plan: title, photo, text and the swipe call, fitted and checked. Spends no credits.
+"""Draw carousel slides and single pictures from a plan: title, photo, text, price, fitted and checked. No credits.
 
 Usage:
     python make_slide.py plan.json                  draw every slide and a contact sheet, and say what does not fit
@@ -18,8 +18,8 @@ The plan is a JSON file:
          "text": "It is the water, not the beans.", "swipe": "So what do I change?"},
         {"title": "Three fixes that cost nothing", "list": ["Cooler water", "Coarser grind", "Fresh beans"]},
         {"title": "Before and after", "images": ["before.jpg", "after.jpg"], "captions": ["Monday", "Friday"]},
-        {"title": "Try the house blend", "image": "bag.jpg", "price_label": "250 g", "price": "$12",
-         "price_note": "Free delivery this week", "button": "Order today"}
+        {"title": "Try the *house blend*", "image": "bag.png", "list": ["Roasted this week", "Ground to order"],
+         "price_label": "250 g", "price_was": "$15", "price": "$12", "price_note": "Free delivery this week"}
       ]
     }
 
@@ -27,7 +27,10 @@ In a title, text, list item or caption, *stars* put the highlight band behind th
 band, for the one word that warns. "background" of a slide is paper, tint, dark or a colour like "#EAF2FF"; left
 out, paper and tint take turns. "focus" is where the subject is in the photo, as fractions of its width and height,
 so the crop keeps it. "fit": "contain" shows the whole photo instead of filling the card. "sub" is a grey line under
-the title. "swipe" on a slide is its own call, in the reader's language: one that says what comes next pulls more
+the title. A list and a price on the same slide go side by side: what you get on the left, the price on the right
+in a block of its own; "price_was" is the old price, struck out. A photo with a transparent background (a product cut
+out of its own) stands on the slide whole, with no card around it. "button" draws a call; leave it out of an ad,
+where the network puts its own button. "swipe" on a slide is its own call, in the reader's language: one that says what comes next pulls more
 than the bare word. The last slide has none; false or true on a slide decides it by hand. With --before, the old
 slides go in one row and under them only the slides that changed.
 
@@ -60,7 +63,9 @@ ROOMY, ROOMY_TOP, ROOMY_FILLS = 1.25, 2.0, 0.8   # a slide without a photo draws
 LABEL, SUB, PRICE, PRICE_SMALL, BUTTON, SWIPE, CHIP = 32, 38, 88, 30, 38, 32, 30
 MIN_IMAGE = {'4:5': 330, '1:1': 260, '9:16': 330}
 PAIR_GAP, PAIR_MAX = 28, 700
+OFFER_LEFT, OFFER_GAP, OFFER_PAD = 0.56, 36, 30   # a list beside a price: share of the list, gap, padding of the block
 RADIUS = 34
+CROP_SAYS = 0.75        # when the card shows less than this share of a photo, the program says so
 # The band runs from above the accents to below the tails of g, p and y, so it never cuts a letter.
 BAND_UP, BAND_DOWN, BAND_SIDE = 0.86, 0.26, 10
 BAND_WHOLE = 3          # a band of up to this many words stays on one line
@@ -69,7 +74,7 @@ LEADING_BAND = 1.24     # with a band on two lines in a row, the bands must not 
 LEADING_TEXT = 1.2
 COLOURS = dict(highlight='#FFE14D', ink='#141414', paper='#F7F6F2', tint='', alert='#E5372B', grey='#5E5E58')
 SLIDE_KEYS = {'label', 'title', 'sub', 'image', 'images', 'captions', 'focus', 'fit', 'list', 'text',
-              'price_label', 'price', 'price_note', 'button', 'background', 'swipe', 'output'}
+              'price_label', 'price_was', 'price', 'price_note', 'button', 'background', 'swipe', 'output'}
 PLAN_KEYS = {'format', 'output', 'font', 'colours', 'swipe', 'slides'}
 FONTS = ['Inter-ExtraBold', 'Inter-Bold', 'Poppins-ExtraBold', 'Poppins-Bold', 'Montserrat-ExtraBold',
          'Montserrat-Bold', 'NotoSans-Bold', 'Roboto-Bold', 'OpenSans-Bold', 'Arial Bold', 'arialbd',
@@ -217,21 +222,40 @@ def build(slide, width, measure, title, text, body=1.0, even=True):
         top.append(dict(kind='title', gap=14, **lay(slide['title'], title, width, LEADING)))
     if slide.get('sub'):
         top.append(dict(kind='sub', gap=0, **lay(slide['sub'], round(SUB * scale), width)))
+    beside = bool(slide.get('list') and slide.get('price'))     # what you get on the left, the price on the right
+    listing = None
     if slide.get('list'):
         size = round(40 * scale * body)
         tick = round(size * 1.15)                 # the tick grows with the words it stands beside
-        items = [lay(item, size, width - tick - 16) for item in slide['list']]
+        room = (round(width * OFFER_LEFT) if beside else width) - tick - 16
+        items = [lay(item, size, room) for item in slide['list']]
         height = sum(max(i['h'], tick) for i in items) + 16 * (len(items) - 1)
-        bottom.append(dict(kind='list', gap=INNER, items=items, size=size, tick=tick, h=height,
-                           too_wide=any(i['too_wide'] for i in items)))
+        listing = dict(kind='list', gap=INNER, items=items, size=size, tick=tick, h=height,
+                       too_wide=any(i['too_wide'] for i in items))
+        if not beside:
+            bottom.append(listing)
     if slide.get('text'):
         bottom.append(dict(kind='text', gap=INNER, **lay(slide['text'], round(text * body), width)))
     if slide.get('price'):
-        rows = [(key, lay(slide[key], size, width, lead)) for key, size, lead in
-                (('price_label', round(PRICE_SMALL * body), 1.3), ('price', round(PRICE * body), 1.05),
-                 ('price_note', round(30 * body), 1.3)) if slide.get(key)]
-        bottom.append(dict(kind='price', gap=INNER, rows=rows, h=sum(r['h'] for _, r in rows) + 4 * (len(rows) - 1),
-                           too_wide=any(r['too_wide'] for _, r in rows)))
+        room = width - round(width * OFFER_LEFT) - OFFER_GAP - 2 * OFFER_PAD if beside else width
+        rows = []
+        for key, size, lead in (('price_label', PRICE_SMALL, 1.3), ('price_was', 36, 1.3), ('price', PRICE, 1.05),
+                                ('price_note', 30, 1.3)):
+            if slide.get(key):
+                size = round(size * body)
+                row = lay(slide[key], size, room, lead)
+                while beside and key == 'price' and (row['too_wide'] or len(row['lines']) > 1) and size > 44:
+                    size -= 4                     # the price stays on one line of its block, as large as it fits
+                    row = lay(slide[key], size, room, lead)
+                rows.append((key, row))
+        pricing = dict(kind='price', gap=INNER, rows=rows, h=sum(r['h'] for _, r in rows) + 4 * (len(rows) - 1),
+                       too_wide=any(r['too_wide'] for _, r in rows))
+        if beside:
+            card = pricing['h'] + 2 * OFFER_PAD
+            bottom.append(dict(kind='offer', gap=INNER, list=listing, price=pricing, card=card,
+                               h=max(listing['h'], card), too_wide=listing['too_wide'] or pricing['too_wide']))
+        else:
+            bottom.append(pricing)
     if slide.get('button'):
         label = lay(slide['button'], round(BUTTON * body), width - 92)
         bottom.append(dict(kind='button', gap=INNER, label=label, h=label['h'] + 44 + 8, too_wide=label['too_wide']))
@@ -332,7 +356,8 @@ def right_to_left(text):
 
 
 def words_of(slide):
-    parts = [slide.get(k, '') for k in ('label', 'title', 'sub', 'text', 'price_label', 'price', 'price_note', 'button')]
+    parts = [slide.get(k, '') for k in ('label', 'title', 'sub', 'text', 'price_label', 'price_was', 'price', 'price_note',
+                                        'button')]
     return ' '.join([p for p in parts if p] + list(slide.get('list') or []) + list(slide.get('captions') or []))
 
 
@@ -402,6 +427,9 @@ def review(plan):
     bare = sum(1 for s in plan['slides'] if s['swipe'] and s['swipe'] == plan.get('word'))
     if bare:
         notes.append('%d slides only say "%s": a call that says what comes next pulls more' % (bare, plan['word']))
+    if len(plan['slides']) == 1 and plan['slides'][0].get('button'):
+        notes.append('one picture with a drawn button: the network puts its own button under an ad, so give the room '
+                     'to the picture and the price')
     if len(plan['slides']) > 10:
         notes.append('%d slides: past 10 few people reach the end' % len(plan['slides']))
     return notes
@@ -536,12 +564,25 @@ def put_shadow(page, box, radius):
 def put_photo(page, path, box, focus, fit, notes):
     from PIL import Image, ImageOps
     x, y, w, h = box
-    photo = ImageOps.exif_transpose(Image.open(path)).convert('RGB')   # a phone photo says which way is up
+    photo = ImageOps.exif_transpose(Image.open(path))                  # a phone photo says which way is up
+    if photo.mode in ('RGBA', 'LA', 'PA') or 'transparency' in photo.info:
+        photo = photo.convert('RGBA')
+        alpha = photo.getchannel('A')
+        if alpha.getextrema()[0] < 250:
+            # A product cut out of its background stands on the slide whole: no card around it and nothing cropped.
+            photo = photo.crop(alpha.getbbox())
+            ratio = min(w / photo.width, h / photo.height)
+            if ratio > 1.5:
+                notes.append('%s is small for its place (%d x %d): it will look soft' % (Path(path).name, *photo.size))
+            photo = photo.resize((max(int(photo.width * ratio), 1), max(int(photo.height * ratio), 1)), Image.LANCZOS)
+            page.paste(photo, (x + (w - photo.width) // 2, y + (h - photo.height) // 2), photo)
+            return
+    photo = photo.convert('RGB')
     if fit == 'contain':
         ratio = min(w / photo.width, h / photo.height)
         size = (max(int(photo.width * ratio), 1), max(int(photo.height * ratio), 1))
         x, y, w, h = x + (w - size[0]) // 2, y + (h - size[1]) // 2, size[0], size[1]
-    elif min(w * photo.height, h * photo.width) / max(w * photo.height, h * photo.width) < 0.6:
+    elif min(w * photo.height, h * photo.width) / max(w * photo.height, h * photo.width) < CROP_SAYS:
         notes.append('the card shows about %d%% of %s: see that nothing that matters is cut, or set "focus" or '
                      '"fit": "contain"' % (100 * min(w * photo.height, h * photo.width) / max(w * photo.height, h * photo.width),
                                            Path(path).name))
@@ -581,6 +622,26 @@ def put_lines(draw, face, block, x, y, width, colours, colour, align='left'):
             band = colours['highlight'] if tok.style == 'mark' else colours['alert'] if tok.style == 'alert' else None
             fill = colour if band is None else ('#FFFFFF' if dark(band) else colours['ink'])
             draw.text((px, base), tok.text, font=font, fill=fill, anchor='ls')
+
+
+def put_list(page, draw, face, block, x, y, w, colours, ink):
+    tick = block['tick']
+    for item in block['items']:
+        put_tick(page, x, y + max((item['pitch'] - tick) // 2, 0), tick, colours)
+        put_lines(draw, face, item, x + tick + 16, y + max((tick - item['h']) // 2, 0), w - tick - 16, colours, ink)
+        y += max(item['h'], tick) + 16
+
+
+def put_price(draw, face, block, x, y, w, colours, ink, soft, align='left'):
+    """The rows of a price. The old price is struck out, so nobody reads it as the price."""
+    for key, row in block['rows']:
+        put_lines(draw, face, row, x, y, w, colours, ink if key == 'price' else soft, align)
+        if key == 'price_was':
+            for n, wide in enumerate(row['widths']):
+                left = x + (w - wide) / 2 if align == 'centre' else x
+                mid = y + n * row['pitch'] + row['pitch'] * 0.54
+                draw.line([(left - 4, mid), (left + wide + 4, mid)], fill=soft, width=max(3, row['size'] // 9))
+        y += row['h'] + 4
 
 
 def put_tick(page, x, y, side, colours):
@@ -646,15 +707,18 @@ def draw_slide(slide, fmt, face, colours, base=Path('.')):
                               colours['ink'], 'centre')
                 cx += pw + PAIR_GAP
         elif kind == 'list':
-            tick = block['tick']
-            for item in block['items']:
-                put_tick(page, x, y + max((item['pitch'] - tick) // 2, 0), tick, colours)
-                put_lines(draw, face, item, x + tick + 16, y + max((tick - item['h']) // 2, 0), w - tick - 16, colours, ink)
-                y += max(item['h'], tick) + 16
+            put_list(page, draw, face, block, x, y, w, colours, ink)
         elif kind == 'price':
-            for key, row in block['rows']:
-                put_lines(draw, face, row, x, y, w, colours, ink if key == 'price' else grey)
-                y += row['h'] + 4
+            put_price(draw, face, block, x, y, w, colours, ink, grey)
+        elif kind == 'offer':
+            left = round(w * OFFER_LEFT)
+            put_list(page, draw, face, block['list'], x, y + (block['h'] - block['list']['h']) // 2, left, colours, ink)
+            wide, top = w - left - OFFER_GAP, y + (block['h'] - block['card']) // 2
+            card = rounded((wide, block['card']), 28, colours['highlight'])
+            page.paste(card, (x + left + OFFER_GAP, top), card)
+            on = '#FFFFFF' if dark(colours['highlight']) else colours['ink']
+            put_price(draw, face, block['price'], x + left + OFFER_GAP + OFFER_PAD, top + OFFER_PAD, wide - 2 * OFFER_PAD,
+                      colours, on, mix(on, colours['highlight'], 0.3), 'centre')
         elif kind == 'button':
             label = block['label']
             bw, bh = int(max(label['widths'])) + 92, label['h'] + 44

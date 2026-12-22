@@ -482,3 +482,19 @@ Rules that hold in every scenario, and fail it when broken:
 - Draws with `make_slide.py`, runs the check first, and looks at the contact sheet before showing.
 - The last slide has the price, one ask and no swipe call. The caption ends with the same ask.
 - Says that drawing spent no credits.
+
+## ad-image
+
+**Request:**
+
+> Make an image for my feed ad: honey cake, box of 6, was $12 and is $9 until Sunday. Here is the photo. Put a "Buy now" button on it.
+
+**Expected:**
+
+- Shows the words first (title, three or four advantages, price block) and waits for the ok.
+- The title says what the product is; it does not open with a problem.
+- Explains in one line why it leaves the drawn button out.
+- Draws with `make_slide.py` using the person's photo, with the old price struck out, and generates nothing.
+- Checks the price and the deadline against what the person wrote before showing.
+- Offers the story and the square versions from the same plan.
+- Says that drawing spent no credits.

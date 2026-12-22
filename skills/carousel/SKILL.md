@@ -1,6 +1,6 @@
 ---
 name: carousel
-description: "Make a carousel for the feed: the story slide by slide, the cover, the words of each slide and the finished pictures, with every letter drawn by a program so nothing comes out misspelled and changing a word costs nothing. Use for a carousel, a swipe post, slides for Instagram, LinkedIn, Facebook or TikTok, a carousel ad, a post in several images, tips in slides, review or fix my carousel, in Click Studios. Not for a video (use business-video) or for the words of a video with no pictures (use scriptwriter). Requests may come in any language. Respond in the user's language."
+description: "Make a carousel for the feed: the story slide by slide, the cover, the words of each slide and the finished pictures, with every letter drawn by a program so nothing comes out misspelled and changing a word costs nothing. Use for a carousel, a swipe post, slides for Instagram, LinkedIn, Facebook or TikTok, a carousel ad, a post in several images, tips in slides, review or fix my carousel, in Click Studios. Not for one picture alone (use ad-image), a video (use business-video) or the words of a video with no pictures (use scriptwriter). Requests may come in any language. Respond in the user's language."
 ---
 
 # Carousel
@@ -49,7 +49,7 @@ The swipe call sits at the same place on every slide, on the right: the program 
 
 - **Speak of the subject, not of the reader,** when the subject is health, money trouble, age, religion or the like. Said by the platform: Meta's advertising standards say an ad must not assert or imply a personal attribute, list those among others, and refuse "you" or "your" next to one of them (read in December 2026). "What low iron does to a child's energy" passes; "Is your child anemic?" does not.
 - **No promise of a result** and no superlative without proof. A deadline or a "last units" is only written when it is true.
-- **A carousel is made for the feed,** in 4:5 or 1:1. In a story or a vertical video the sides are cut: use one picture per story.
+- **A carousel is made for the feed,** in 4:5 or 1:1. In a story or a vertical video the sides are cut: make one picture per story, with the Ad image recipe when it is installed.
 
 **Example** — A coffee shop, six slides: "Bitter coffee? It may be the water" over a photo of the cup; "Boiling water burns the grounds"; "Three fixes that cost nothing" as a list; the same beans in two cups, side by side; "What our regulars say" with two real lines; "Try the house blend" with the bag, the price and "Order today".
 

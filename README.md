@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-**A video team inside your assistant.** Ten specialists, five ready video recipes and a carousel recipe for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
+**A video team inside your assistant.** Ten specialists, five ready video recipes and two recipes for carousels and pictures, for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
 [Manual](skills/start-here/references/manual.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
@@ -41,11 +41,12 @@ The producer, scriptwriter, opening creator, reviewer and video editor generate 
 | [Animated story](skills/animated-story/SKILL.md) | Animated story with recurring characters, scene by scene. |
 | [Viral trend](skills/viral-trend/SKILL.md) | Talking animals, fruit dramas, ASMR and other trending formats. |
 
-## Carousel recipes
+## Carousel and picture recipes
 
 | Recipe | What it does |
 |---|---|
 | [Carousel](skills/carousel/SKILL.md) | A post people swipe: the story slide by slide and the finished pictures, with the words drawn by a program that spends no credits. |
+| [Ad image](skills/ad-image/SKILL.md) | One picture that sells: the product large, what it is, what the buyer gets and the price, for the feed, a story or a chat message. |
 
 ## Install
 

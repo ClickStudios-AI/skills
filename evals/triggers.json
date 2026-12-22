@@ -288,6 +288,22 @@
     "skill": "carousel"
   },
   {
+    "query": "Make an ad image for the feed with this photo of my honey cake, box of 6 at $9.",
+    "skill": "ad-image"
+  },
+  {
+    "query": "I need a single picture for a story announcing 20% off until Sunday.",
+    "skill": "ad-image"
+  },
+  {
+    "query": "Quiero una imagen para mandar por WhatsApp con la oferta de la semana y el precio.",
+    "skill": "ad-image"
+  },
+  {
+    "query": "The price on my static ad is wrong. Fix it and show me the old and the new.",
+    "skill": "ad-image"
+  },
+  {
     "query": "Summarize this PDF contract for me.",
     "skill": null
   },

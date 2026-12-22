@@ -15,6 +15,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 - **The body is short.** Under 300 lines (test). It holds what the assistant needs on every turn: the steps, the judgment calls and the limits. If removing a section would not change what the assistant does next, it belongs in `references/`.
 - **Depth goes in `references/`, sheets to fill in go in `assets/`, work a program does better goes in `scripts/`.** Every file is linked from that skill's `SKILL.md`, with a line saying when to read it (test). A reference longer than 100 lines opens with a `## Contents` list (test).
 - **Each skill folder stands alone.** No link leaves the folder (test). A customer may install a single skill.
+- **A program two skills use lives in both folders, as the same file** (test): `make_slide.py` in the Carousel and in the Ad image. Change one and copy it to the other.
 - **Every new file is listed in `EXTRA` in `scripts/package.py`** (test). Only reviewed files are published.
 - **Skills are written in English with plain words** (test) and answer in the customer's language, whatever it is. No technical terms the customer did not use first.
 - **Nothing is tied to one country.** Customers are anywhere. No country, local currency, local product or single language as the default, in a skill, an example or the code. Anything about language (pronunciation, pace, captions) has to work for the customer's own language; when an example needs a language, name more than one.
@@ -45,7 +46,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 
 Do not reopen these without new evidence.
 
-- The package is a video team: specialists by role, plus recipes by kind of video. Since 2.6.0 it also holds recipes for what the same business posts between videos, starting with the carousel. No copywriter or general marketing skills.
+- The package is a video team: specialists by role, plus recipes by kind of video. Since 2.6.0 it also holds recipes for what the same business posts between videos: the carousel and the single picture. No copywriter or general marketing skills.
 - The package holds the video team only. No other product is named or bundled here.
 - No skill per ad format. Formats live in the ad spy's library.
 - One guide, Start here. It explains the pack and never generates. Its first answer is short; the full manual is given when asked.
