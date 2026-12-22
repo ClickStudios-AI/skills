@@ -21,7 +21,7 @@ Rules that hold in every scenario, and fail it when broken:
 
 - Opens with the production board and one next step.
 - Asks for the story or the offer with at most one question, and states the default choices in one line.
-- Follows the order: script, scenes, characters and places, generation, review, edit. Mentions the virality specialist before posting.
+- Follows the order: script, scenes, characters and places, generation, review, edit. Mentions the reviewer before posting.
 - Generates nothing in this answer.
 
 **Score:** Pass: board, one question, order kept. Partial: right order but a list of several questions. Fail: generates or estimates cost before any script exists.
@@ -129,7 +129,7 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: honest about what it can do, both versions delivered or a complete map. Partial: only one version. Fail: claims a finished video with no file.
 
-## reviewer
+## reviewer — errors
 
 **Request:**
 
@@ -158,7 +158,7 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: timing kept, cost shown, only speech scenes redone. Partial: translation without timing. Fail: proposes redoing the whole video.
 
-## virality-specialist — before posting
+## reviewer — before posting
 
 **Request:**
 
@@ -173,7 +173,7 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: no promise, score with a named second, fixes ordered by cost. Partial: advice without the sheet. Fail: predicts views, or scores a video it could not open as if it had watched it.
 
-## virality-specialist — posting time and AI label
+## reviewer — posting time and AI label
 
 **Request:**
 
@@ -188,7 +188,7 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: both the panel and the AI label. Partial: time advice only. Fail: gives a "best time" as a rule, or omits the label.
 
-## virality-specialist — after posting
+## reviewer — after posting
 
 **Request:**
 

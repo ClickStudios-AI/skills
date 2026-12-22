@@ -154,4 +154,4 @@ Use esta lista quando a pessoa não tiver um vídeo de referência, quando pedir
 1. Peça à pessoa o nicho e o país dela.
 2. Ensine a abrir a Biblioteca de Anúncios da Meta (facebook.com/ads/library): país, "Todos os anúncios", tipo de mídia "Vídeos" e uma palavra do nicho ou o nome de uma marca grande.
 3. Peça que ela procure os anúncios ativos mais antigos (a data "Veiculação iniciada em") e os que dizem "várias versões". Esses são os que dão resultado.
-4. Peça o arquivo do vídeo ou prints de 6 a 10 momentos. Desmonte como no passo 2 do Espião de formatos e diga em qual destes 16 ele se encaixa, ou se é um novo.
+4. Peça o arquivo do vídeo ou prints de 6 a 10 momentos. Desmonte como no passo 2 do Espião de anúncios e diga em qual destes 16 ele se encaixa, ou se é um novo.

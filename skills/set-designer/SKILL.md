@@ -1,9 +1,9 @@
 ---
 name: set-designer
-description: "Creates the places and things of a video so they stay the same in every scene: locations, recurring objects, papers with text, logo, facade and phone or TV screens. Use for cenógrafo, cenário, lugar do vídeo, objeto que se repete, logo da loja, fachada, set design, location reference, escenógrafo, in Click Studios. Not for people, mascots or any character (use character-creator). Respond in the user's language."
+description: "Creates the places and things of a video so they stay the same in every scene: locations, recurring objects, papers with text, logo, facade and phone or TV screens. Use for criador de cenários, cenógrafo, cenário, lugar do vídeo, objeto que se repete, logo da loja, fachada, set design, location reference, escenógrafo, in Click Studios. Not for people, mascots or any character (use character-creator). Respond in the user's language."
 ---
 
-# Cenógrafo
+# Criador de cenários
 
 Cria os lugares e os objetos do vídeo, para que a padaria, a carta ou a fachada sejam as mesmas em todas as cenas.
 

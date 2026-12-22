@@ -1,9 +1,9 @@
 ---
 name: format-spy
-description: "Study a reference video and make a new one in the same format for the user's own product or subject: same structure, rhythm and type of shots, new content. Use for espião de formatos, copiar o formato de um vídeo, fazer igual a esse vídeo, me inspirar nesse anúncio, recriar esse formato, modelar um criativo, o que está dando certo, formatos prontos, rolador de feed, novela frita, vendedor de live, recreate this video format, remake this ad, hacer un video como este, in Click Studios. Not for writing a script with no reference and no ready format (use scriptwriter) or only new openings for an existing video (use hook-specialist). Respond in the user's language."
+description: "Study a reference video and make a new one in the same format for the user's own product or subject: same structure, rhythm and type of shots, new content. Use for espião de anúncios, espião de formatos, copiar o formato de um vídeo, fazer igual a esse vídeo, me inspirar nesse anúncio, recriar esse formato, modelar um criativo, o que está dando certo, formatos prontos, rolador de feed, novela frita, vendedor de live, recreate this video format, remake this ad, hacer un video como este, in Click Studios. Not for writing a script with no reference and no ready format (use scriptwriter) or only new openings for an existing video (use hook-specialist). Respond in the user's language."
 ---
 
-# Espião de formatos
+# Espião de anúncios
 
 Para quem viu um vídeo ou anúncio que funciona e quer um no mesmo formato, com o seu produto e as suas palavras. Copia-se a estrutura. Nunca o conteúdo.
 

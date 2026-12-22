@@ -25,9 +25,9 @@ Nunca use a folha de poses de um personagem como primeira imagem de uma cena. Se
 
 ## Quem trabalha neste vídeo
 
-Produtor para conduzir a ordem, Roteirista para a história, Criador de personagens para o elenco, Cenógrafo para os lugares e objetos, Diretor de cena para cada cena, Editor de vídeo para juntar, Revisor entre as cenas, Especialista em viralização para a nota e o pacote da postagem. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Produtor para conduzir a ordem, Roteirista para a história, Criador de personagens para o elenco, Criador de cenários para os lugares e objetos, Diretor para cada cena, Editor de vídeo para juntar, Revisor entre as cenas e antes de postar, para a nota e o pacote da postagem. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
-**Formatos que funcionam para este tipo:** Novela frita, Professor explica, Desenho do dia a dia e Outra época. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+**Formatos que funcionam para este tipo:** Novela frita, Professor explica, Desenho do dia a dia e Outra época. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 
 ## Antes de gastar créditos
 

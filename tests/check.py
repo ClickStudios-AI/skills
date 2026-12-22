@@ -8,7 +8,7 @@ from resolve import resolve
 def read(p):
     return json.loads((ROOT/p).read_text(encoding='utf8'))
 
-SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator','virality-specialist'}
+SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
 RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend'}
 COURSE={'animation-studio'}
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}

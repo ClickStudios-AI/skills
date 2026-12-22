@@ -1,5 +1,10 @@
 # Click Studios Skills
 
+## 2.1.1
+
+- The virality specialist is folded into the reviewer, and the team is ten specialists again. The reviewer now checks for errors, scores whether the video holds attention, prepares the post and reads the numbers afterwards. The name no longer suggests a promise of going viral.
+- Four specialists have plainer Portuguese names: Cenógrafo is now Criador de cenários, Espião de formatos is Espião de anúncios, Especialista em ganchos is Criador de aberturas and Diretor de cena is Diretor. The old names still trigger the skills. Folder names and English names did not change.
+
 ## 2.1.0
 
 - New specialist: the virality specialist. It scores a script or finished video before posting, prepares the post (cover, caption, call to action, time, AI label) and reads the numbers afterwards. It ships with four reference files and three fill-in sheets, states which platform rules come from the platform itself and which are only observed, and never promises virality.

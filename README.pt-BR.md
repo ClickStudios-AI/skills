@@ -1,6 +1,6 @@
 # Habilidades do Click Studios
 
-**Um time de vídeo dentro do seu assistente.** Onze especialistas e cinco tipos de vídeo prontos para usar com o [Click Studios](https://clickstudios.ai) no Claude, no ChatGPT e no Cursor.
+**Um time de vídeo dentro do seu assistente.** Dez especialistas e cinco tipos de vídeo prontos para usar com o [Click Studios](https://clickstudios.ai) no Claude, no ChatGPT e no Cursor.
 
 [English](README.md) · [Catálogo](docs/catalog.md) · [Histórico](CHANGELOG.md) · [Privacidade](https://clickstudios.ai/privacy)
 
@@ -12,17 +12,16 @@ A conexão do Click Studios dá ao assistente acesso aos modelos de imagem e ví
 |---|---|
 | [Produtor](skills/producer/SKILL.md) | Conduz o vídeo do começo ao fim, na ordem certa. |
 | [Roteirista](skills/scriptwriter/SKILL.md) | Escreve o roteiro, as falas e o texto na tela. |
-| [Especialista em ganchos](skills/hook-specialist/SKILL.md) | Cria várias aberturas para o mesmo vídeo. |
-| [Espião de formatos](skills/format-spy/SKILL.md) | Estuda um vídeo de referência e refaz no mesmo formato, com conteúdo novo. |
-| [Diretor de cena](skills/scene-director/SKILL.md) | Transforma o roteiro em cenas e gera cada uma. |
+| [Criador de aberturas](skills/hook-specialist/SKILL.md) | Cria várias aberturas para o mesmo vídeo. |
+| [Espião de anúncios](skills/format-spy/SKILL.md) | Estuda um vídeo de referência e refaz no mesmo formato, com conteúdo novo. |
+| [Diretor](skills/scene-director/SKILL.md) | Transforma o roteiro em cenas e gera cada uma. |
 | [Criador de personagens](skills/character-creator/SKILL.md) | Cria o personagem que não muda de um vídeo para o outro. |
-| [Cenógrafo](skills/set-designer/SKILL.md) | Cria os lugares, objetos, logo e telas que se repetem. |
+| [Criador de cenários](skills/set-designer/SKILL.md) | Cria os lugares, objetos, logo e telas que se repetem. |
 | [Editor de vídeo](skills/video-editor/SKILL.md) | Junta as cenas, põe legenda e entrega no formato de cada rede. |
-| [Revisor](skills/reviewer/SKILL.md) | Confere rosto, roupa, mãos, texto e tempo antes de postar. |
+| [Revisor](skills/reviewer/SKILL.md) | Confere os erros, diz se o vídeo prende a atenção e prepara a postagem. |
 | [Tradutor](skills/translator/SKILL.md) | Leva o mesmo vídeo para outra língua. |
-| [Especialista em viralização](skills/virality-specialist/SKILL.md) | Dá nota ao vídeo antes de postar, monta a postagem e lê os números depois. |
 
-Produtor, Roteirista, Especialista em ganchos, Revisor, Editor de vídeo e Especialista em viralização não geram imagem nem vídeo. Eles não gastam créditos.
+Produtor, Roteirista, Criador de aberturas, Revisor e Editor de vídeo não geram imagem nem vídeo. Eles não gastam créditos.
 
 ## Tipos de vídeo
 

@@ -23,9 +23,9 @@ Não despeje lista de modelos. Não peça dez detalhes antes de começar. Não g
 
 ## Quem trabalha neste vídeo
 
-Diretor de cena para montar e gerar, Revisor para conferir, Especialista em viralização quando a pessoa for postar. Na hora de postar: vídeo realista feito com IA leva o aviso de IA da rede, senão deixa de ser recomendado a quem não segue. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Diretor para montar e gerar, Revisor para conferir e para preparar a postagem. Na hora de postar: vídeo realista feito com IA leva o aviso de IA da rede, senão deixa de ser recomendado a quem não segue. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
-**Formatos que funcionam para este tipo:** Respondendo comentário e Vendedor de live, os mais simples: uma pessoa e o produto na mão. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+**Formatos que funcionam para este tipo:** Respondendo comentário e Vendedor de live, os mais simples: uma pessoa e o produto na mão. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 
 ## Antes de gastar créditos
 
