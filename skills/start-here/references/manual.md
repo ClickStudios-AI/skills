@@ -8,6 +8,7 @@ Read this file to answer any question about what the pack holds, who does what, 
 - Three ways to ask
 - The specialists
 - The video recipes
+- Carousels and pictures
 - Which one for what
 - How a full video flows
 - Credits
@@ -24,6 +25,7 @@ The Click Studios connection is what generates: images, video and voice, with ma
 
 - **Ten specialists,** one per role: each does one job well and can be called alone.
 - **Five video recipes,** one per kind of video: each takes a request from the first question to the finished clip.
+- **Two recipes for carousels and pictures,** for what a business posts between videos: the words are drawn by a program, so they come out right and changing one costs nothing.
 - **This guide,** which explains the rest.
 
 Installing spends nothing. The person writes in any language and is answered in it.
@@ -158,6 +160,24 @@ Installing spends nothing. The person writes in any language and is answered in 
 - **Credits:** Yes.
 - **Say:** "Make a fruit soap opera, episode 1, in three scenes."
 
+## Carousels and pictures
+
+### Carousel
+
+- **Does:** Builds a post people swipe: the story slide by slide, the cover, and the finished slides, with every word drawn by a program and not by a picture model.
+- **Bring:** The subject, who reads it, what the reader should do at the end, and your photos, colours and price if you have them.
+- **You get:** The words of every slide for approval, the numbered slides, one sheet with all of them side by side as the feed shows them, and a caption.
+- **Credits:** Yes, only when a picture has to be generated, with the price shown first. With your own photos it spends nothing, and neither does changing a word and drawing again.
+- **Say:** "Make a carousel of six slides about why coffee turns bitter. I will send my photos."
+
+### Ad image
+
+- **Does:** Builds one picture that sells: the product large, a title that says what it is, what the buyer gets on one side and the price on the other, with every letter and number drawn by a program.
+- **Bring:** What is sold, the price and the deadline if there is one, your photos of the product, and where it will run: feed, story or a chat message.
+- **You get:** The words for approval and the finished picture in each format you asked for, with a caption.
+- **Credits:** Yes, only when a scene has to be generated, with the price shown first. With your own photos it spends nothing.
+- **Say:** "Make an ad image for the feed with this photo of my honey cake: box of 6 at $9, until Sunday."
+
 ## Which one for what
 
 | You want | Ask for |
@@ -167,6 +187,8 @@ Installing spends nothing. The person writes in any language and is answered in 
 | Someone talking to the camera about your product | Product talk |
 | A story with characters | Animated story |
 | The format everyone is posting | Viral trend |
+| A post people swipe, slide by slide | Carousel |
+| One picture that sells, with the price | Ad image |
 | A video like one you saw | Ad spy |
 | A whole video with several scenes, step by step | Producer |
 | Only the words | Scriptwriter |
@@ -197,6 +219,7 @@ The order protects the credits. A video without an approved character comes out 
 - Installing the pack spends nothing. Neither does this guide.
 - Five specialists never spend: Producer, Scriptwriter, Opening creator, Video editor and Reviewer.
 - Generating an image, a video or a voice spends credits. Before each one the assistant says the price and your balance and waits for your yes. The charge never passes the amount it said.
+- Putting a carousel or an ad image together, changing a word in it and drawing it again spend nothing. Only a generated picture does.
 - An image is cheap and a video is expensive, so the team approves the image before animating it.
 - After each generation you hear how many credits went and how many are left.
 - A generation that fails returns its credits by itself.
@@ -250,14 +273,12 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.5.1.
+Version 2.6.1.
 
 - The Character creator starts every character with one exaggerated trait and a clear attitude, tests each option against the generic AI face before showing it, and checks each step before moving on.
-- New: Start here, this guide. Ask "what can you do?" or "show me the guide" at any time.
-- The Opening creator has a sixth kind of opening: two or three silent seconds of someone at work, for people who scroll with the sound off.
-- The Video editor lays a narration recorded apart and your music under the voice, and lowers the music while someone speaks.
-- The Director keeps mouths closed while a narrator speaks, fixes each person's seat at a shared table and stops a saved character from showing up on a screen inside the scene.
-- The Scriptwriter gives the good work a scene of its own, and warns about pictures of easy money in a paid ad.
-- The Character creator sets how animated a character looks by its height in heads, and keeps a cap, glasses or a bag in every view of the sheet.
+- New: Carousel. A post people swipe, from the story slide by slide to the finished slides.
+- New: Ad image. One picture that sells, for the feed, a story or a chat message.
+- In both, the words are drawn by a program and not by a picture model: every letter and number comes out right, and it spends no credits.
+- Since 2.5.0: Start here, this guide. Ask "what can you do?" or "show me the guide" at any time.
 
 To get the newest version, open the pack's page among your plugins and look for its update option. Some assistants only update when you ask, and a pack added from GitHub can usually be set to update by itself. Menu names change from one assistant to another: look for the words update or sync.

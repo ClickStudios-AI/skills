@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-## 2.5.1
+## 2.6.1
 
 The Character creator no longer hands over the generic AI face.
 
@@ -10,6 +10,15 @@ The Character creator no longer hands over the generic AI face.
 - The main image carries the character's attitude instead of a neutral face, and the sheet keeps it among the eight faces.
 - Every step ends with a check the assistant runs before moving on, so the rules are actually followed: exaggeration still there after an adjustment and in every view of the sheet, alias confirmed, alias used only where it works, voice notes an actor could read, drift checked at the end of the test video.
 - Learned from a real run: three options with good details (texture, freckles, ordinary proportions) but only a "warm smile"; the two without a forced exaggeration and attitude came back generic.
+## 2.6.0
+
+The first recipes that are not a video: the carousel and the single picture.
+
+- New skill: Carousel. It takes a post people swipe from the first question to the finished slides: one idea told as a story, a cover that speaks of a real worry without judging the reader, four things on a slide at most, real photos first, and one ask at the end. A reference holds the fit of each slide and the review of the whole, for a carousel that sells, one that teaches and a promotion.
+- `make_slide.py`, in the Carousel: draws the slides from a plan with Python and Pillow, with no connection and no credits. Title, photo in a rounded card, text, list, price, a call and the swipe call always at the same place; a highlight band and an alert band that never cut a letter; the title at the largest size that keeps its lines; two photos side by side at the same height; 4:5, 1:1 and 9:16 with the bars of the app left clear. It says what does not fit, which photo repeats or is too small, and how much of a photo the card cuts. It saves a sheet of the slides as the feed shows them and, against an older version, the before and after with only the slides that changed. The font and the colours of the brand go in the plan. Text that runs right to left is refused with a message, not drawn wrong.
+- New skill: Ad image. One picture that sells, for the feed, a story or a chat message: a title that says what the product is, one large picture, what the buyer gets on the left and the price on the right, no drawn button. It keeps real things real (each item of a bundle, the face of a person), and states with their weight the platform rules on personal attributes and on promised results.
+- `make_slide.py` serves both: a list and a price on the same slide go side by side, with the price in a block of its own; the old price is struck out; a product cut out of its background stands whole, with no card around it. The same file lives in both skills and a test keeps the two copies equal.
+- Start here lists the two new recipes, and its manual says that putting a carousel or an ad image together spends nothing.
 
 ## 2.5.0
 

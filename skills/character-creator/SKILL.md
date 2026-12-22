@@ -81,6 +81,7 @@ The person's own picture (their face, a mascot already drawn) cannot be saved fr
 
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. For the first round, count the options plus one redo each for the AI face test, and say so: "up to N credits, if an option has to be redone". Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   **Check:** Is the model from today's catalog? Did you say the cost and the balance, get a yes to this exact request, and send `max_credits` as agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.

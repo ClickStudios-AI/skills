@@ -272,6 +272,38 @@
     "skill": "start-here"
   },
   {
+    "query": "Make a carousel of 6 slides about why coffee turns bitter, with my photos.",
+    "skill": "carousel"
+  },
+  {
+    "query": "I need a swipe post for Instagram with 5 tips for new dog owners.",
+    "skill": "carousel"
+  },
+  {
+    "query": "Hazme un carrusel para Instagram con la promocion de la semana de mi panaderia.",
+    "skill": "carousel"
+  },
+  {
+    "query": "Fix the text on slide 3 of my carousel and show me the before and after.",
+    "skill": "carousel"
+  },
+  {
+    "query": "Make an ad image for the feed with this photo of my honey cake, box of 6 at $9.",
+    "skill": "ad-image"
+  },
+  {
+    "query": "I need a single picture for a story announcing 20% off until Sunday.",
+    "skill": "ad-image"
+  },
+  {
+    "query": "Quiero una imagen para mandar por WhatsApp con la oferta de la semana y el precio.",
+    "skill": "ad-image"
+  },
+  {
+    "query": "The price on my static ad is wrong. Fix it and show me the old and the new.",
+    "skill": "ad-image"
+  },
+  {
     "query": "Summarize this PDF contract for me.",
     "skill": null
   },

@@ -7,7 +7,7 @@ def read(p):
     return json.loads((ROOT/p).read_text(encoding='utf8'))
 
 SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
-RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend'}
+RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend','carousel','ad-image'}
 GUIDES={'start-here'}
 ALL=SPECIALISTS|RECIPES|GUIDES
 STEP_CHECKED={'character-creator'}
