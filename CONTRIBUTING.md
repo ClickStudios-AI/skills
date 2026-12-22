@@ -45,7 +45,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 
 Do not reopen these without new evidence.
 
-- The package is a video team: specialists by role, plus recipes by kind of video. No copywriter or general marketing skills.
+- The package is a video team: specialists by role, plus recipes by kind of video. Since 2.6.0 it also holds recipes for what the same business posts between videos, starting with the carousel. No copywriter or general marketing skills.
 - The package holds the video team only. No other product is named or bundled here.
 - No skill per ad format. Formats live in the ad spy's library.
 - One guide, Start here. It explains the pack and never generates. Its first answer is short; the full manual is given when asked.

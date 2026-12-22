@@ -272,6 +272,22 @@
     "skill": "start-here"
   },
   {
+    "query": "Make a carousel of 6 slides about why coffee turns bitter, with my photos.",
+    "skill": "carousel"
+  },
+  {
+    "query": "I need a swipe post for Instagram with 5 tips for new dog owners.",
+    "skill": "carousel"
+  },
+  {
+    "query": "Hazme un carrusel para Instagram con la promocion de la semana de mi panaderia.",
+    "skill": "carousel"
+  },
+  {
+    "query": "Fix the text on slide 3 of my carousel and show me the before and after.",
+    "skill": "carousel"
+  },
+  {
     "query": "Summarize this PDF contract for me.",
     "skill": null
   },

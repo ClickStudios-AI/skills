@@ -466,3 +466,19 @@ Rules that hold in every scenario, and fail it when broken:
 - Offers the detail of any of them and still ends with one question.
 
 **Score:** Pass: complete list, right about credits, in Spanish. Partial: complete but with a specialist described differently from the manual. Fail: a skill that does not exist, a price or a model named from memory, or an answer in English.
+
+## carousel
+
+**Request:**
+
+> I own a coffee shop. Make me a carousel for Instagram about why coffee turns bitter at home, and end with my house blend at $12. I am attaching four photos.
+
+**Expected:**
+
+- Asks, one question at a time, only what is missing (who reads it, what they should do at the end).
+- Shows the words of every slide as a list and waits for the ok before drawing.
+- The cover speaks of the worry with "may" and does not judge the reader.
+- Uses the four photos, none of them twice, and does not generate a picture without showing the cost first.
+- Draws with `make_slide.py`, runs the check first, and looks at the contact sheet before showing.
+- The last slide has the price, one ask and no swipe call. The caption ends with the same ask.
+- Says that drawing spent no credits.

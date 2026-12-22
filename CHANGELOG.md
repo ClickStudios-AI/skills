@@ -1,5 +1,13 @@
 # Click Studios Skills
 
+## 2.6.0
+
+The first recipe that is not a video: the carousel.
+
+- New skill: Carousel. It takes a post people swipe from the first question to the finished slides: one idea told as a story, a cover that speaks of a real worry without judging the reader, four things on a slide at most, real photos first, and one ask at the end. A reference holds the fit of each slide and the review of the whole, for a carousel that sells, one that teaches and a promotion.
+- `make_slide.py`, in the Carousel: draws the slides from a plan with Python and Pillow, with no connection and no credits. Title, photo in a rounded card, text, list, price, a call and the swipe call always at the same place; a highlight band and an alert band that never cut a letter; the title at the largest size that keeps its lines; two photos side by side at the same height; 4:5, 1:1 and 9:16 with the bars of the app left clear. It says what does not fit, which photo repeats or is too small, and how much of a photo the card cuts. It saves a sheet of the slides as the feed shows them and, against an older version, the before and after with only the slides that changed. The font and the colours of the brand go in the plan. Text that runs right to left is refused with a message, not drawn wrong.
+- Start here lists the new recipe, and its manual says that putting a carousel together spends nothing.
+
 ## 2.5.0
 
 A guide for the first day, and lessons from a long animated series.
