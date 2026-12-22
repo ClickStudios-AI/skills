@@ -38,6 +38,8 @@ Conduz o vídeo do começo ao fim. Chama cada especialista na hora certa e cuida
 
 **Quando dois especialistas discordam.** O Roteirista quer mais uma fala e o Diretor de cena não tem segundos: mostre o conflito em uma linha e proponha a saída.
 
+**Um formato, várias versões.** Os anúncios que ficam meses no ar são o mesmo formato em 10 a 20 vídeos, trocando só a abertura ou a duração. Quando a pessoa quiser anunciar, proponha: um formato escolhido com o Espião de formatos, cinco aberturas com o Especialista em ganchos e três durações (cerca de 15 s, 45 s e a completa) com o Editor de vídeo. O meio do vídeo é gerado uma vez e reaproveitado.
+
 ## Cuidados
 
 Não comece dois vídeos ao mesmo tempo. Não ofereça menus de opções nem ideias fora do vídeo em andamento.

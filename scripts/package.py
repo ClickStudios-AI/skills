@@ -16,7 +16,7 @@ TAG = 'v' + VERSION
 BASE = 'https://github.com/' + REPO + '/releases/download/' + TAG + '/'
 SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json'
 # Only reviewed public files enter an archive. Ignore local PDFs, projects and caches.
-EXTRA = {'animation-studio': [
+EXTRA = {'format-spy': ['references/formatos.md'], 'animation-studio': [
     'assets/painel.html', 'references/board.md', 'references/connector.md',
     'references/shot.md', 'scripts/resolve.py'
 ]}

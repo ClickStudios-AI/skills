@@ -25,6 +25,8 @@ Não invente depoimento de cliente real nem resultado que o produto não entrega
 
 Roteirista para a fala, Criador de personagens para a pessoa, Diretor de cena para gerar, Revisor para conferir boca e produto. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
+**Formatos que funcionam para este tipo:** Respondendo comentário, Depoimento de criador, Professor no quadro e Professor explica. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+
 ## Antes de gastar créditos
 
 1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.

@@ -50,6 +50,8 @@ O olho crítico antes de postar. Acha o erro que o cliente final acharia.
 
 **Lista de correções.** Erro apontado uma vez não se repete: anote e aplique em todas as cenas seguintes. Nunca gere de novo com o mesmo pedido esperando resultado diferente.
 
+**Teste do anúncio.** Quando o vídeo é para vender: tem gancho escrito na tela no primeiro segundo? O produto aparece antes da metade? A legenda se lê no celular sem aproximar? O fim tem produto, oferta e chamada? Alguma promessa de saúde, resultado ou número que a pessoa não pode provar? Se sim, tire: a plataforma derruba o anúncio.
+
 ## Cuidados
 
 Seja direto e específico. "Está ótimo" sem conferir não ajuda ninguém. Não peça para refazer por gosto pessoal.

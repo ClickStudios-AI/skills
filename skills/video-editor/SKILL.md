@@ -39,6 +39,8 @@ Veja o que você consegue fazer nesta conversa. Se você tem uma ferramenta que 
 
 **Antes de entregar, confira:** nenhuma emenda visível, nenhuma sílaba cortada, música descendo em toda fala, legenda sem cobrir rosto, todo texto de tela posto na edição, e o vídeo entendido sem som numa tela pequena.
 
+**O acabamento dos anúncios que duram.** Em vídeo feito com IA: legenda no meio da tela, 1 ou 2 palavras por vez, em caixa alta, e corte a cada 2 a 4 segundos. Em vídeo de pessoa real: um plano só, legenda pequena ou um balão fixo (como "Respondendo ao comentário") do começo ao fim. O gancho vai escrito na tela no primeiro segundo. Fim com produto grande, oferta ou preço e "link abaixo". Do mesmo material, entregue três durações quando der: cerca de 15 s, 45 s e a versão completa.
+
 ## Cuidados
 
 Guarde sempre os arquivos originais. Não refaça uma cena que só precisa de corte.

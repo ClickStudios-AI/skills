@@ -25,6 +25,8 @@ Não despeje lista de modelos. Não peça dez detalhes antes de começar. Não g
 
 Diretor de cena para montar e gerar, Revisor para conferir. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
+**Formatos que funcionam para este tipo:** Respondendo comentário e Vendedor de live, os mais simples: uma pessoa e o produto na mão. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+
 ## Antes de gastar créditos
 
 1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.
