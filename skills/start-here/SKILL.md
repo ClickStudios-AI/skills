@@ -11,7 +11,7 @@ The manual of the pack. It welcomes the person, shows what the team does and lea
 
 Short enough to read on a phone in one look. In this order:
 
-1. **Welcome, in two lines.** What the person now has: a video team inside the assistant, with ten specialists and five ready kinds of video. They write the way they talk, in their own language.
+1. **Welcome, in two lines.** What the person now has: a video team inside the assistant, with ten specialists, five ready kinds of video and two recipes for carousels and pictures. They write the way they talk, in their own language.
 2. **The connection, checked quietly.** Call `get_balance`. If it answers, say in one line how many credits they have. If it does not, say in one line that the videos are made through the Click Studios connection, set up at clickstudios.ai, and go on: the tour works without it.
 3. **Three ways to ask.** Say the video you want, and a ready recipe takes it. Call a specialist by name, for one job. Or ask for a full production, and the Producer runs everyone in order. One line each, with two or three names as examples, never the whole list.
 4. **The credit rule, in one line.** Planning, writing, editing and reviewing spend nothing. Generating an image or a video spends credits, and the price is always shown first and waits for a yes.
@@ -25,7 +25,7 @@ Open [the manual](references/manual.md) and answer from it. It is the single sou
 
 | The person asks | Answer with |
 |---|---|
-| Everything, the full list, the manual | "The specialists" and "The video recipes": every name with one line. Offer the detail of any of them. |
+| Everything, the full list, the manual | "The specialists", "The video recipes" and "Carousels and pictures": every name with one line. Offer the detail of any of them. |
 | One specialist or one recipe | Its entry: what it does, what to bring, what comes back, whether it spends credits and one request ready to copy. |
 | Which one do I use for this | "Which one for what". |
 | How a whole video is made | "How a full video flows". |

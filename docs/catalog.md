@@ -31,4 +31,11 @@
 | [animated-story](../skills/animated-story/SKILL.md) | Animated story | Animated story with recurring characters, scene by scene. |
 | [viral-trend](../skills/viral-trend/SKILL.md) | Viral trend | Talking animals, fruit dramas, ASMR and other trending formats. |
 
+## Carousel and picture recipes
+
+| Skill | Name | What it does |
+|---|---|---|
+| [carousel](../skills/carousel/SKILL.md) | Carousel | A post people swipe: the story slide by slide and the finished pictures, with the words drawn by a program that spends no credits. |
+| [ad-image](../skills/ad-image/SKILL.md) | Ad image | One picture that sells: the product large, what it is, what the buyer gets and the price, for the feed, a story or a chat message. |
+
 Folder names are the skill identifiers and do not change when a display name changes.
