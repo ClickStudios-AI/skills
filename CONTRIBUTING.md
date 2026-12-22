@@ -11,12 +11,13 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 ## How a skill is written
 
 - **Folder and name match** (test). Lowercase letters, numbers and hyphens.
-- **The description decides when the skill loads.** It says what the skill does, then `Use for` with the words customers really type in Portuguese, English and Spanish, then `Not for` naming the skill to use instead (test). Up to 1,024 characters (test).
+- **The description decides when the skill loads.** It says what the skill does, then `Use for` with the words customers really type, then `Not for` naming the skill to use instead (test). Up to 1,024 characters (test).
 - **The body is short.** Under 300 lines (test). It holds what the assistant needs on every turn: the steps, the judgment calls and the limits. If removing a section would not change what the assistant does next, it belongs in `references/`.
-- **Depth goes in `references/`, sheets to fill in go in `assets/`, work a program does better goes in `scripts/`.** Every file is linked from that skill's `SKILL.md`, with a line saying when to read it (test). A reference longer than 100 lines opens with a `## Conteúdo` list (test).
+- **Depth goes in `references/`, sheets to fill in go in `assets/`, work a program does better goes in `scripts/`.** Every file is linked from that skill's `SKILL.md`, with a line saying when to read it (test). A reference longer than 100 lines opens with a `## Contents` list (test).
 - **Each skill folder stands alone.** No link leaves the folder (test). A customer may install a single skill.
 - **Every new file is listed in `EXTRA` in `scripts/package.py`** (test). Only reviewed files are published.
-- **Skills are written in Portuguese with simple words** and answer in the customer's language. No technical terms the customer did not use first.
+- **Skills are written in English with plain words** (test) and answer in the customer's language, whatever it is. No technical terms the customer did not use first.
+- **Nothing is tied to one country.** Customers are anywhere. No country, local currency, local product or single language as the default, in a skill, an example or the code. Anything about language (pronunciation, pace, captions) has to work for the customer's own language; when an example needs a language, name more than one.
 - **Only real tools.** A skill names only tools the Click Studios connection has (test).
 
 ## Rules that protect the customer
@@ -30,7 +31,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 ## Where examples and platform rules come from
 
 - Formats and hooks come from ads that ran for months, studied in the Meta Ad Library. Not from imagination.
-- A platform rule is written with its weight: said by the platform (with the date), observed, or custom. See `skills/reviewer/references/redes.md`. Check the source again before changing it, and update the "conferido em" date.
+- A platform rule is written with its weight: said by the platform (with the date), observed, or custom. See `skills/reviewer/references/networks.md`. Check the source again before changing it, and update the "checked in" date.
 - Never embed the model catalog or prices in a skill. The assistant reads them live.
 
 ## Releasing
@@ -44,7 +45,11 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 Do not reopen these without new evidence.
 
 - The package is a video team: specialists by role, plus recipes by kind of video. No copywriter or general marketing skills.
-- The seven-stage course method stays as its own skill for course students. Its techniques may be generalized into the specialists; the method and the paid manual are not published.
-- No skill per ad format. Formats live in the format spy's library.
+- The package holds the video team only. No other product is named or bundled here.
+- No skill per ad format. Formats live in the ad spy's library.
 - Posting time gets one honest paragraph, not a table of magic hours.
 - The video editor assembles with the program when it can run commands, and falls back to an assembly map when it cannot.
+- The reviewer measures with its program when it can run commands, and always says what was not checked. The thresholds are starting points set on ads that performed; the ear and the eye decide.
+- Output is 1080 pixels on the short side at 60 frames a second, and the standard caption sits at about two thirds of the height.
+- A pause inside a take is sped through, never cut out.
+- Copying a format includes its pace. The ad spy measures cuts and movement against the reference before showing a copy.

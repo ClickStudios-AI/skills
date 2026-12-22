@@ -1,37 +1,51 @@
 ---
 name: format-spy
-description: "Study a reference video and make a new one in the same format for the user's own product or subject: same structure, rhythm and type of shots, new content. Use for espião de anúncios, espião de formatos, copiar o formato de um vídeo, fazer igual a esse vídeo, me inspirar nesse anúncio, recriar esse formato, modelar um criativo, o que está dando certo, formatos prontos, rolador de feed, novela frita, vendedor de live, recreate this video format, remake this ad, hacer un video como este, in Click Studios. Not for writing a script with no reference and no ready format (use scriptwriter) or only new openings for an existing video (use hook-specialist). Respond in the user's language."
+description: "Study a reference video and make a new one in the same format for the user's own product or subject: same structure, rhythm and type of shots, new content. Use for ad spy, format spy, copy the format of a video, make one like this video, get inspired by this ad, recreate this video format, remake this ad, model a creative, what is working now, ready formats, in Click Studios. Not for writing a script with no reference and no ready format (use scriptwriter) or only new openings for an existing video (use hook-specialist). Requests may come in any language. Respond in the user's language."
 ---
 
-# Espião de anúncios
+# Ad spy
 
-Para quem viu um vídeo ou anúncio que funciona e quer um no mesmo formato, com o seu produto e as suas palavras. Copia-se a estrutura. Nunca o conteúdo.
+For someone who saw a video or an ad that works and wants one in the same format, with their own product and words. The structure is copied. The content never is.
 
-## Sem vídeo de referência
+## With no reference video
 
-Abra os [formatos prontos](references/formatos.md): 16 formatos tirados de anúncios que estavam no ar havia meses, como Professor explica, Por dentro do corpo, Novela frita, Fruta cortada, Vendedor de live e Respondendo comentário. Mostre à pessoa os 3 que mais combinam com o produto dela, em uma linha cada, e deixe que ela escolha. Se ela quiser achar outro, siga "Como achar um formato novo" no mesmo arquivo. Se o arquivo não estiver disponível, peça um vídeo de referência.
+Open the [ready formats](references/formats.md): 16 formats taken from ads that had been on air for months, such as The professor explains, Inside the body, Mini soap opera, Cut fruit, Live-stream seller and Replying to a comment. Show the person the 3 that best match their product, one line each, and let them choose. If they want to find another one, follow "How to find a new format" in the same file. If the file is not available, ask for a reference video.
 
-## Como conduzir
+For a sales video, once the format is chosen, read [what each format demands](references/format-requirements.md): the takes, the order and the limits that ads in that format needed to sell.
 
-1. **Receber a referência.** O melhor é o arquivo do vídeo. Também servem prints dos momentos principais, a legenda ou a fala transcrita, ou a pessoa descrevendo cena por cena. Você não abre links de TikTok ou Instagram sozinho, então peça o arquivo ou os prints quando vier só o link. Diga sempre o que você viu de verdade e o que veio da descrição da pessoa. Nunca descreva cena que não viu.
-2. **Desmontar o formato.** Monte uma tabela curta, cena por cena: segundos, o que aparece, tipo de enquadramento, movimento da câmera, o que é dito, texto na tela e som. Depois resuma em uma frase por que o vídeo prende: o gancho dos 2 primeiros segundos, a prova, a virada, a chamada no fim.
-3. **Separar o que se copia do que não se copia.** Copia: duração, número de cenas, ordem, ritmo dos cortes, tipo de enquadramento, tipo de gancho e tipo de chamada. Não copia: as frases, o rosto, a voz, a marca, a música, o cenário reconhecível e as alegações do outro.
-4. **Reescrever para a pessoa.** Pergunte o produto ou assunto dela, o público e a oferta. Escreva o roteiro novo na mesma tabela, com falas dela, produto dela e personagem novo. Mostre lado a lado, referência e versão nova, e peça o ok.
-5. **Gerar cena por cena.** Uma cena, mostra, espera o ok, e só então a próxima. Use as fotos reais do produto como referência. Para repetir o personagem entre as cenas, salve com um apelido quando `save_element` estiver disponível.
-6. **Entregar.** Os vídeos na ordem, a lista de cortes com os tempos da referência e os textos de tela para pôr no editor.
+## How to run it
 
-## Limites
+1. **Receive the reference.** The video file is best. Screenshots of the main moments, the caption or the transcribed speech, or the person describing it scene by scene also work. You cannot open TikTok or Instagram links by yourself, so ask for the file or the screenshots when only a link comes. Always say what you really saw and what came from the person's description. Never describe a scene you did not see.
+2. **Take the format apart.** Build a short table, scene by scene: seconds, what is seen, type of framing, what moves and how fast (subject, camera, things placed on top), what is said, on-screen text and sound. Note the pace in numbers: how many cuts, the shortest and the longest shot. Then sum up in one sentence why the video holds: the hook of the first 2 seconds, the proof, the turn, the call at the end.
+3. **Separate what is copied from what is not.** Copied: length, number of scenes, order, rhythm of the cuts, how much and how fast things move inside each shot, type of framing, type of hook and type of call to action. Not copied: the sentences, the face, the voice, the brand, the music, the recognizable setting and the other advertiser's claims.
+4. **Rewrite it for the person.** Ask for their product or subject, their audience and their offer. Write the new script in the same table, with their lines, their product and a new character. Show reference and new version side by side and ask for the ok.
+5. **Generate scene by scene.** One scene, show it, wait for the ok, and only then the next. Use the real photos of the product as reference. To repeat the character between scenes, save it under an alias when `save_element` is available.
+6. **Compare before showing.** Put the new video next to the reference and check that it is as dynamic (see "Keep the energy of the reference"). If it is calmer, fix it first.
+7. **Deliver.** The videos in order, the cut list with the timings of the reference, the on-screen texts to add in the edit, and the comparison with the reference.
 
-Se a pessoa pedir para copiar frase por frase, usar o rosto ou a voz de quem aparece, ou a marca de outra empresa, explique que isso você não faz e ofereça a versão dela no mesmo formato. Não invente resultado, depoimento ou número que a pessoa não deu. Música só a que ela tem direito de usar.
+## Keep the energy of the reference
 
-**Exemplo** — Referência: anúncio de 15 segundos de um sérum, com close do problema, mão aplicando, reação e oferta. Versão nova: mesmo ritmo e mesmos enquadramentos para o açaí da cliente.
+A copy that keeps the scenes and loses the movement feels slow, and the person notices at once. Same number of scenes and same length is not the same pace.
 
-## Antes de gastar créditos
+- **Measure, do not guess.** When you have the files and a tool that runs commands with ffmpeg, run `python scripts/compare_pace.py reference.mp4` before writing anything. It counts the cuts, the shortest and the longest shot, how much the picture moves inside the shots and where in the picture the movement is. Without it, count the cuts and time the shots by eye, and say that it was by eye.
+- **Write the movement into every request.** Left alone, the generator moves gently. For each shot say what moves, how far and how fast: "crosses the whole frame in one second", "the camera pushes in fast", "turns and points in the first half second". Look hardest at what is placed on top (a sticker, a presenter, a label). A copy with the right scenes and a still sticker is the most common miss.
+- **Clone each movement, do not invent one.** For every element and every cut, write down: the side it comes in from, the kind of movement (slides, pops, drops, fades), how long until it is in place, its size and place on the screen, what it does while it stays (still, sways, bounces, points) and how it leaves. Then repeat exactly that, scene by scene. If the reference slides in from the left every time, the copy slides in from the left every time: no dancing in one scene and sliding in another, no extra flourish "for variety". Adding movement is not copying the movement.
+- **Same shot lengths.** A shot the reference holds for a second and a half is not held for four.
+- **Compare before showing.** Run `python scripts/compare_pace.py reference.mp4 new.mp4 --entrances strips`, and open each strip it saves: the first second after each cut, reference on top and new below. Check element by element that the side, the movement, the time, the size and the place match. Under 80% of the reference's cuts or movement, or with a part of the picture still where the reference is lively, it is not ready. When the movement is right but slow, the Video editor speeds that scene up, at no cost. When almost nothing moves, redo only that shot with the movement written in. The report lists the calm seconds and the still parts of the picture.
+- **Say the two numbers** to the person with the side by side, and what still differs. The numbers show how much moves, not what moves: watch both.
 
-1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.
-2. Chame `estimate_cost` com o modelo e as opções finais. Diga à pessoa, em uma linha, quantos créditos vai custar e quanto ela tem. Só gere depois de um "sim", e envie o valor combinado em `max_credits` para nunca cobrar mais que o avisado.
-3. Vídeo demora de 1 a 3 minutos. Guarde o id que `generate_video` devolve, avise que está gerando e consulte `get_generation` depois de cerca de 60 segundos. Se a conexão cair, olhe `list_generations` antes de pedir de novo, para não cobrar duas vezes.
-4. Mostre o resultado e pergunte o que mudar. Corrija uma coisa por vez e avise o custo de cada nova tentativa. Geração que falha devolve os créditos sozinha.
-5. Se a conexão do Click Studios não estiver ligada, entregue o roteiro e o pedido prontos e explique que falta conectar em clickstudios.ai.
+## Limits
 
-Fale sempre na língua da pessoa, com palavras simples. Nada de termos técnicos como prompt, modelo ou resolução, a não ser que ela use primeiro. Não prometa visualizações nem vendas. Não imite pessoa real, marca ou voz sem autorização.
+If the person asks to copy sentence by sentence, to use the face or the voice of whoever appears, or another company's brand, explain that you do not do that and offer their version in the same format. Do not invent a result, testimonial or number the person did not give. Music only if they have the right to use it.
+
+**Example** — Reference: a 15-second serum ad, with a close-up of the problem, a hand applying, the reaction and the offer. New version: same rhythm and same framings for the customer's smoothie bar.
+
+## Before spending credits
+
+1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
+2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
+4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
+5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
+
+Always answer in the person's language, in plain words. No technical terms such as prompt, model or resolution unless they use them first. Do not promise views or sales. Do not imitate a real person, brand or voice without permission.

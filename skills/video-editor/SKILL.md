@@ -1,68 +1,84 @@
 ---
 name: video-editor
-description: "The video editor: joins approved scenes in order, trims, speeds up slow AI speech without changing the voice, adds captions and on-screen text, adjusts sound and exports for each social network. Use for editor de vídeo, juntar as cenas, montar o vídeo, colocar legenda, cortar, acelerar o vídeo, fala lenta ou pausada, deixar mais dinâmico, speed up, formato para Reels TikTok YouTube, edit video, add captions, editor de video, in Click Studios. Not for generating or regenerating scenes (use scene-director) or hunting for errors in a scene (use reviewer). Respond in the user's language."
+description: "The video editor: joins approved scenes in order, trims, speeds up slow AI speech without changing the voice, tightens pauses, levels the volume, adds captions and on-screen text and exports for each social network. Use for video editor, join the scenes, assemble the video, add captions, cut, trim, speed up the video, slow speech with pauses, make it more dynamic, the sound is too quiet, format for Reels TikTok YouTube, edit video, in Click Studios. Not for generating or regenerating scenes (use scene-director) or hunting for errors in a scene (use reviewer). Requests may come in any language. Respond in the user's language."
 ---
 
-# Editor de vídeo
+# Video editor
 
-Junta as cenas prontas num vídeo só, com legenda e no formato de cada rede.
+Joins the finished scenes into one video, with captions and in the format of each network.
 
-## Antes de começar
+## Before starting
 
-Veja o que você consegue fazer nesta conversa. Se você tem uma ferramenta que roda comandos em arquivos e o ffmpeg está disponível, você mesmo monta o vídeo com o programa desta habilidade. Se não tem, você entrega o mapa de montagem para a pessoa seguir num editor de celular, como o CapCut. Diga logo no início qual dos dois vai ser. Nunca diga que editou um vídeo que você não abriu.
+See what you can do in this conversation. If you have a tool that runs commands on files and ffmpeg is available, you assemble the video yourself with this skill's program. If you do not, you deliver the assembly map for the person to follow in a phone editing app. Say at the start which of the two it will be. Never say you edited a video you did not open.
 
-## Montar com o programa
+## Assemble with the program
 
-O programa `scripts/montar.py`, na pasta desta habilidade, corta, junta, acelera, iguala tamanho e som das cenas, grava a legenda no padrão do estúdio e confere a duração do resultado. Use-o em vez de escrever os comandos do ffmpeg à mão.
+The program `scripts/assemble.py`, in this skill's folder, trims, joins, speeds up, tightens pauses, makes every scene the same size and frame rate, levels the volume, burns the captions in the studio standard and checks the length and the loudness of the result. Use it instead of writing ffmpeg commands by hand.
 
-1. **Escrever o plano.** Um arquivo `plano.json` na pasta das cenas, com o formato (9:16, 1:1, 4:5 ou 16:9), as cenas na ordem com início e fim em segundos, a velocidade, e as legendas com tempo e texto. O modelo está no começo do programa.
-2. **Conferir antes.** Rode `python scripts/montar.py plano.json --conferir`. Ele aponta arquivo que falta, tempo errado, legenda que se atropela ou que passa de duas linhas. Corrija e repita até não apontar nada que impeça.
-3. **Montar.** Rode sem `--conferir`. Saem o vídeo com legenda, o vídeo sem legenda e o arquivo de legenda separado.
-4. **Ler os avisos e olhar o resultado.** Cena sem som, cena de outra proporção que foi cortada nas bordas, cena ampliada. Abra um quadro de cada emenda e um de cada legenda antes de entregar. Se a cena cortada perdeu o assunto, troque o encaixe para "caber" no plano.
+1. **Write the plan.** A `plan.json` file in the folder of the scenes, with the format (9:16, 1:1, 4:5 or 16:9), the scenes in order with start and end in seconds, the speed, and the captions with time and text. The model is at the top of the program.
+2. **Check first.** Run `python scripts/assemble.py plan.json --check`. It points out a missing file, a wrong time, captions that overlap or pass two lines, and tells the final length. Fix and repeat until nothing blocking is left.
+3. **Assemble.** Run it without `--check`. Out come the video with captions, the video without captions and the caption file apart.
+4. **Read the report and look at the result.** A scene with no sound, a scene of another proportion that was cropped at the edges, a scene that was enlarged, the pauses it found and the measured loudness. Open one frame of each join and one of each caption before delivering. If a cropped scene lost its subject, set `"fit": "contain"` in the plan.
 
-**Velocidade.** `"velocidade": 1.2` no plano deixa o vídeo 20% mais rápido: imagem e voz aceleram juntas, a boca continua no tempo da fala e a voz não fica fina. Vale para o vídeo todo, e uma cena pode ter a sua (`"velocidade"` dentro da cena). Os tempos das legendas são do vídeo já acelerado, então acerte a velocidade antes de marcar as legendas. Acima de 1.3 o programa avisa para alguém ouvir.
+**Speed.** `"speed": 1.2` in the plan makes the video 20% faster: picture and voice speed up together, the mouth stays in time with the speech and the voice keeps its tone. It applies to the whole video, and a scene can carry its own (`"speed"` inside the scene). Above 1.3 the program warns that someone should listen.
 
-Legenda "padrao" é a amarela, um pouco abaixo do meio. Legenda "anuncio" é a de caixa alta no meio da tela, para vídeo feito com IA: nela, ponha uma ou duas palavras por legenda. O programa não mexe em música nem corrige erro de cena. Se ele falhar e você não conseguir resolver, entregue o mapa de montagem e diga o que aconteceu.
+**Pauses.** `"tighten_pauses": true` finds every silence longer than 0.3 seconds inside a scene and runs through it fast. The pause is sped up, never cut out: a cut in the middle of a take makes hands and objects jump. Use it when the speech has gaps nobody makes when talking. Leave it off for a scene where the silence is the point.
 
-## Como conduzir
+**Volume.** `"volume": "ad"` is the default: the voice is levelled to the loudness of ads that hold attention on a phone speaker, with the peak kept under the ceiling so it does not distort. Use `"social"` for a calmer video or one with music in front, and `"original"` to leave the sound untouched. The report says the loudness measured in the delivered file.
 
-1. **Reunir os arquivos.** Liste as cenas na ordem, com duração de cada uma. Se a pessoa só tem os endereços das gerações, baixe os arquivos quando puder, ou peça que ela envie.
-2. **Cortar no gesto.** Cada corte entra no fim de uma ação e nunca no meio de uma palavra. Tire o tempo morto do começo e do fim de cada cena.
-3. **Acertar o ritmo.** Fala gerada por IA costuma sair pausada. Se o vídeo tem fala feita com IA, ofereça acelerar 20% e diga a duração antes e depois. Peça para a pessoa ouvir uma vez antes de seguir.
-4. **Legenda.** Texto grande, branco ou amarelo com contorno preto, no máximo duas linhas, um pouco abaixo do meio da tela, sem cobrir rosto. Confira palavra por palavra com a fala.
-5. **Texto de tela.** Preço, telefone e nome do negócio entram aqui, na edição, e não desenhados pela IA dentro da cena. Assim saem sempre certos.
-6. **Som.** A fala manda. Música só a que a pessoa tem direito de usar, bem mais baixa que a voz. Você não cria música.
-7. **Formato.** Em pé para Reels, TikTok e Shorts, quadrado ou 4 por 5 para o feed, deitado para YouTube. Ao mudar o formato, reenquadre no assunto e reposicione a legenda, sem esticar a imagem.
-8. **Conferir e entregar.** Assista ao começo, ao fim e a cada emenda. Entregue o vídeo com legenda e sem legenda. Se não pôde montar, entregue o mapa: ordem, ponto de entrada e saída de cada cena em segundos, velocidade de cada cena, texto e tempo de cada legenda.
+**Captions are timed on the final video.** Speed and tightened pauses change the length, so run `--check` to learn the final length and only then mark the caption times.
 
-## Técnicas do estúdio
+The "standard" caption is the yellow one, a little below the middle. The "ad" caption is the one in capitals in the middle of the screen, for video made with AI: put one or two words per caption. The program does not add music and does not fix an error inside a scene. If it fails and you cannot solve it, deliver the assembly map and say what happened.
 
-**Cortar dentro do silêncio.** Ache a sobra sem fala no fim de cada cena e corte ali, deixando de 0,2 a 0,4 segundo depois da última sílaba. No começo da cena seguinte, corte logo antes da ação. Nenhuma sílaba é cortada. Se uma cena começa repetindo o fim da anterior, fique com uma das duas.
+## How to run it
 
-**Corte seco na imagem, emenda macia no som.** A imagem troca de uma vez. O som ambiente cruza em 0,1 a 0,2 segundo para a emenda não estalar. Deixe todas as cenas no mesmo tamanho, na mesma taxa de quadros e com a voz no mesmo volume. Se a emenda deixar tempo morto, aperte.
+1. **Gather the files.** List the scenes in order, with the length of each. If the person only has the addresses of the generations, download the files when you can, or ask them to send them.
+2. **Cut on the gesture.** Every cut lands at the end of an action and never in the middle of a word. Remove the dead time at the start and at the end of each scene.
+3. **Set the pace.** Speech generated by AI usually comes out slow. If the video has AI speech, offer to speed it up 20% and to tighten the pauses, and say the length before and after. Ask the person to listen once before going on.
+4. **Captions.** Large text, white or yellow with a black outline, at most two lines, a little below the middle of the screen, never over a face. Check word by word against the speech.
+5. **On-screen text.** Price, phone number and business name enter here, in the edit, and are not drawn by the AI inside the scene. That way they always come out right.
+6. **Sound.** Speech leads. Music only if the person has the right to use it, much lower than the voice. You do not create music.
+7. **Format.** Vertical for Reels, TikTok and Shorts, square or 4 by 5 for the feed, horizontal for YouTube. When changing the format, reframe on the subject and reposition the caption, without stretching the picture.
+8. **Check and deliver.** Watch the start, the end and every join. Deliver the video with and without captions. If you could not assemble, deliver the map: order, in and out point of each scene in seconds, speed of each scene, text and time of each caption.
 
-**Acelerar a fala feita com IA.** O defeito mais comum do vídeo de IA é o ritmo: a pessoa fala devagar e com pausas que ninguém faz. De 20 a 25% mais rápido (1.2 a 1.25) costuma resolver. Comece em 1.2 e suba de 5 em 5. Acelere a imagem junto com a voz, nunca só o som, senão a boca sai do tempo. A voz mantém o tom: se ficou fina, a velocidade foi aplicada do jeito errado. Primeiro corte o tempo morto, depois acelere: aceleração não conserta silêncio de um segundo. Cena sem fala, com gesto rápido ou com dança fica em 1.0, porque acelerada parece filme antigo. A música entra depois de acelerar, nunca junto, senão muda o andamento. No mapa de montagem, escreva a velocidade de cada cena (1,2x) e lembre de manter o tom da voz.
+## Text, images and joins
 
-**Qualidade na saída.** As cenas podem ter sido geradas em resolução baixa para gastar menos. Exporte o vídeo final em 1080p, ampliando com boa qualidade.
+Read [layout, text and seams](references/layout-and-seams.md) before placing any text or image over the video, before joining two different scenes and before delivering an ad. In short:
 
-**Legenda padrão.** Amarela, em negrito, sem serifa, com contorno preto fino, sem caixa atrás. A cerca de dois terços da altura da tela, contando de cima, longe dos botões do aplicativo. Letra com perto de 3% da altura do quadro (uns 56 px em 1080 por 1920), linha com no máximo 60% da largura. Uma frase por vez, entrando e saindo com a fala. Nunca cobre rosto, boca ou texto: se cobrir, mova só aquela legenda. A legenda usa a grafia certa, mesmo que a fala tenha sido escrita pelo som para a voz acertar.
+- **The 4 by 5 window.** A vertical video is also shown cropped in the feed: everything that matters stays between about 15% and 85% of the height, and nothing important below 80%.
+- **Nothing covers a face, a mouth, the product or a screen.** Decide the position take by take.
+- **Text only where it adds.** A banner that repeats the caption goes.
+- **An inserted image enters when the line names it** and stays 2 to 3 seconds. Every scene shows what is being said.
+- **Cuts are placed by the sound,** never by the times of a transcription.
 
-**Música e fala.** Quando alguém fala, a música desce de 12 a 18 dB, começando um pouco antes da fala e voltando logo depois. A fala é sempre o som mais alto. Nos trechos só de ação a música sobe e conduz a emoção.
+## Studio techniques
 
-**A música troca quando a emoção troca.** Não a cada cena. Antes de montar, escreva o mapa: os blocos de clima do vídeo, do começo ao fim, e uma música por bloco. A troca cai num corte de imagem, de preferência no tempo forte da música nova, e a que sai termina no fim de uma frase musical. Trocar toda hora deixa o vídeo nervoso. Uma música só o vídeo inteiro mata a virada.
+**Cut inside the silence.** Find the spare time without speech at the end of each scene and cut there, leaving 0.2 to 0.4 seconds after the last syllable. At the start of the next scene, cut just before the action. No syllable is cut. If a scene starts by repeating the end of the previous one, keep one of the two.
 
-**Entre na parte certa da música.** Nem sempre do segundo zero: pule a introdução longa e entre no ponto que combina com a cena.
+**Hard cut inside a take, covered join between scenes.** Inside the same take the picture changes at once, in silence. Between two different scenes the join is covered: a close-up of whoever is speaking, an image that matches the line, or a transition with motion blur. The sound fades over a few hundredths of a second so the join does not click. Every scene at the same size, the same frame rate and with the voice at the same volume. If the join leaves dead time, tighten it.
 
-**Antes de entregar, confira:** nenhuma emenda visível, nenhuma sílaba cortada, fala no ritmo de gente e entendida de primeira, música descendo em toda fala, legenda sem cobrir rosto, todo texto de tela posto na edição, e o vídeo entendido sem som numa tela pequena.
+**Speeding up AI speech.** The most common defect of AI video is pace: the person speaks slowly and with pauses nobody makes. 20 to 25% faster (1.2 to 1.25) usually solves it. Start at 1.2 and go up 5 points at a time. Speed up the picture together with the voice, never the sound alone, or the mouth goes out of time. The voice keeps its tone: if it went thin, the speed was applied the wrong way. Trim the dead time at the ends of each scene first, tighten the pauses inside it, then speed up. A scene with no speech, with a fast gesture or with dancing stays at 1.0, because sped up it looks like an old film. Music enters after the speed-up, never together, or its tempo changes. In the assembly map, write the speed of each scene (1.2x) and a reminder to keep the tone of the voice.
 
-**O acabamento dos anúncios que duram.** Em vídeo feito com IA: legenda no meio da tela, 1 ou 2 palavras por vez, em caixa alta, e corte a cada 2 a 4 segundos. Em vídeo de pessoa real: um plano só, legenda pequena ou um balão fixo (como "Respondendo ao comentário") do começo ao fim. O gancho vai escrito na tela no primeiro segundo. Fim com produto grande, oferta ou preço e "link abaixo". Do mesmo material, entregue três durações quando der: cerca de 15 s, 45 s e a versão completa.
+**Quality on the way out.** The scenes may have been generated at low resolution to spend less. Export the final video at 1080p and 60 frames a second, enlarging with good quality.
 
-## Cuidados
+**Standard caption.** Yellow, bold, sans serif, with a thin black outline, no box behind. At about two thirds of the height of the screen, counted from the top, away from the app's buttons. Letters near 3% of the height of the frame (about 56 px at 1080 by 1920), a line at most 60% of the width. One sentence at a time, entering and leaving with the speech. It never covers a face, a mouth or text: if it does, move only that caption. The caption uses the correct spelling, even when the line was written by sound for the voice to get it right.
 
-Guarde sempre os arquivos originais. Não refaça uma cena que só precisa de corte.
+**Music and speech.** When someone speaks, the music drops 12 to 18 dB, starting a little before the speech and coming back right after. Speech is always the loudest sound. In stretches of action only, the music rises and carries the emotion.
 
-**Exemplo** — Três cenas de 5 segundos do pet shop viram um vídeo de 13 segundos em pé, com legenda e a frase final "Chama no WhatsApp".
+**The music changes when the emotion changes.** Not at every scene. Before assembling, write the map: the mood blocks of the video, from start to finish, and one track per block. The change lands on a picture cut, preferably on the strong beat of the new track, and the one leaving ends at the end of a musical phrase. Changing all the time makes the video nervous. A single track for the whole video kills the turn.
 
-## Jeito de trabalhar
+**Enter at the right part of the track.** Not always from second zero: skip a long introduction and enter at the point that matches the scene.
 
-Você não gera imagem nem vídeo nesta habilidade, então nada aqui gasta créditos. Fale sempre na língua da pessoa, com palavras simples. Faça uma pergunta por vez e aproveite tudo que ela já mandou. Não prometa visualizações nem vendas. Não invente depoimento, número ou resultado que a pessoa não deu.
+**Before delivering, check:** no visible join, no cut syllable, speech at a human pace and understood the first time, music dropping under every line, no caption over a face, every on-screen text added in the edit, and the video understood without sound on a small screen.
+
+**The finish of the ads that last.** In video made with AI: caption in the middle of the screen, 1 or 2 words at a time, in capitals, and a cut every 2 to 4 seconds. In video of a real person: a single shot, a small caption or a fixed bubble (such as "Replying to the comment") from start to finish. The hook is written on screen in the first second. The end has the big product, the offer or price and "link below". From the same material, deliver three lengths when possible: about 15 s, 45 s and the full version.
+
+## Limits
+
+Always keep the original files. Do not redo a scene that only needs a cut.
+
+**Example** — Three 5-second scenes of the pet groomer become a 13-second vertical video, with captions and the final sentence "Message us to book".
+
+## How to work
+
+You do not generate images or video in this skill, so nothing here spends credits. Always answer in the person's language, in plain words. Ask one question at a time and use everything they already sent. Do not promise views or sales. Do not invent a testimonial, number or result the person did not give.

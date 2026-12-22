@@ -8,7 +8,7 @@ A skill is plain text, and plain text drifts. The unit tests check the files. Th
 
 ## What is here
 
-- [scenarios.md](scenarios.md): one request per skill (two for the video editor, five for the reviewer), the expected behavior and how to score it.
+- [scenarios.md](scenarios.md): one request per skill (two for the producer, the scriptwriter, the ad spy and the director, three for the video editor, six for the reviewer), a few of them in other languages, the expected behavior and how to score it.
 - [triggers.json](triggers.json): short requests with the skill that should answer each one. `null` means no skill of this package should answer.
 
 ## How to run a round
@@ -21,7 +21,7 @@ There is no automatic runner. A round is run by hand:
 4. For `triggers.json`, send each request in a new conversation and note which skill was loaded.
 5. Record the commit, the date, the assistant and model used, and the scores in the pull request.
 
-Run a round before publishing any change to what a skill does, on at least two assistants (Claude and ChatGPT), because customers use both.
+Run a round before publishing any change to what a skill does, on at least two assistants (Claude and ChatGPT), because customers use both, and with at least two requests in languages other than English.
 
 ## When to add a scenario
 

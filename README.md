@@ -2,9 +2,9 @@
 
 **A video team inside your assistant.** Ten specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
-[Guia em português](README.pt-BR.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
+[Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
-The Click Studios connection gives the assistant access to image and video models. The skills teach it to work like a video team: ask little, show the cost before spending and deliver scene by scene. The skill instructions are written in Portuguese and reply in the user's language.
+The Click Studios connection gives the assistant access to image and video models. The skills teach it to work like a video team: ask little, show the cost before spending and deliver scene by scene. Write to your assistant in your own language: it answers in the language you use.
 
 ## The specialists
 
@@ -12,26 +12,26 @@ The Click Studios connection gives the assistant access to image and video model
 |---|---|
 | [Producer](skills/producer/SKILL.md) | Runs the whole production in the right order. |
 | [Scriptwriter](skills/scriptwriter/SKILL.md) | Writes the script, the spoken lines and the on-screen text. |
-| [Hook specialist](skills/hook-specialist/SKILL.md) | Creates several openings for the same video. |
-| [Format spy](skills/format-spy/SKILL.md) | Studies a reference video and remakes its format with new content. |
-| [Scene director](skills/scene-director/SKILL.md) | Turns the script into scenes and generates each one. |
+| [Opening creator](skills/hook-specialist/SKILL.md) | Creates several openings for the same video. |
+| [Ad spy](skills/format-spy/SKILL.md) | Studies a reference video and remakes its format with new content. |
+| [Director](skills/scene-director/SKILL.md) | Turns the script into scenes and generates each one. |
 | [Character creator](skills/character-creator/SKILL.md) | Creates a character that stays the same across videos. |
-| [Set designer](skills/set-designer/SKILL.md) | Creates recurring places, objects, logo and screens. |
-| [Video editor](skills/video-editor/SKILL.md) | Joins the scenes, adds captions and exports for each network. |
-| [Reviewer](skills/reviewer/SKILL.md) | Checks for errors, says whether the video holds attention and prepares the post. |
+| [Set creator](skills/set-designer/SKILL.md) | Creates recurring places, objects, logo and screens. |
+| [Video editor](skills/video-editor/SKILL.md) | Joins the scenes, sets pace and volume, adds captions and exports for each network. |
+| [Reviewer](skills/reviewer/SKILL.md) | Checks and measures the video, says whether it holds attention and prepares the post. |
 | [Translator](skills/translator/SKILL.md) | Takes the same video to another language. |
 
-The producer, scriptwriter, hook specialist, reviewer and video editor generate no images or video. They spend no credits.
+The producer, scriptwriter, opening creator, reviewer and video editor generate no images or video. They spend no credits.
 
 ## Video recipes
 
 | Skill | What it does |
 |---|---|
 | [My first video](skills/first-video/SKILL.md) | Three questions, the right model and the cost before spending. |
-| [Video for my business](skills/business-video/SKILL.md) | Photos, price and offer become a short ad. |
-| [Person talking about the product](skills/product-talk/SKILL.md) | Selfie or presenter style video with exact lines. |
+| [Business video](skills/business-video/SKILL.md) | Photos, price and offer become a short ad. |
+| [Product talk](skills/product-talk/SKILL.md) | Selfie or presenter style video with exact lines. |
 | [Animated story](skills/animated-story/SKILL.md) | Animated story with recurring characters, scene by scene. |
-| [Viral trend video](skills/viral-trend/SKILL.md) | Talking animals, fruit dramas, ASMR and other trending formats. |
+| [Viral trend](skills/viral-trend/SKILL.md) | Talking animals, fruit dramas, ASMR and other trending formats. |
 
 ## Install
 
@@ -41,16 +41,14 @@ The producer, scriptwriter, hook specialist, reviewer and video editor generate 
 2. Choose Add marketplace.
 3. Paste `ClickStudios-AI/skills` and confirm.
 
-New skills and updates then arrive on their own.
-
 **Claude Code**
 
 ```text
 /plugin marketplace add ClickStudios-AI/skills
-/plugin install click-studios@super-studios
+/plugin install click-studios@click-studios
 ```
 
-To receive later versions, turn on auto-update for the marketplace in `/plugin`, or run `/plugin marketplace update super-studios`.
+To receive later versions, turn on auto-update for the marketplace in `/plugin`, or run `/plugin marketplace update click-studios`.
 
 See [Claude plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
@@ -58,7 +56,7 @@ See [Claude plugin marketplaces](https://code.claude.com/docs/en/plugin-marketpl
 
 ```sh
 codex plugin marketplace add ClickStudios-AI/skills
-codex plugin add click-studios@super-studios
+codex plugin add click-studios@click-studios
 ```
 
 **Cursor and other clients**
@@ -67,25 +65,23 @@ The repository includes a [Cursor manifest](.cursor-plugin/plugin.json). In clie
 
 In every case, sign in to your Click Studios account when the client asks. If you already had the connection, keep a single one active.
 
+**Coming from a version before 2.2.0?** The marketplace was renamed. Remove the old one and add `ClickStudios-AI/skills` again.
+
 ## Ready requests
 
-Copy one, change the details and send it to your assistant.
+Copy one, change the details and send it to your assistant, in any language.
 
 > I want a short video of my hair salon for Instagram. Show me the cost before generating.
 
 > Here is the script of my video. Give me five different openings and tell me which two you would test first.
 
-> I saw an ad I liked. Here are six screenshots of it. Make one in the same format for my açaí shop, with my own words.
+> I saw an ad I liked. Here are six screenshots of it. Make one in the same format for my smoothie bar, with my own words.
 
-> Join these three scenes in order, vertical, with yellow captions, and give me the version without captions too.
+> Join these three scenes in order, vertical, with yellow captions. The speech is slow: speed it up and tighten the pauses.
 
-> My video is ready. Score it before I post and write the caption, the call to action and the cover text for Reels.
+> My video is ready. Measure it and score it before I post, and write the caption, the call to action and the cover text for Reels.
 
 > I posted this two days ago. Here is a screenshot of the numbers. Why did it stop at 300 views and what do I change in the next one?
-
-## For Super Studios course students
-
-The [seven-stage method](skills/animation-studio/SKILL.md) stays in the package. Copy the [English](docs/project-instructions-en.txt) or [Portuguese](docs/instrucoes-projeto-pt-BR.txt) instructions into the project instructions and attach your own manual. The paid course manual is not distributed here.
 
 ## Credits and scope
 
@@ -93,4 +89,4 @@ Installing spends no credits. Generating images or video does, and every skill s
 
 ## For maintainers
 
-Use Python 3.10+ and run `python -m unittest discover -s tests -p '*.py'` from the repository root. The tests need no account and no external dependencies; the one test that renders a video is skipped when ffmpeg is not installed. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing a skill, and run the [behavior scenarios](evals/README.md) after changing what a skill does.
+Use Python 3.10+ and run `python -m unittest discover -s tests -p '*.py'` from the repository root. The tests need no account and no external dependencies; the tests that render a video are skipped when ffmpeg is not installed. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing a skill, and run the [behavior scenarios](evals/README.md) after changing what a skill does.

@@ -7,6 +7,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Private course material stays local
+# Private documents stay local
 *.pdf
-skills/animation-studio/references/[0-9][0-9]-*.md

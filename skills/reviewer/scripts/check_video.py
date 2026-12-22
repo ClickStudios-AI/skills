@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Measure a finished video before it is posted: sound, pauses, pace, joins and picture.
+
+Usage:
+    python check_video.py video.mp4
+    python check_video.py video.mp4 --transcribe --script script.txt
+    python check_video.py video.mp4 --seams 12.3 45.0 --sheets review/
+
+    --transcribe      hear the words (needs the faster-whisper package; works in any language)
+    --language xx     language of the speech, such as en, es, pt, ja; detected when left out
+    --model NAME      transcription model: medium (default), or large-v3 to settle a doubtful word
+    --script FILE     text of the approved lines, to compare with what is heard
+    --seams T ...     seconds where two takes were joined; writes every frame from 1 s before to 1 s after
+    --sheets DIR      folder for the picture sheets (one frame a second, and the seams)
+
+Prints a JSON report. "problems" are measured failures. "look" are places a person, or the
+assistant, must open and judge. The numbers were set by ear on ads that performed: treat them
+as a starting point. Needs ffmpeg and ffprobe. Uses only the standard library of Python 3.9 or
+newer, unless --transcribe is given.
+"""
+import argparse
+import array
+import difflib
+import json
+import math
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+HOP = 0.01                    # the sound is measured in steps of 10 ms
+PAUSE_MAX = 0.3               # a silence longer than this inside the speech is paid time with nothing in it
+SILENT_STRETCH = 0.7          # no stretch of a story stays this long with no sound at all
+EDGE_DB, EDGE_SECONDS = -20.0, 0.05   # sound within 20 dB of the speech in the first or last 50 ms: it starts or ends on a voice
+LOUD_AD, LOUD_QUIET = -9.0, -16.0     # ads sit near -9 LUFS; under -16 the phone speaker loses the voice
+PEAK_CEILING = -1.0
+WINDOW, STEP = 5.0, 2.5       # pace is measured in windows of 5 s, moving 2.5 s at a time
+PACE_BAND = 0.10              # every window within 10% of the median of the same video
+WORD_GAP = 0.2                # gaps between words longer than this do not count as speaking time
+LOW_CONFIDENCE = 0.5          # a word the transcriber is unsure of counts as wrong until someone listens
+FLASH = 0.5                   # two changes of picture closer than this: an image appeared and vanished
+SYNC = 0.1                    # picture and sound must end together
+
+VOWELS = set('aeiouy' 'аеёиоуыэюя' 'αεηιουω')
+
+
+def run(args):
+    return subprocess.run(args, capture_output=True, text=True)
+
+
+def probe(video):
+    r = run(['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', str(video)])
+    if r.returncode != 0:
+        return None
+    data = json.loads(r.stdout)
+    streams = {}
+    for s in data.get('streams', []):
+        streams.setdefault(s.get('codec_type'), s)
+    if 'video' not in streams:
+        return None
+    v = streams['video']
+    num, _, den = v.get('r_frame_rate', '0/1').partition('/')
+    out = dict(width=int(v['width']), height=int(v['height']), fps=round(float(num) / float(den or 1), 2),
+               duration=round(float(data['format']['duration']), 2), has_audio='audio' in streams)
+    if out['has_audio'] and v.get('duration') and streams['audio'].get('duration'):
+        out['picture_minus_sound'] = round(float(v['duration']) - float(streams['audio']['duration']), 3)
+    return out
+
+
+def levels(video):
+    """Loudness of each 10 ms of the sound, in dB below full scale."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(video), '-vn', '-ac', '1', '-ar', '16000',
+                          '-f', 's16le', '-'], capture_output=True).stdout
+    samples = array.array('h')
+    samples.frombytes(raw[:len(raw) // 2 * 2])
+    if sys.byteorder == 'big':
+        samples.byteswap()
+    hop = int(16000 * HOP)
+    out = []
+    for i in range(0, len(samples) - hop + 1, hop):
+        power = sum(x * x for x in samples[i:i + hop]) / hop
+        out.append(10 * math.log10(power / 32768.0 ** 2 + 1e-12))
+    return out
+
+
+def speech_threshold(db):
+    """Level that separates speech from the room, whatever the volume of the file.
+
+    8 dB above the quietest tenth, and never more than 30 dB under the loud moments of the speech."""
+    ordered = sorted(db)
+    return max(ordered[len(ordered) // 10] + 8, ordered[len(ordered) * 95 // 100] - 30.0)
+
+
+def islands(db, threshold):
+    """Stretches with sound, as (first step, last step)."""
+    out, start = [], None
+    for i, value in enumerate(db):
+        if value > threshold and start is None:
+            start = i
+        elif value <= threshold and start is not None:
+            out.append((start, i - 1))
+            start = None
+    if start is not None:
+        out.append((start, len(db) - 1))
+    return out
+
+
+def sound_report(db, seams=()):
+    """Pauses, silent stretches, and joins or edges that land on sound, from the levels alone."""
+    threshold = speech_threshold(db)
+    parts = islands(db, threshold)
+    pauses = []
+    for (_, end), (start, _) in zip(parts, parts[1:]):
+        gap = (start - end - 1) * HOP
+        if gap > PAUSE_MAX:
+            pauses.append(dict(at=round((end + 1) * HOP, 2), seconds=round(gap, 2)))
+    loud = sorted(db)[len(db) * 95 // 100] if db else 0.0
+    edge = int(EDGE_SECONDS / HOP)
+    edge_level = loud + EDGE_DB
+    cut_into = []
+    for t in seams:
+        i = int(t / HOP)
+        if 0 < i < len(db) and max(db[max(0, i - edge):i + edge]) > edge_level:
+            cut_into.append(t)
+    return dict(
+        speech_threshold_db=round(threshold, 1),
+        speaking_seconds=round(sum(b - a + 1 for a, b in parts) * HOP, 2),
+        pauses=pauses,
+        seams_on_sound=cut_into,
+        starts_on_sound=bool(db) and max(db[:edge]) > edge_level,
+        ends_on_sound=bool(db) and max(db[-edge:]) > edge_level,
+    )
+
+
+def loudness(video):
+    r = run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(video), '-vn', '-af', 'ebur128=peak=true',
+             '-f', 'null', '-'])
+    summary = r.stderr[r.stderr.rfind('Summary:'):]
+    loud = re.search(r'I:\s+(-?[\d.]+) LUFS', summary)
+    peak = re.search(r'Peak:\s+(-?[\d.]+) dBFS', summary)
+    if not loud or not peak or float(loud.group(1)) < -60:
+        return None
+    return dict(lufs=float(loud.group(1)), true_peak=float(peak.group(1)))
+
+
+def units(word):
+    """Rough count of spoken units in a word, for any language.
+
+    Vowel groups in Latin, Cyrillic and Greek; one unit for each character in Chinese, Japanese
+    and Korean; half the letters elsewhere. The count is only compared with the same video."""
+    whole = unicodedata.normalize('NFC', word.lower())
+    wide = sum(1 for c in whole if '\u2e80' <= c <= '\u9fff' or '\uac00' <= c <= '\ud7af' or '\u3040' <= c <= '\u30ff')
+    if wide:
+        return wide
+    plain = ''.join(c for c in unicodedata.normalize('NFD', whole) if not unicodedata.combining(c))
+    letters = [c for c in plain if c.isalpha()]
+    if not letters:
+        return 1 if any(c.isdigit() for c in plain) else 0
+    if any(c in VOWELS for c in letters):
+        return max(1, len(re.findall('[%s]+' % ''.join(sorted(VOWELS)), ''.join(letters))))
+    return max(1, round(len(letters) / 2))
+
+
+def pace(words):
+    """Speech units per second in each window, against the median of the video.
+
+    `words` is a list of (start, end, text, confidence)."""
+    if len(words) < 8:
+        return None
+    windows, t = [], 0.0
+    while t < words[-1][1] - STEP:
+        inside = [w for w in words if w[0] >= t and w[1] <= t + WINDOW]
+        if len(inside) >= 4:
+            speaking = sum(min(b[0], a[1] + WORD_GAP) - a[0] for a, b in zip(inside, inside[1:]))
+            speaking += inside[-1][1] - inside[-1][0]
+            if speaking > 0.5:
+                windows.append((t, sum(units(w[2]) for w in inside) / speaking, ' '.join(w[2] for w in inside)))
+        t += STEP
+    if len(windows) < 2:
+        return None
+    median = statistics.median(w[1] for w in windows)
+    off = [dict(at=round(t, 1), units_per_second=round(rate, 1), against_median='%+d%%' % round(100 * (rate / median - 1)),
+                words=text[:80]) for t, rate, text in windows if abs(rate / median - 1) > PACE_BAND]
+    spoken = sum(min(b[0], a[1] + WORD_GAP) - a[0] for a, b in zip(words, words[1:])) + words[-1][1] - words[-1][0]
+    return dict(median_units_per_second=round(median, 2), windows=len(windows), windows_off=off,
+                words_per_minute=round(len(words) / spoken * 60) if spoken else None)
+
+
+def tokens(text):
+    return [t for t in re.split(r'[\W_]+', unicodedata.normalize('NFC', text.lower())) if t]
+
+
+def compare(script, words):
+    """Where the words heard differ from the approved lines."""
+    wanted, heard = tokens(script), []
+    times = []
+    for start, _, text, _ in words:
+        for token in tokens(text):
+            heard.append(token)
+            times.append(start)
+    out = []
+    for tag, a0, a1, b0, b1 in difflib.SequenceMatcher(None, wanted, heard, autojunk=False).get_opcodes():
+        if tag == 'equal':
+            continue
+        at = times[min(b0, len(times) - 1)] if times else 0.0
+        out.append(dict(at=round(at, 1), script=' '.join(wanted[a0:a1]), heard=' '.join(heard[b0:b1])))
+    return out
+
+
+def transcribe(video, model, language):
+    """Every word with its time and how sure the transcriber is. Raises ImportError without the package."""
+    from faster_whisper import WhisperModel   # imported here so that the rest runs without it
+    import numpy                              # comes with faster-whisper
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(video), '-vn', '-ac', '1', '-ar', '16000',
+                          '-f', 'f32le', '-'], capture_output=True).stdout
+    sound = numpy.frombuffer(raw, numpy.float32)   # decoded here, so the package needs no audio library of its own
+    segments, info = WhisperModel(model, device='cpu', compute_type='int8').transcribe(
+        sound, language=language, word_timestamps=True, vad_filter=False, beam_size=5)
+    words = [(w.start, w.end, w.word.strip(), w.probability) for s in segments for w in s.words]
+    return words, info.language
+
+
+def picture_report(video):
+    """Black frames and images that appear and vanish in under half a second."""
+    r = run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(video), '-an',
+             '-vf', "blackdetect=d=0.03:pix_th=0.10,select='gt(scene,0.25)',showinfo", '-f', 'null', '-'])
+    black = [dict(at=round(float(a), 2), seconds=round(float(b), 2))
+             for a, b in re.findall(r'black_start:([\d.]+).*?black_duration:([\d.]+)', r.stderr)]
+    changes = [float(x) for x in re.findall(r'pts_time:([\d.]+)', r.stderr)]
+    flashes = [round(a, 2) for a, b in zip(changes, changes[1:]) if b - a < FLASH]
+    return dict(black_frames=black, flashes=flashes, picture_changes=len(changes))
+
+
+def sheets(video, info, folder, seams):
+    """One frame a second with the 4:5 window drawn, and every frame around each seam."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    made = []
+    window = ''
+    if info['height'] > info['width'] * 1.5:      # tall video: mark what a 4:5 feed crop still shows
+        window = ",drawbox=x=0:y=(ih-iw*5/4)/2:w=iw:h=iw*5/4:color=lime@0.9:t=3"
+    pattern = folder / 'second-by-second-%02d.jpg'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-an',
+                    '-vf', 'fps=1%s,scale=216:-2,tile=8x%d' % (window, min(4, max(1, math.ceil(info['duration'] / 8)))),
+                    '-q:v', '4', str(pattern)])
+    made += sorted(str(p) for p in folder.glob('second-by-second-*.jpg'))
+    for t in seams:
+        pattern = folder / ('seam-%07.2f-%%d.jpg' % t)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0.0, t - 1), '-t', '2', '-i', str(video),
+                        '-an', '-vf', 'scale=160:-2,tile=10x6', '-q:v', '4', str(pattern)])
+        made += sorted(str(p) for p in folder.glob('seam-%07.2f-*.jpg' % t))
+    return made
+
+
+def review(video, do_transcribe=False, model='medium', language=None, script=None, seams=(), sheet_folder=None):
+    info = probe(video)
+    if info is None:
+        raise ValueError('Could not open "%s" as a video.' % video)
+    report = dict(file=info, problems=[], look=[], not_checked=[])
+    problems, look = report['problems'], report['look']
+    if abs(info.get('picture_minus_sound', 0.0)) > SYNC:
+        problems.append('Picture and sound end %.2f s apart.' % abs(info['picture_minus_sound']))
+    words = None
+    if info['has_audio']:
+        db = levels(video)
+        report['sound'] = sound = sound_report(db, seams)
+        loud = loudness(video)
+        if loud is None:
+            problems.append('The video has a sound track but it is silent.')
+        else:
+            report['loudness'] = loud
+            if loud['true_peak'] > PEAK_CEILING:
+                problems.append('Peak at %.1f dBTP, above %.0f: it can distort on a phone.' % (loud['true_peak'], PEAK_CEILING))
+            if loud['lufs'] < LOUD_QUIET:
+                problems.append('Loudness at %.1f LUFS: too quiet for a phone speaker. Ads sit near %.0f.'
+                                % (loud['lufs'], LOUD_AD))
+        for p in sound['pauses']:
+            kind = 'No sound at all' if p['seconds'] > SILENT_STRETCH else 'Pause'
+            problems.append('%s of %.2f s at %.1f s.' % (kind, p['seconds'], p['at']))
+        for t in sound['seams_on_sound']:
+            look.append('The join at %.2f s lands on sound: listen 1 s before and after for a cut word '
+                        '(music gives a false alarm).' % t)
+        if sound['starts_on_sound']:
+            look.append('The video starts with sound already playing: check that the first word is whole.')
+        if sound['ends_on_sound']:
+            look.append('The video ends with sound still playing: check that the last word is whole.')
+        if do_transcribe:
+            try:
+                words, heard_in = transcribe(video, model, language)
+                report['language'] = heard_in
+            except ImportError:
+                report['not_checked'].append('Words and pace: the faster-whisper package is not installed '
+                                             '(pip install faster-whisper).')
+            except Exception as error:   # no network for the model, no memory: say so and go on
+                report['not_checked'].append('Words and pace: transcription failed (%s).' % str(error)[:160])
+        else:
+            report['not_checked'].append('Words and pace: run again with --transcribe.')
+    else:
+        report['not_checked'].append('Sound: the video has no sound track.')
+    if words:
+        report['transcript'] = ' '.join(w[2] for w in words)
+        rate = pace(words)
+        if rate:
+            report['pace'] = rate
+            for w in rate['windows_off']:
+                problems.append('Pace %s against the rest at %.1f s: "%s".' % (w['against_median'], w['at'], w['words']))
+        else:
+            report['not_checked'].append('Pace: too little speech to compare windows.')
+        unsure = [dict(at=round(w[0], 1), word=w[2], confidence=round(w[3], 2)) for w in words if w[3] < LOW_CONFIDENCE]
+        if unsure:
+            report['unsure_words'] = unsure
+            look.append('%d word(s) the transcriber is unsure of: listen to each one.' % len(unsure))
+        if script:
+            report['script_differences'] = differences = compare(script, words)
+            for d in differences:
+                problems.append('At %.1f s the script says "%s" and the video says "%s".' % (d['at'], d['script'], d['heard']))
+    elif script and info['has_audio'] and report.get('sound', {}).get('speaking_seconds'):
+        count = len(tokens(script))
+        report['pace'] = dict(words_per_minute=round(count / report['sound']['speaking_seconds'] * 60),
+                              note='From the word count of the script and the time with sound. Windows were not measured.')
+    report['picture'] = picture = picture_report(video)
+    for b in picture['black_frames']:
+        problems.append('Black picture at %.2f s for %.2f s.' % (b['at'], b['seconds']))
+    for t in picture['flashes']:
+        look.append('Picture changes twice within half a second at %.2f s: check for an image that flashes.' % t)
+    if sheet_folder:
+        report['sheets'] = sheets(video, info, sheet_folder, seams)
+        look.append('Open the sheets: nothing over a face or the product, everything that matters inside the green '
+                    '4:5 window, and every frame around each seam.')
+    elif seams:
+        report['not_checked'].append('Seams: give --sheets to write the frames around each one.')
+    else:
+        report['not_checked'].append('Seams and layout: give --sheets, and --seams with the join times.')
+    return report
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description='Measure a finished video before it is posted.')
+    cli.add_argument('video')
+    cli.add_argument('--transcribe', action='store_true')
+    cli.add_argument('--language')
+    cli.add_argument('--model', default='medium')
+    cli.add_argument('--script')
+    cli.add_argument('--seams', type=float, nargs='*', default=[])
+    cli.add_argument('--sheets')
+    args = cli.parse_args(argv)
+    for program in ('ffmpeg', 'ffprobe'):
+        if not shutil.which(program):
+            print('ERROR: the program %s is missing.' % program, file=sys.stderr)
+            return 1
+    try:
+        script = Path(args.script).read_text(encoding='utf8') if args.script else None
+        report = review(args.video, args.transcribe, args.model, args.language, script, args.seams, args.sheets)
+    except (OSError, ValueError) as error:
+        print('ERROR: %s' % error, file=sys.stderr)
+        return 1
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

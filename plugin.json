@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "click-studios",
-  "version": "2.1.2",
-  "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. English, Português, Español.",
+  "version": "2.3.0",
+  "description": "A video team inside your assistant: ten specialists and five ready video recipes for Click Studios. Works in any language.",
   "author": {
-    "name": "Super Studios"
+    "name": "Click Studios"
   },
   "homepage": "https://clickstudios.ai",
   "repository": "https://github.com/ClickStudios-AI/skills"

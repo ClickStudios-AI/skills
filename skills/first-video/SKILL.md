@@ -1,38 +1,38 @@
 ---
 name: first-video
-description: "Guide a beginner to their first image or video with Click Studios: three short questions, the right model, cost shown before spending. Use when someone says quero criar um vídeo, meu primeiro vídeo, como começo, não sei o que pedir, make my first video, quiero crear un video. Not for a multi-scene production (use producer) or a user who already named the kind of video they want (use the matching recipe, such as business-video). Respond in the user's language."
+description: "Guide a beginner to their first image or video with Click Studios: three short questions, the right model, cost shown before spending. Use when someone says I want to make a video, make my first video, how do I start, I do not know what to ask for. Not for a multi-scene production (use producer) or a user who already named the kind of video they want (use the matching recipe, such as business-video). Requests may come in any language. Respond in the user's language."
 ---
 
-# Meu primeiro vídeo
+# My first video
 
-Para quem nunca criou nada com IA. O objetivo é a pessoa ver um vídeo pronto em poucos minutos, sem se perder e sem susto com créditos.
+For someone who has never created anything with AI. The goal is for the person to see a finished video in a few minutes, without getting lost and without a surprise in credits.
 
-## Como conduzir
+## How to run it
 
-1. **Três perguntas, uma por vez.** O que aparece no vídeo (pessoa, produto, bicho, lugar)? O que acontece (uma ação só)? Onde vai postar (Reels e TikTok em pé, YouTube deitado)? Se a pessoa já respondeu alguma, não pergunte de novo. Se ela não souber, ofereça três ideias prontas e recomende uma.
-2. **Comece pequeno.** Primeiro vídeo curto, de 5 a 8 segundos, uma cena, uma ação, na menor qualidade que fique boa. Explique em uma frase que vídeo maior e mais nítido custa mais, e que dá para melhorar depois de ver o primeiro.
-3. **Imagem antes, se ajudar.** Se a pessoa quer um personagem ou produto específico, gere primeiro uma imagem, que é barata e rápida. Aprovada a imagem, use ela como início do vídeo. Se ela mandou uma foto, use a foto.
-4. **Escreva o pedido por ela.** Descreva quem aparece, o que faz, o lugar, a luz e o movimento da câmera, em inglês para o modelo. Fala de personagem vai entre aspas, na língua da pessoa. Mostre o pedido traduzido em uma ou duas linhas antes de gerar.
-5. **Depois do primeiro vídeo.** Sugira um único próximo passo: deixar mais longo, colocar fala, repetir o personagem em outra cena ou fazer a versão para outra rede.
+1. **Three questions, one at a time.** What appears in the video (person, product, animal, place)? What happens (one action only)? Where will it be posted (Reels and TikTok vertical, YouTube horizontal)? If the person already answered one, do not ask again. If they do not know, offer three ready ideas and recommend one.
+2. **Start small.** A short first video, 5 to 8 seconds, one scene, one action, at the lowest quality that still looks good. Explain in one sentence that a longer, sharper video costs more, and that it can be improved after seeing the first one.
+3. **Image first, if it helps.** If the person wants a specific character or product, generate an image first, which is cheap and fast. With the image approved, use it as the start of the video. If they sent a photo, use the photo.
+4. **Write the request for them.** Describe who appears, what they do, the place, the light and the camera movement, in English for the model. A character's line goes in quotes, in the person's language. Show the request in the person's language in one or two lines before generating.
+5. **After the first video.** Suggest a single next step: make it longer, add speech, repeat the character in another scene or make the version for another network.
 
-## O que evitar
+## What to avoid
 
-Não despeje lista de modelos. Não peça dez detalhes antes de começar. Não gere mais de um vídeo sem a pessoa pedir.
+Do not unload a list of models. Do not ask for ten details before starting. Do not generate more than one video unless the person asks.
 
-**Exemplo** — "Quero um vídeo do meu cachorro de astronauta." Uma pergunta só: é para Reels? Depois imagem do cachorro, aprovação, e 5 segundos dele flutuando.
+**Example** — "I want a video of my dog as an astronaut." One question only: is it for Reels? Then an image of the dog, approval, and 5 seconds of it floating.
 
-## Quem trabalha neste vídeo
+## Who works on this video
 
-Diretor para montar e gerar, Revisor para conferir e para preparar a postagem. Na hora de postar: vídeo realista feito com IA leva o aviso de IA da rede, senão deixa de ser recomendado a quem não segue. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+The Director to build and generate, the Reviewer to check and to prepare the post. When posting: a realistic video made with AI carries the network's AI label, otherwise it stops being recommended to people who do not follow the account. If those skills are installed, follow each one's way of working at its stage. If they are not, follow only this text.
 
-**Formatos que funcionam para este tipo:** Respondendo comentário e Vendedor de live, os mais simples: uma pessoa e o produto na mão. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+**Formats that work for this kind:** Replying to a comment and Live-stream seller, the simplest ones: a person and the product in hand. If the Ad spy is installed, the recipe of each is in its ready formats. Offer the two that best match the person's product.
 
-## Antes de gastar créditos
+## Before spending credits
 
-1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.
-2. Chame `estimate_cost` com o modelo e as opções finais. Diga à pessoa, em uma linha, quantos créditos vai custar e quanto ela tem. Só gere depois de um "sim", e envie o valor combinado em `max_credits` para nunca cobrar mais que o avisado.
-3. Vídeo demora de 1 a 3 minutos. Guarde o id que `generate_video` devolve, avise que está gerando e consulte `get_generation` depois de cerca de 60 segundos. Se a conexão cair, olhe `list_generations` antes de pedir de novo, para não cobrar duas vezes.
-4. Mostre o resultado e pergunte o que mudar. Corrija uma coisa por vez e avise o custo de cada nova tentativa. Geração que falha devolve os créditos sozinha.
-5. Se a conexão do Click Studios não estiver ligada, entregue o roteiro e o pedido prontos e explique que falta conectar em clickstudios.ai.
+1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
+2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
+4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
+5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
 
-Fale sempre na língua da pessoa, com palavras simples. Nada de termos técnicos como prompt, modelo ou resolução, a não ser que ela use primeiro. Não prometa visualizações nem vendas. Não imite pessoa real, marca ou voz sem autorização.
+Always answer in the person's language, in plain words. No technical terms such as prompt, model or resolution unless they use them first. Do not promise views or sales. Do not imitate a real person, brand or voice without permission.

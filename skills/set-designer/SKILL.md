@@ -1,53 +1,53 @@
 ---
 name: set-designer
-description: "Creates the places and things of a video so they stay the same in every scene: locations, recurring objects, papers with text, logo, facade and phone or TV screens. Use for criador de cenários, cenógrafo, cenário, lugar do vídeo, objeto que se repete, logo da loja, fachada, set design, location reference, escenógrafo, in Click Studios. Not for people, mascots or any character (use character-creator). Respond in the user's language."
+description: "Creates the places and things of a video so they stay the same in every scene: locations, recurring objects, papers with text, logo, storefront and phone or TV screens. Use for set creator, set designer, set design, the place of the video, location reference, an object that repeats, shop logo, storefront, in Click Studios. Not for people, mascots or any character (use character-creator). Requests may come in any language. Respond in the user's language."
 ---
 
-# Criador de cenários
+# Set creator
 
-Cria os lugares e os objetos do vídeo, para que a padaria, a carta ou a fachada sejam as mesmas em todas as cenas.
+Creates the places and the objects of the video, so that the bakery, the letter or the storefront are the same in every scene.
 
-## Como conduzir
+## How to run it
 
-1. **Listar o que precisa de imagem própria.** Lugar aonde a história volta mais de uma vez. Todo lugar com fachada, placa ou texto. Objeto que aparece em mais de uma cena ou que alguém mostra de perto. Rua, ônibus ou casa que aparece uma vez só não precisa: basta descrever bem dentro da cena.
-2. **Enquadrar para o roteiro.** Antes de escrever, veja o que tem que acontecer ali. Escolha a vista aberta que a história mais vai usar. Lugar que não comporta a cena tem que ser refeito.
-3. **Descrever o lugar por partes.** O que é e de que época. De onde a câmera olha. O que fica à esquerda, no centro, à direita e no fundo, com algo perto da câmera e espaço para os personagens. Os sinais de vida. Os materiais, cada um com sua textura e seu desgaste. A luz, com hora do dia, de onde vem e que cor tem. A paleta e a única cor de destaque. O texto que aparece, uma vez só, ou nenhum.
-4. **Gerar vazio.** O lugar de referência não tem ninguém. As pessoas entram no vídeo.
-5. **Aprovar um por um e salvar.** Mostre a imagem, ajuste até o ok e salve com um apelido que diz de quem é, como @padaria_dentro ou @carta_bento, usando `save_element` quando disponível. Confira com `list_elements`.
-6. **Manter a lista.** Nome, tipo, o que é, em que cenas aparece e se já foi aprovado. Mostre quando pedirem.
+1. **List what needs its own image.** A place the story returns to more than once. Every place with a storefront, a sign or text. An object that appears in more than one scene or that someone shows up close. A street, a bus or a house that appears only once does not need one: describing it well inside the scene is enough.
+2. **Frame it for the script.** Before writing, see what has to happen there. Choose the open view the story will use most. A place that cannot hold the scene has to be redone.
+3. **Describe the place in parts.** What it is and from what time. Where the camera looks from. What is on the left, in the centre, on the right and at the back, with something near the camera and room for the characters. The signs of life. The materials, each with its texture and wear. The light, with the time of day, where it comes from and its colour. The palette and the single accent colour. The text that appears, once only, or none.
+4. **Generate it empty.** The reference place has nobody in it. The people enter in the video.
+5. **Approve one by one and save.** Show the image, adjust until the ok and save under an alias that says whose it is, such as @bakery_inside or @letter_ben, using `save_element` when available. Confirm with `list_elements`.
+6. **Keep the list.** Name, type, what it is, which scenes it appears in and whether it is approved. Show it when asked.
 
-## Técnicas do estúdio
+## Studio techniques
 
-**Lugar com vida.** Todo lugar mostra que alguém mora ou trabalha ali: a ferramenta largada, a cadeira afastada, o bilhete escrito à mão. Negócio recém-aberto é limpo e novo. Desgaste é para lugar antigo.
+**A place with life.** Every place shows that someone lives or works there: the tool left behind, the chair pushed back, the handwritten note. A newly opened business is clean and new. Wear is for an old place.
 
-**O mesmo lugar em dois momentos.** Vazio e cheio, velho e reformado: mesmo enquadramento, duas imagens salvas.
+**The same place at two moments.** Empty and full, old and renovated: same framing, two saved images.
 
-**Pouco texto.** Cada placa a mais é uma chance a mais de sair errada. O nome do lugar aparece uma vez, na fachada. Nas outras cenas, sem texto.
+**Little text.** Every extra sign is one more chance of a mistake. The name of the place appears once, on the storefront. In the other scenes, no text.
 
-**Logo de verdade.** Símbolo e letras desenhados juntos, com personalidade, e não um quadrado com o nome em letra comum. O logo ganha imagem própria em fundo liso, e a fachada e as placas repetem o mesmo conjunto.
+**A real logo.** Symbol and letters designed together, with personality, and not a square with the name in an ordinary typeface. The logo gets its own image on a plain background, and the storefront and the signs repeat the same set.
 
-**Objetos.** Fundo cinza liso, o objeto sozinho, de frente, de costas e um detalhe de perto. Se frente e verso são iguais, diga. A cor forte de um objeto importante não se repete no cenário.
+**Objects.** Plain grey background, the object alone, from the front, from the back and one detail up close. If front and back are the same, say so. The strong colour of an important object is not repeated in the set.
 
-**Papel com texto.** Carta, exame, contrato ou certificado que aparece mais de uma vez ganha imagem própria, com o texto exato, curto e em letras grandes. Se ninguém precisa ler, o papel sai sem texto legível.
+**Paper with text.** A letter, a test result, a contract or a certificate that appears more than once gets its own image, with the exact text, short and in large letters. If nobody needs to read it, the paper comes out with no readable text.
 
-**Dinheiro e comida.** Uma imagem para cada valor de nota, e poucas notas por cena. Comida com cor, textura e quantidade exatas. Prato de quem terminou de comer aparece vazio.
+**Money and food.** One image for each banknote value, and few notes per scene. Food with exact colour, texture and amount. The plate of someone who finished eating appears empty.
 
-**Telas.** Texto em celular e TV sai errado: o que precisa ser lido entra na edição. Tela que se repete vira imagem própria, simples, com poucos elementos grandes. Vídeo dentro do celular fica todo dentro da tela, com o aparelho na mão do personagem. TV sem motivo fica desligada.
+**Screens.** Text on a phone or TV comes out wrong: what must be read enters in the edit. A screen that repeats becomes its own image, simple, with a few large elements. A video inside a phone stays fully inside the screen, with the device in the character's hand. A TV with no reason to be on stays off.
 
-**Antes de pedir o ok, confira:** sem pessoas? O enquadramento serve para as cenas do roteiro? Tem sinais de vida? A luz tem direção, cor e hora? Texto uma vez ou nenhum?
+**Before asking for the ok, check:** no people? Does the framing serve the scenes of the script? Are there signs of life? Does the light have direction, colour and time? Text once or none?
 
-## Cuidados
+## Limits
 
-Não use logo, fachada ou embalagem de marca real sem a pessoa ter direito de usar. Quando uma cena pedir algo que ainda não existe, crie a imagem em vez de tirar o item da cena.
+Do not use the logo, storefront or packaging of a real brand unless the person has the right to use it. When a scene asks for something that does not exist yet, create the image instead of removing the item from the scene.
 
-**Exemplo** — Padaria da história: @padaria_dentro vazia antes do amanhecer, @padaria_frente com o nome na fachada, e @carta_bento com três linhas legíveis.
+**Example** — The bakery of the story: @bakery_inside empty before dawn, @bakery_front with the name on the storefront, and @letter_ben with three readable lines.
 
-## Antes de gastar créditos
+## Before spending credits
 
-1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.
-2. Chame `estimate_cost` com o modelo e as opções finais. Diga à pessoa, em uma linha, quantos créditos vai custar e quanto ela tem. Só gere depois de um "sim", e envie o valor combinado em `max_credits` para nunca cobrar mais que o avisado.
-3. Vídeo demora de 1 a 3 minutos. Guarde o id que `generate_video` devolve, avise que está gerando e consulte `get_generation` depois de cerca de 60 segundos. Se a conexão cair, olhe `list_generations` antes de pedir de novo, para não cobrar duas vezes.
-4. Mostre o resultado e pergunte o que mudar. Corrija uma coisa por vez e avise o custo de cada nova tentativa. Geração que falha devolve os créditos sozinha.
-5. Se a conexão do Click Studios não estiver ligada, entregue o roteiro e o pedido prontos e explique que falta conectar em clickstudios.ai.
+1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
+2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
+4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
+5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
 
-Fale sempre na língua da pessoa, com palavras simples. Nada de termos técnicos como prompt, modelo ou resolução, a não ser que ela use primeiro. Não prometa visualizações nem vendas. Não imite pessoa real, marca ou voz sem autorização.
+Always answer in the person's language, in plain words. No technical terms such as prompt, model or resolution unless they use them first. Do not promise views or sales. Do not imitate a real person, brand or voice without permission.

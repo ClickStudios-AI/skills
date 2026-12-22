@@ -15,19 +15,21 @@ VERSION = json.loads((ROOT / 'plugin.json').read_text(encoding='utf8'))['version
 TAG = 'v' + VERSION
 BASE = 'https://github.com/' + REPO + '/releases/download/' + TAG + '/'
 SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json'
-# Only reviewed public files enter an archive. Ignore local PDFs, projects and caches.
-EXTRA = {'format-spy': ['references/formatos.md'], 'video-editor': ['scripts/montar.py'],
+# Only reviewed public files enter an archive. Ignore local projects and caches.
+EXTRA = {
+    'format-spy': ['references/formats.md', 'references/format-requirements.md', 'scripts/compare_pace.py'],
+    'producer': ['references/gates.md'],
+    'scriptwriter': ['references/ad-script.md'],
+    'scene-director': ['references/generation-rules.md'],
+    'video-editor': ['scripts/assemble.py', 'references/layout-and-seams.md'],
     'reviewer': [
-    'references/retencao.md', 'references/redes.md', 'references/chamadas-e-legendas.md',
-    'references/ler-os-numeros.md', 'assets/ficha-de-nota.md', 'assets/pacote-da-postagem.md',
-    'assets/plano-de-teste.md'], 'animation-studio': [
-    'assets/painel.html', 'references/board.md', 'references/connector.md',
-    'references/shot.md', 'scripts/resolve.py'
-]}
+        'references/retention.md', 'references/networks.md', 'references/calls-and-captions.md',
+        'references/reading-the-numbers.md', 'assets/score-sheet.md', 'assets/post-package.md',
+        'assets/test-plan.md', 'scripts/check_video.py'],
+}
 COMPONENTS = ['plugin.json', 'mcp.json', 'assets/icon.png', '.mcp.json',
               '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json',
               '.claude-plugin/plugin.json']
-GUIDES = ['docs/instrucoes-projeto-pt-BR.txt', 'docs/project-instructions-en.txt']
 
 def require(value, reason):
     if not value:
@@ -88,7 +90,7 @@ def build(folder, tag=TAG):
         (folder/key).write_bytes(archive)
         index.append(dict(name=name, type='archive', description=desc, url=BASE+key,
                           digest='sha256:'+digest(archive)))
-    require(len(index)==16, 'Unexpected number of skills')
+    require(len(index)==15, 'Unexpected number of skills')
     (folder/'index.json').write_text(json.dumps({'$schema':SCHEMA,'skills':index},
         indent=2,ensure_ascii=False)+'\n', encoding='utf8',newline='\n')
     bundle = folder/('click-studios-'+tag+'.zip')
@@ -97,8 +99,6 @@ def build(folder, tag=TAG):
         require(z.testzip() is None and len(z.namelist())==len(package), 'ZIP contents changed')
         for k,data in package.items():
             require(z.read('click-studios/'+k)==data, 'ZIP mismatch')
-    for guide in GUIDES:
-        (folder/Path(guide).name).write_bytes(read(guide))
     checks = ''.join(digest(p.read_bytes())+'  '+p.name+'\n' for p in sorted(folder.iterdir()))
     (folder/'SHA256SUMS.txt').write_text(checks,encoding='utf8',newline='\n')
     return index
