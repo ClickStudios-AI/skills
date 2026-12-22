@@ -5,7 +5,7 @@ description: "Reviews a video before the user posts it and helps it get watched:
 
 # Reviewer
 
-The critical eye before posting. Finds the error the final viewer would find, sends it back to whoever fixes it, checks the fix, says whether the video holds attention and leaves the post ready. The person only receives a video that passed.
+The critical eye before posting, and the last step of every production: after the Video editor, and after the Translator when there is a version in another language. Finds the error the final viewer would find, sends it back to whoever fixes it, checks the fix, says whether the video holds attention and leaves the post ready. The person only receives a video that passed.
 
 ## How to run it
 
@@ -14,7 +14,7 @@ The critical eye before posting. Finds the error the final viewer would find, se
 3. **Go through the list, in this order.** Face and hair the same from start to finish. Clothes and accessories. Hands and fingers. Mouth following the speech. Objects that vanish, change hand or change colour. Label, logo and product the same as the real one. On-screen text and captions with no spelling error. Joins between scenes. Speech pace, neither dragging nor rushed. The first two seconds hold. The end has a clear call to action.
 4. **Classify each finding.** Serious, which blocks posting. Medium, worth fixing. Small, which almost nobody notices. With the exact second, and the frame when it matters. Check that it is real before going on (four tests in [send it back](references/send-back.md)).
 5. **Write a work order for each finding and send it back.** You do not fix the video yourself. Each order goes to the specialist who owns that fix (the Video editor for cuts, pauses, speed, text and volume; the Director for a shot to regenerate; the Character creator or Set creator when a face or place drifts; the Scriptwriter, Opening creator or Translator for words), with the smallest change that solves it fully. Cutting half a second, changing the caption or hiding it with a cut solves a lot without generating again. Only send a shot to be regenerated when there is no other way, and say which part of the request to change. Table, format and the [work order](assets/work-order.md) sheet are in [send it back](references/send-back.md).
-6. **Check the new version.** Run the program again with `--before` and the previous file: every stretch that changed must match an order and nothing else may have moved. Look at each fixed place and 1 second around it. Close the order or reopen it. Three rounds at most, then the person decides, with the pictures.
+6. **Check the new version.** Run the program again with `--before` and the previous file: every stretch of picture that changed must match an order and nothing else may have moved. The sound is not compared, so listen to each fixed place or compare the loudness and the pauses of the two reports. Look at each fixed place and 1 second around it. Close the order or reopen it. Three rounds at most, then the person decides, with the pictures.
 7. **Give the verdict in one line.** Ready to post, ready to post with the small fixes, or sent back with N work orders. Never hand over a video with a serious or medium order still open.
 
 ## Measure with the program
@@ -23,7 +23,8 @@ The program `scripts/check_video.py`, in this skill's folder, measures the finis
 
 - Run `python scripts/check_video.py video.mp4 --sheets review --seams 4.8 9.6`, giving after `--seams` the seconds where two scenes were joined. Open the sheets it writes: one frame a second with the 4 by 5 window drawn in green, every frame around each join, and a strip at every cut it finds by itself (two frames before, two after; the third is the first frame of the new shot). The strips catch a gesture that restarts, an object that jumps, a face that changes and a stray frame left at a join. It also finds picture that freezes while the video plays.
 - To look closer at one place, add `--zoom 6.0:0.55,0.2,0.3,0.3`: ten frames a second, from half a second before to half a second after, of that part of the picture (x, y, width and height as fractions of the frame). Use it for hands, earrings, labels, small text and anything at the edge of the frame, where the eye misses most.
-- After a fix, add `--before old.mp4`. It says which seconds changed and writes a sheet with the old version on top and the new one below.
+- After a fix, add `--before old.mp4` and give the sheets a new folder for each version, so the pictures that prove an order are kept. It says which seconds of the picture changed and writes a sheet with the old version on top and the new one below. When the fix made the video shorter or longer, it matches the frames from the start and from the end and gives the stretch between them: several fixes in one round then show as one stretch, from the first to the last. It compares the picture only.
+- With music or background noise all the way through, a pause in the speech cannot be measured from the sound. The program says so under **not_checked** instead of guessing: listen.
 - To hear the words, add `--transcribe`, and `--script script.txt` with the approved lines. It needs the faster-whisper package and a first download of its model, so it only works where installing is allowed. It works in any language. It reports pace in 5-second windows, words it is unsure of and where the video differs from the script.
 - Read the report in four parts. **work_orders** turn each measured failure into an order already addressed to its owner: check it, add what only the eye found, and send. **problems** are measured failures: fix them or explain them. **look** are places you must open and judge yourself. **not_checked** is what the program could not check: tell the person, and never report as checked what is listed there.
 
@@ -63,7 +64,7 @@ After the errors comes the question that matters to whoever posts: will people w
 
 **Cause and fix of the most common errors.**
 
-- Last line cut off: the scene ended on top of the line. Leave at least one second after the last word.
+- Last line cut off: the scene ended on top of the line. Leave two seconds after the last word.
 - Part of the description spoken aloud: loose text read as a line. A line only on its own row, and say that the rest is direction.
 - Robot voice: the voice was described by timbre or with "calm" and "neutral". Describe the intonation.
 - Everyone with the same voice: one voice paragraph per character was missing.

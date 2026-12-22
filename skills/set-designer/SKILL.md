@@ -13,14 +13,16 @@ Creates the places and the objects of the video, so that the bakery, the letter 
 2. **Frame it for the script.** Before writing, see what has to happen there. Choose the open view the story will use most. A place that cannot hold the scene has to be redone.
 3. **Describe the place in parts.** What it is and from what time. Where the camera looks from. What is on the left, in the centre, on the right and at the back, with something near the camera and room for the characters. The signs of life. The materials, each with its texture and wear. The light, with the time of day, where it comes from and its colour. The palette and the single accent colour. The text that appears, once only, or none.
 4. **Generate it empty.** The reference place has nobody in it. The people enter in the video.
-5. **Approve one by one and save.** Show the image, adjust until the ok and save under an alias that says whose it is, such as @bakery_inside or @letter_ben, using `save_element` when available. Confirm with `list_elements`.
-6. **Keep the list.** Name, type, what it is, which scenes it appears in and whether it is approved. Show it when asked.
+5. **Approve one by one and save.** Show the image, adjust until the ok and save under an alias that says whose it is, such as @bakery_inside or @letter_ben, using `save_element` when available, as a place or as an object. Confirm with `list_elements`. If it is not available, hand over the addresses of the approved images.
+6. **Use it in the right place.** An alias is only replaced in a video request, with a model that lists reference images in `list_models` and with no opening image in the same request. In an image request, such as the opening image of a scene, it is read as plain text and another place comes out. There, send the addresses of the approved images, which come with `list_elements`, as the images to use.
+7. **Keep the list.** Name, type, what it is, which scenes it appears in and whether it is approved. Show it when asked.
+8. **A work order from the Reviewer.** When a place, its light or an object drifted between scenes, look at the frames it points to and find the cause first: the alias was missing or was written in an image request, or the saved image does not show the side the scene needed. Then fix that image or add the missing view under the same alias, and tell the Director which shots to generate again.
 
 ## Studio techniques
 
 **A place with life.** Every place shows that someone lives or works there: the tool left behind, the chair pushed back, the handwritten note. A newly opened business is clean and new. Wear is for an old place.
 
-**The same place at two moments.** Empty and full, old and renovated: same framing, two saved images.
+**The same place at two moments.** Empty and full, old and renovated: same framing, two saved images, each under its own alias.
 
 **Little text.** Every extra sign is one more chance of a mistake. The name of the place appears once, on the storefront. In the other scenes, no text.
 
@@ -39,6 +41,10 @@ Creates the places and the objects of the video, so that the bakery, the letter 
 ## Limits
 
 Do not use the logo, storefront or packaging of a real brand unless the person has the right to use it. When a scene asks for something that does not exist yet, create the image instead of removing the item from the scene.
+
+The person's real logo, product or shop is never redrawn from a description: it comes from their own picture. `save_element` only takes images generated here, and a picture attached in the chat has no address the generator can open. Never invent an address. They send it once at clickstudios.ai, in My creations, Elements, New element, and give it an alias.
+
+Saving under an alias that already exists replaces its approved images with the new ones: do it only to correct the same place or object.
 
 **Example** — The bakery of the story: @bakery_inside empty before dawn, @bakery_front with the name on the storefront, and @letter_ben with three readable lines.
 

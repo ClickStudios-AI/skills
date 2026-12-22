@@ -104,8 +104,8 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 - **Does:** Takes an approved video to another language and country. Adapts the lines to fit the timing, redoes captions and on-screen text and generates again only the scenes with speech.
 - **Bring:** The scenes, or the version without captions, the script with the lines and the language and country it is going to.
-- **You get:** Original and new lines side by side for approval, the new scenes, the captions with their timings and the translated caption for the post.
-- **Credits:** Yes, only for the scenes where a character speaks. A scene with no speech is reused.
+- **You get:** Original and new lines side by side for approval, then the new scenes, the captions with their timings and the translated caption for the post. The new version goes through the Video editor and the Reviewer like any video.
+- **Credits:** Yes, only for what has to be made again: a scene where a character speaks, a narration, or text drawn inside the picture. Everything else is reused.
 - **Say:** "Take this video to Spanish for Mexico."
 
 ### Reviewer
@@ -255,5 +255,6 @@ Version 2.5.0.
 - New: Start here, this guide. Ask "what can you do?" or "show me the guide" at any time.
 - The Director keeps mouths closed while a narrator speaks, fixes each person's seat at a shared table and stops a saved character from showing up on a screen inside the scene.
 - The Scriptwriter gives the good work a scene of its own, and warns about pictures of easy money in a paid ad.
+- The Character creator sets how animated a character looks by its height in heads, and keeps a cap, glasses or a bag in every view of the sheet.
 
 To get the newest version, open the pack's page among your plugins and look for its update option. Some assistants only update when you ask, and a pack added from GitHub can usually be set to update by itself. Menu names change from one assistant to another: look for the words update or sync.

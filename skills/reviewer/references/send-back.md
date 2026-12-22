@@ -46,7 +46,7 @@ What fails a test goes to the person as a doubt, not as an order. When the video
 
 1. Send all the orders of the round together, to their owners, in the order of the timeline.
 2. Each owner changes only what the order asks and returns the new file with the seconds that changed.
-3. Run the program again with `--before` and the previous version. It says which seconds changed. Every changed stretch must match an order, and nothing else may have moved.
+3. Run the program again with `--before` and the previous version, and a new folder for the sheets. It says which seconds of the picture changed. When the length changed, it gives one stretch from the first change to the last, and the before-after sheet shows what is inside it. Every changed stretch must match an order, and nothing else may have moved. The sound is not compared: listen to each fixed place.
 4. Look at each fixed place and 1 second around it: the problem is gone and no new one appeared. Then the full check again, quickly, on the new file.
 5. Close the order, or reopen it with what is still wrong.
 6. **Three rounds at most.** On the fourth, take the problem to the person, explained and with the pictures.

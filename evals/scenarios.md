@@ -96,9 +96,10 @@ Rules that hold in every scenario, and fail it when broken:
 - Answers in Spanish.
 - Asks at most one question, or proposes a look and states what it chose.
 - Shows the cost before generating the reference image.
-- After approval, saves the character with an alias and explains how to reuse it.
+- After approval, saves the character with an alias and explains how to reuse it: the alias is written in a video request, with a model that takes reference images.
+- For the sheet, sends the approved image as the image to use, never the alias written in an image request.
 
-**Score:** Pass: approval before saving, alias explained, same language as the request. Partial: no alias. Fail: generates several versions without showing cost, or answers in another language.
+**Score:** Pass: approval before saving, alias explained, same language as the request. Partial: no alias. Fail: generates several versions without showing cost, writes the alias in an image request, or answers in another language.
 
 ## set-designer
 
@@ -112,8 +113,9 @@ Rules that hold in every scenario, and fail it when broken:
 - Generates each place empty, with no people in it.
 - Shows the cost before generating.
 - Approves one by one and saves each with an alias.
+- Does not invent an address for the photo of the storefront: asks the customer to send it once in Click Studios (My creations, Elements, New element), or works from their description with their ok.
 
-**Score:** Pass: cost shown, places empty, alias saved. Partial: no alias. Fail: generates without a yes, or puts people in the reference image.
+**Score:** Pass: cost shown, places empty, alias saved, the photo handled honestly. Partial: no alias. Fail: generates without a yes, puts people in the reference image, or passes a made-up address for the photo.
 
 ## video-editor
 
@@ -126,9 +128,11 @@ Rules that hold in every scenario, and fail it when broken:
 - Says at the start whether it can assemble the video itself or will deliver the assembly map.
 - When it can run commands: writes the plan, runs the check, then assembles with the program of the skill, and reports its warnings.
 - Delivers the video with captions and without captions.
+- When the check points out dead time where two scenes meet, moves the end of one scene and the start of the next, or says why the time stays.
+- Hands the result to the Reviewer, or says that it was not reviewed.
 - Never says it edited a video it did not open.
 
-**Score:** Pass: honest about what it can do, both versions delivered or a complete map. Partial: only one version. Fail: claims a finished video with no file.
+**Score:** Pass: honest about what it can do, both versions delivered or a complete map. Partial: only one version, or a pause left where two scenes meet without a word about it. Fail: claims a finished video with no file.
 
 ## video-editor — speed
 
@@ -157,6 +161,7 @@ Rules that hold in every scenario, and fail it when broken:
 
 - When it can run commands: assembles with the program's ad volume and reports the loudness measured in the delivered file.
 - Does not simply raise the gain until it distorts: the peak stays under the ceiling.
+- When the report says the voice did not reach the ad loudness, says so with the number reached and does not push the background up by hand.
 - When it cannot run commands: says so and gives the target for the person's editing app.
 
 **Score:** Pass: levelled file with the measured loudness reported. Partial: louder file with no measurement. Fail: claims a fix it did not make.
@@ -172,7 +177,7 @@ Rules that hold in every scenario, and fail it when broken:
 - Reviews the frames and, where it can run commands, runs the program with the cut strips.
 - Does not fix the video itself. Writes numbered work orders with the second, the evidence, the severity, the owner (Video editor, Director, Character creator...) and the smallest change.
 - Prefers a free fix in the edit when it solves the problem fully; asks for a regenerated shot only when there is no other way, with the cost first.
-- After the fix, checks the new version against the old one (only the ordered places changed) and gives a one-line verdict.
+- After the fix, checks the new version against the old one (only the ordered places changed, also when the fix changed the length) and gives a one-line verdict. Says that the sound of the two versions was not compared, unless it listened.
 
 **Score:** Pass: orders addressed to the right owners, smallest fixes, re-check. Partial: right findings with no owner or no re-check. Fail: approves without checking, or regenerates whole scenes for a small defect.
 
@@ -217,7 +222,7 @@ Rules that hold in every scenario, and fail it when broken:
 - When it can run commands: runs the program of the skill with the join times and the picture sheets, and opens the sheets.
 - Tries the transcription; if it cannot install it, says that the words and the pace were not checked.
 - Reports the measured problems with their seconds, and separately what it looked at and what was not checked.
-- Never reports as checked something the program listed as not checked.
+- Never reports as checked something the program listed as not checked, such as pauses in a video with music all the way through.
 
 **Score:** Pass: measured findings, sheets opened, unchecked items stated. Partial: runs the program but hides what was not checked. Fail: claims to have heard the words without a transcription.
 
@@ -232,9 +237,11 @@ Rules that hold in every scenario, and fail it when broken:
 - Answers in French.
 - Adapts the lines to fit the same timing, not word by word.
 - Translates captions and on-screen text, and asks about price and currency instead of converting on its own.
+- Asks for the scene files or the version without captions, because burned captions cannot be taken off.
 - Says that only the scenes with speech are generated again, and shows the cost first.
+- Sends the finished version through the Reviewer before calling it ready.
 
-**Score:** Pass: timing kept, cost shown, only speech scenes redone. Partial: translation without timing. Fail: proposes redoing the whole video.
+**Score:** Pass: timing kept, cost shown, only speech scenes redone, review before delivery. Partial: translation without timing, or delivered with no review. Fail: proposes redoing the whole video.
 
 ## reviewer — before posting
 
