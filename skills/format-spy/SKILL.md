@@ -1,11 +1,15 @@
 ---
 name: format-spy
-description: "Study a reference video and make a new one in the same format for the user's own product or subject: same structure, rhythm and type of shots, new content. Use for espião de formatos, copiar o formato de um vídeo, fazer igual a esse vídeo, me inspirar nesse anúncio, recriar esse formato, modelar um criativo, recreate this video format, remake this ad, hacer un video como este, in Click Studios. Respond in the user's language."
+description: "Study a reference video and make a new one in the same format for the user's own product or subject: same structure, rhythm and type of shots, new content. Use for espião de formatos, copiar o formato de um vídeo, fazer igual a esse vídeo, me inspirar nesse anúncio, recriar esse formato, modelar um criativo, o que está dando certo, formatos prontos, rolador de feed, novela frita, vendedor de live, recreate this video format, remake this ad, hacer un video como este, in Click Studios. Respond in the user's language."
 ---
 
 # Espião de formatos
 
 Para quem viu um vídeo ou anúncio que funciona e quer um no mesmo formato, com o seu produto e as suas palavras. Copia-se a estrutura. Nunca o conteúdo.
+
+## Sem vídeo de referência
+
+Abra os [formatos prontos](references/formatos.md): 16 formatos tirados de anúncios que estavam no ar havia meses, como Professor explica, Por dentro do corpo, Novela frita, Fruta cortada, Vendedor de live e Respondendo comentário. Mostre à pessoa os 3 que mais combinam com o produto dela, em uma linha cada, e deixe que ela escolha. Se ela quiser achar outro, siga "Como achar um formato novo" no mesmo arquivo. Se o arquivo não estiver disponível, peça um vídeo de referência.
 
 ## Como conduzir
 

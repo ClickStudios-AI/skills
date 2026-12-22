@@ -27,6 +27,8 @@ Nunca use a folha de poses de um personagem como primeira imagem de uma cena. Se
 
 Produtor para conduzir a ordem, Roteirista para a história, Criador de personagens para o elenco, Cenógrafo para os lugares e objetos, Diretor de cena para cada cena, Editor de vídeo para juntar, Revisor entre as cenas. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
+**Formatos que funcionam para este tipo:** Novela frita, Professor explica, Desenho do dia a dia e Outra época. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+
 ## Antes de gastar créditos
 
 1. Chame `list_models` na categoria certa e escolha pelo que o catálogo mostra hoje. Nunca use um modelo de memória. Se houver geração grátis marcada que sirva, comece por ela.

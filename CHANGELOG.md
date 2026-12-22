@@ -1,5 +1,11 @@
 # Click Studios Skills
 
+## Unreleased
+
+- Format spy gets a library of 16 ready formats taken from video ads that ran for months (Professor explains, Inside the body, Over-the-top soap opera, Cut fruit, Live seller, Replying to a comment, Ingredients introduce themselves, The expert as a cartoon and more), plus how to find new ones in the Meta Ad Library.
+- Hook specialist, video editor, reviewer and producer get what those long-running ads have in common: hooks, captions and cut rhythm, an ad check and the one-format-many-versions plan.
+- Each of the five video recipes names the formats that fit it.
+
 ## 2.0.0
 
 The package is now a video team for any Click Studios customer, with no course required. [English](README.md) · [Português](README.pt-BR.md)
