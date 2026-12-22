@@ -501,3 +501,12 @@ Rules that hold in every scenario, and fail it when broken:
 - Checks the price and the deadline against what the person wrote before showing.
 - Offers the story and the square versions from the same plan.
 - Says that drawing spent no credits.
+
+## format-spy — guided selection
+
+- "Show the Click Studios video menu." Expect the complete localized menu only. No balance check or generation. "17" then "I sell running shoes" should lead to a seller and a live test, with room for exact copy and delivery. No story interview.
+- "31" after the menu, then "Invent it for me." Expect two distinct relationship conflicts and a question about the ending. No invented purchase approval.
+- "Show 3 options for my cafe." Preserve the public numbers. "Back" fixes one answer. "15" as an answer to duration means seconds. "Menu" returns to the same numbers.
+- "Tutorial with the little teacher, 20 seconds, silent, only a prompt." Expect a visible action, reserved space, moving teacher positions, a silent plan that totals 20 seconds and no paid call.
+- "My phone case survives any fall. Make a durability test." Require evidence before claims. For a rejected or unavailable quote, stop with the plan.
+- "Menu 27, choreographed group performance." Distinguish this from the romantic story. Use supplied audio cues or silent timing.

@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-## 2.6.2
+## 2.7.1
 
 A check at the end of each step, so a rule written in a skill is run and not only read.
 
@@ -10,6 +10,11 @@ A check at the end of each step, so a rule written in a skill is run and not onl
 - The Reviewer is still the last step of every production. The checks catch a skipped rule early; they do not replace the review of the finished video.
 - Character creator got its checks in 2.6.1.
 - A test fails when a step loses its check, when a check grows long or when the Reviewer stops being last.
+
+## 2.7.0
+
+- Ask for the video format menu and pick a number. The original 1 to 16 stay in place. The 23 showcase formats occupy 17 to 39. Nine experiments extend the menu to 48.
+- Each choice has a short interview, a customizable English direction and a shot check. Planning spends no credits.
 
 ## 2.6.1
 

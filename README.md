@@ -14,6 +14,12 @@ After installing, say this to your assistant, in your own language:
 
 [Start here](skills/start-here/SKILL.md) welcomes you, shows what the team does and asks what you want to make first. It answers from the pack's [manual](skills/start-here/references/manual.md): what each specialist does, what to bring, what comes back, what spends credits and what to do when something goes wrong. It spends no credits.
 
+## Choose a video format
+
+> Show me the Click Studios video menu.
+
+Pick a number from the [48 formats](skills/format-spy/references/menu.md) or describe your idea in your language. Try **17** for a live seller, **20** for a little teacher showing each step or **31** for a romantic drama. The assistant asks one relevant question at a time. Say "suggest two ideas" if stuck, "back" to revise or "menu" to choose again. Ask for just the prompt to stop before generation.
+
 ## The specialists
 
 | Skill | What it does |

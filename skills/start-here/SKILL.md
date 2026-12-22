@@ -7,6 +7,10 @@ description: "The manual of the Click Studios skills pack. Welcomes someone who 
 
 The manual of the pack. It welcomes the person, shows what the team does and leads to the first step. This skill explains; the other skills do the work.
 
+## Video menu shortcut
+
+When someone asks for the video format menu, route to format-spy before the welcome or balance check. It holds the 48 choices. If installed alone, explain which skill contains the menu. In the normal welcome, mention "show the video menu" as an optional shortcut.
+
 ## The first answer
 
 Short enough to read on a phone in one look. In this order:
