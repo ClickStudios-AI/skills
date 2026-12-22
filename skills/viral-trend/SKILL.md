@@ -1,6 +1,6 @@
 ---
 name: viral-trend
-description: "Create short videos in the viral AI formats of the moment: talking animals and objects, fruit soap operas, satisfying ASMR cuts, creature vlogs, miniature worlds. Use for vídeo viral, vídeo da moda, trend, novela de frutas, ASMR, bicho falando, vlog do yeti, viral AI video, video viral, in Click Studios. Not for improving the reach of a video that already exists (use virality-specialist) or copying the format of one specific reference video (use format-spy). Respond in the user's language."
+description: "Create short videos in the viral AI formats of the moment: talking animals and objects, fruit soap operas, satisfying ASMR cuts, creature vlogs, miniature worlds. Use for vídeo viral, vídeo da moda, trend, novela de frutas, ASMR, bicho falando, vlog do yeti, viral AI video, video viral, in Click Studios. Not for improving the reach of a video that already exists (use reviewer) or copying the format of one specific reference video (use format-spy). Respond in the user's language."
 ---
 
 # Vídeo viral da moda
@@ -33,9 +33,9 @@ Ninguém garante viralização, então não prometa. Sem pessoas reais, sem marc
 
 ## Quem trabalha neste vídeo
 
-Espião de formatos para entender o formato da moda, Especialista em ganchos para a abertura, Diretor de cena para gerar, Especialista em viralização para a nota antes de postar, o pacote da postagem e a leitura dos números. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Espião de anúncios para entender o formato da moda, Criador de aberturas para a abertura, Diretor para gerar, Revisor para a nota antes de postar, o pacote da postagem e a leitura dos números. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
-**Formatos que funcionam para este tipo:** Fruta cortada (e a novela de frutas), Por dentro do corpo, Produto vira personagem, Os ingredientes se apresentam e O que esconderam de você. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+**Formatos que funcionam para este tipo:** Fruta cortada (e a novela de frutas), Por dentro do corpo, Produto vira personagem, Os ingredientes se apresentam e O que esconderam de você. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 
 ## Antes de gastar créditos
 

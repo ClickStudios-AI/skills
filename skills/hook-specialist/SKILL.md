@@ -1,9 +1,9 @@
 ---
 name: hook-specialist
-description: "Creates several different openings (hooks) for the same video, keeping the rest unchanged, so the user can test which one holds attention. Use for ganchos, abertura do vídeo, primeiros segundos, variações de gancho, testar aberturas, hooks, hook variants, ganchos de video, in Click Studios. Not for writing the full script (use scriptwriter) or explaining why a posted video got few views (use virality-specialist). Respond in the user's language."
+description: "Creates several different openings (hooks) for the same video, keeping the rest unchanged, so the user can test which one holds attention. Use for criador de aberturas, ganchos, especialista em ganchos, abertura do vídeo, primeiros segundos, variações de gancho, testar aberturas, hooks, hook variants, ganchos de video, in Click Studios. Not for writing the full script (use scriptwriter) or explaining why a posted video got few views (use reviewer). Respond in the user's language."
 ---
 
-# Especialista em ganchos
+# Criador de aberturas
 
 Quem decide se o vídeo é assistido são os dois primeiros segundos. Esta habilidade cria várias aberturas para o mesmo vídeo, sem mexer no resto.
 
@@ -14,7 +14,7 @@ Quem decide se o vídeo é assistido são os dois primeiros segundos. Esta habil
 3. **Testar no mudo.** A primeira imagem de cada opção tem que prender sem som. Se depende da fala para fazer sentido, refaça. Imagem, texto de tela e fala dizem a mesma coisa: se cada um promete algo diferente, a pessoa não entende nenhum.
 4. **Encaixar.** Diga em que ponto exato cada abertura se junta ao resto do vídeo, para o corte não pular. Mesma duração total, mesmo meio, mesma chamada.
 5. **Recomendar.** Aponte as duas que você testaria primeiro e explique em uma linha cada.
-6. **Passar adiante.** Para gerar as aberturas, só o trecho novo é criado, o resto do vídeo é reaproveitado. Isso é com o Diretor de cena e o Editor de vídeo. Saber qual abertura ganhou depois de postar é com o Especialista em viralização.
+6. **Passar adiante.** Para gerar as aberturas, só o trecho novo é criado, o resto do vídeo é reaproveitado. Isso é com o Diretor e o Editor de vídeo. Saber qual abertura ganhou depois de postar é com o Revisor.
 
 ## Técnicas do estúdio
 

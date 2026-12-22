@@ -6,15 +6,14 @@
 |---|---|---|---|
 | [producer](../skills/producer/SKILL.md) | Produtor | Conduz o vídeo do começo ao fim, na ordem certa. | Runs the whole production in the right order. |
 | [scriptwriter](../skills/scriptwriter/SKILL.md) | Roteirista | Escreve o roteiro, as falas e o texto na tela. | Writes the script, the spoken lines and the on-screen text. |
-| [hook-specialist](../skills/hook-specialist/SKILL.md) | Especialista em ganchos | Cria várias aberturas para o mesmo vídeo. | Creates several openings for the same video. |
-| [format-spy](../skills/format-spy/SKILL.md) | Espião de formatos | Estuda um vídeo de referência e refaz no mesmo formato, com conteúdo novo. | Studies a reference video and remakes its format with new content. |
-| [scene-director](../skills/scene-director/SKILL.md) | Diretor de cena | Transforma o roteiro em cenas e gera cada uma. | Turns the script into scenes and generates each one. |
+| [hook-specialist](../skills/hook-specialist/SKILL.md) | Criador de aberturas | Cria várias aberturas para o mesmo vídeo. | Creates several openings for the same video. |
+| [format-spy](../skills/format-spy/SKILL.md) | Espião de anúncios | Estuda um vídeo de referência e refaz no mesmo formato, com conteúdo novo. | Studies a reference video and remakes its format with new content. |
+| [scene-director](../skills/scene-director/SKILL.md) | Diretor | Transforma o roteiro em cenas e gera cada uma. | Turns the script into scenes and generates each one. |
 | [character-creator](../skills/character-creator/SKILL.md) | Criador de personagens | Cria o personagem que não muda de um vídeo para o outro. | Creates a character that stays the same across videos. |
-| [set-designer](../skills/set-designer/SKILL.md) | Cenógrafo | Cria os lugares, objetos, logo e telas que se repetem. | Creates recurring places, objects, logo and screens. |
+| [set-designer](../skills/set-designer/SKILL.md) | Criador de cenários | Cria os lugares, objetos, logo e telas que se repetem. | Creates recurring places, objects, logo and screens. |
 | [video-editor](../skills/video-editor/SKILL.md) | Editor de vídeo | Junta as cenas, põe legenda e entrega no formato de cada rede. | Joins the scenes, adds captions and exports for each network. |
-| [reviewer](../skills/reviewer/SKILL.md) | Revisor | Confere rosto, roupa, mãos, texto e tempo antes de postar. | Checks face, clothes, hands, text and timing before posting. |
+| [reviewer](../skills/reviewer/SKILL.md) | Revisor | Confere os erros, diz se o vídeo prende a atenção e prepara a postagem. | Checks for errors, says whether the video holds attention and prepares the post. |
 | [translator](../skills/translator/SKILL.md) | Tradutor | Leva o mesmo vídeo para outra língua. | Takes the same video to another language. |
-| [virality-specialist](../skills/virality-specialist/SKILL.md) | Especialista em viralização | Dá nota ao vídeo antes de postar, monta a postagem e lê os números depois. | Scores the video before posting, prepares the post and reads the numbers afterwards. |
 
 ## Tipos de vídeo · Video recipes
 

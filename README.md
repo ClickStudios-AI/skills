@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-**A video team inside your assistant.** Eleven specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
+**A video team inside your assistant.** Ten specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
 [Guia em português](README.pt-BR.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
@@ -18,11 +18,10 @@ The Click Studios connection gives the assistant access to image and video model
 | [Character creator](skills/character-creator/SKILL.md) | Creates a character that stays the same across videos. |
 | [Set designer](skills/set-designer/SKILL.md) | Creates recurring places, objects, logo and screens. |
 | [Video editor](skills/video-editor/SKILL.md) | Joins the scenes, adds captions and exports for each network. |
-| [Reviewer](skills/reviewer/SKILL.md) | Checks face, clothes, hands, text and timing before posting. |
+| [Reviewer](skills/reviewer/SKILL.md) | Checks for errors, says whether the video holds attention and prepares the post. |
 | [Translator](skills/translator/SKILL.md) | Takes the same video to another language. |
-| [Virality specialist](skills/virality-specialist/SKILL.md) | Scores the video before posting, prepares the post and reads the numbers afterwards. |
 
-The producer, scriptwriter, hook specialist, reviewer, video editor and virality specialist generate no images or video. They spend no credits.
+The producer, scriptwriter, hook specialist, reviewer and video editor generate no images or video. They spend no credits.
 
 ## Video recipes
 

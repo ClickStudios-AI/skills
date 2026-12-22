@@ -24,9 +24,9 @@ Comida: vapor, corte e close valem mais que cenário. Beleza e saúde: nada de p
 
 ## Quem trabalha neste vídeo
 
-Roteirista para o texto, Diretor de cena para as cenas, Editor de vídeo para preço e nome na tela, Revisor antes de postar, Especialista em viralização para a legenda, a chamada e o horário. Na hora de postar: vídeo realista feito com IA leva o aviso de IA da rede, senão deixa de ser recomendado a quem não segue. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Roteirista para o texto, Diretor para as cenas, Editor de vídeo para preço e nome na tela, Revisor antes de postar, que também prepara a legenda, a chamada e o horário. Na hora de postar: vídeo realista feito com IA leva o aviso de IA da rede, senão deixa de ser recomendado a quem não segue. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
-**Formatos que funcionam para este tipo:** Vendedor de live, Teste de resistência, Quiz animado e Desenho do dia a dia. Se o Espião de formatos estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
+**Formatos que funcionam para este tipo:** Vendedor de live, Teste de resistência, Quiz animado e Desenho do dia a dia. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 
 ## Antes de gastar créditos
 

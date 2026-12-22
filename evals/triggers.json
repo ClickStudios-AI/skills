@@ -121,19 +121,19 @@
  },
  {
   "query": "Postei ontem e o vídeo flopou, só 200 visualizações. O que eu mudo?",
-  "skill": "virality-specialist"
+  "skill": "reviewer"
  },
  {
   "query": "Qual o melhor horário para postar no TikTok e que legenda eu uso?",
-  "skill": "virality-specialist"
+  "skill": "reviewer"
  },
  {
   "query": "Dá uma nota para o meu vídeo antes de eu postar: ele segura a pessoa até o fim?",
-  "skill": "virality-specialist"
+  "skill": "reviewer"
  },
  {
   "query": "How do I make my Reel go viral? It is ready, I just need to post it right.",
-  "skill": "virality-specialist"
+  "skill": "reviewer"
  },
  {
   "query": "Quero criar um vídeo, mas nunca fiz isso. Como começo?",

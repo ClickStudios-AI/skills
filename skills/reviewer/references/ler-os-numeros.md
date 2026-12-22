@@ -39,7 +39,7 @@ Conta nova tem amostra pequena. Diga isso em vez de tirar conclusão de 200 visu
 Siga na ordem e pare na primeira que bater.
 
 1. **Quase ninguém viu, nem os seguidores.** Antes de culpar o vídeo, confira: é vídeo realista de IA sem o aviso de IA? Tem marca d'água de outro aplicativo? É repost? A conta tem alguma restrição avisada no aplicativo? Corrija isso primeiro.
-2. **Muita gente sai nos 3 primeiros segundos.** A abertura é o problema. Conserto: nova abertura com o Especialista em ganchos, o resto do vídeo fica igual.
+2. **Muita gente sai nos 3 primeiros segundos.** A abertura é o problema. Conserto: nova abertura com o Criador de aberturas, o resto do vídeo fica igual.
 3. **Fica no começo e cai no meio.** Olhe em que segundo a linha desce: aquela cena está parada ou repete o que já foi dito. Conserto: cortar ou encurtar aquela cena, ou pôr uma frase que reabre a atenção.
 4. **Cai logo antes do fim.** A recompensa chegou tarde, ou a chamada começou antes da recompensa e avisou que o vídeo acabou. Conserto: adiantar a recompensa, chamada só nos últimos segundos.
 5. **Assistem até o fim, mas ninguém envia nem salva.** O vídeo agrada, mas não lembra ninguém e não serve para depois. Conserto: no próximo, escolher um assunto que a pessoa mandaria para alguém, e pedir o envio dizendo para quem.

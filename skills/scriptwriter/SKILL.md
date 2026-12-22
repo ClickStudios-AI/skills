@@ -14,7 +14,7 @@ O copywriter do vídeo. Entrega o texto pronto para virar cena: o que se vê, o 
 3. **Escrever em três colunas.** Tempo, o que aparece, o que se fala. Fala cabe em 2 a 3 palavras por segundo, com meio segundo de silêncio antes e um depois. Um vídeo de 15 segundos tem cerca de 35 palavras. Frase curta, como gente fala.
 4. **Os dois primeiros segundos.** A primeira imagem já mostra o assunto e funciona sem som. Nada de "oi gente, tudo bem".
 5. **Três versões da frase mais importante.** Dê três opções para a abertura e três para a chamada final, e recomende uma de cada.
-6. **Entregar.** Roteiro final, texto de tela separado, e uma legenda para o post. Diga que o próximo passo é o Diretor de cena transformar isso em cenas.
+6. **Entregar.** Roteiro final, texto de tela separado, e uma legenda para o post. Diga que o próximo passo é o Diretor transformar isso em cenas.
 
 ## Técnicas do estúdio
 

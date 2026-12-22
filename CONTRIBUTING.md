@@ -30,7 +30,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 ## Where examples and platform rules come from
 
 - Formats and hooks come from ads that ran for months, studied in the Meta Ad Library. Not from imagination.
-- A platform rule is written with its weight: said by the platform (with the date), observed, or custom. See `skills/virality-specialist/references/redes.md`. Check the source again before changing it, and update the "conferido em" date.
+- A platform rule is written with its weight: said by the platform (with the date), observed, or custom. See `skills/reviewer/references/redes.md`. Check the source again before changing it, and update the "conferido em" date.
 - Never embed the model catalog or prices in a skill. The assistant reads them live.
 
 ## Releasing
