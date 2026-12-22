@@ -23,7 +23,7 @@ Não invente depoimento de cliente real nem resultado que o produto não entrega
 
 ## Quem trabalha neste vídeo
 
-Roteirista para a fala, Criador de personagens para a pessoa, Diretor para gerar, Revisor para conferir boca e produto e preparar a postagem. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Roteirista para a fala, Criador de personagens para a pessoa, Diretor para gerar, Editor de vídeo para acelerar a fala se ela sair pausada, Revisor para conferir boca, produto e ritmo e preparar a postagem. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
 **Formatos que funcionam para este tipo:** Respondendo comentário, Depoimento de criador, Professor no quadro, Professor explica e O especialista em versão animada. Se o Espião de anúncios estiver instalado, a receita de cada um está nos formatos prontos dele. Ofereça os dois que mais combinam com o produto da pessoa.
 

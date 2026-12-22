@@ -11,12 +11,15 @@ O plano é um arquivo JSON:
       "saida": "video-final.mp4",
       "encaixe": "cobrir",               cobrir (corta a sobra) ou caber (faixas pretas)
       "estilo_legenda": "padrao",        padrao (amarela, embaixo) ou anuncio (caixa alta, no meio)
+      "velocidade": 1.2,                 1.0 não muda nada; 1.2 deixa 20% mais rápido
       "cenas": [{"arquivo": "cena1.mp4", "inicio": 0.0, "fim": 4.8}],
       "legendas": [{"inicio": 0.2, "fim": 2.4, "texto": "Seu café fica amargo?"}]
     }
 
 "inicio" e "fim" das cenas são segundos dentro de cada arquivo. Os tempos das
-legendas são segundos do vídeo final. Entrega o vídeo com legenda, o vídeo sem
+legendas são segundos do vídeo final, já acelerado. "velocidade" acelera imagem
+e voz juntas, sem deixar a voz fina, e vale para o vídeo todo; uma cena pode ter
+a sua ("velocidade" dentro da cena). Entrega o vídeo com legenda, o vídeo sem
 legenda e um arquivo .srt. Precisa de ffmpeg e ffprobe. Só usa a biblioteca
 padrão do Python 3.9 ou mais novo.
 """
@@ -34,6 +37,10 @@ AUDIO_HZ = 48000
 SUAVIZA = 0.04        # segundos de entrada e saída do som em cada emenda, para não estalar
 FOLGA = 0.15          # diferença aceita entre a duração pedida e a entregue (um a quatro quadros)
 MAX_LINHAS = 2
+# Fora desta faixa o ffmpeg mais antigo não acelera o som de uma vez só, e o resultado já não serve.
+VELOCIDADE_MIN, VELOCIDADE_MAX = 0.5, 2.0
+# Acima de 30% a fala começa a embolar e o gesto fica de desenho animado: avisa para alguém ouvir.
+VELOCIDADE_AVISO = 1.3
 # Letra com cerca de 3% da altura (padrão) e 4,5% (anúncio): lê-se no celular sem cobrir o rosto.
 ESTILOS = {
     'padrao': dict(letra=0.030, cor='&H0000FFFF', alinhamento=2, margem=0.30, caixa_alta=False, por_linha=28),
@@ -65,8 +72,17 @@ def quebrar(texto, por_linha):
     return linhas
 
 
+def velocidade(plano, cena):
+    """Quantas vezes mais rápido a cena toca. A da cena vale mais que a do vídeo."""
+    return cena.get('velocidade', plano.get('velocidade', 1.0))
+
+
+def duracao_da_cena(plano, cena):
+    return (cena['fim'] - cena['inicio']) / velocidade(plano, cena)
+
+
 def duracao_total(plano):
-    return sum(c['fim'] - c['inicio'] for c in plano['cenas'])
+    return sum(duracao_da_cena(plano, c) for c in plano['cenas'])
 
 
 def conferir(plano, sondas):
@@ -93,6 +109,13 @@ def conferir(plano, sondas):
             raise ErroDoPlano('Cena %d: "fim" (%.2f s) passa da duração do arquivo (%.2f s).'
                               % (n, cena['fim'], sonda['duracao']))
         cena['fim'] = min(cena['fim'], sonda['duracao'])
+        v = velocidade(plano, cena)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not VELOCIDADE_MIN <= v <= VELOCIDADE_MAX:
+            raise ErroDoPlano('Cena %d: "velocidade" deve ser um número entre %.1f e %.1f (1.2 é 20%% mais rápido).'
+                              % (n, VELOCIDADE_MIN, VELOCIDADE_MAX))
+        if v > VELOCIDADE_AVISO:
+            avisos.append('Cena %d está %d%% mais rápida: ouça se a fala não embolou e se o gesto não ficou corrido.'
+                          % (n, round((v - 1) * 100)))
         if not sonda['tem_audio']:
             avisos.append('Cena %d não tem som: entrou em silêncio.' % n)
         if abs(sonda['largura'] / sonda['altura'] - largura / altura) > 0.02:
@@ -168,17 +191,21 @@ def comando(plano, sondas, saida, arquivo_ass=None):
     args, filtros, entradas = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y'], [], ''
     for i, cena in enumerate(plano['cenas']):
         args += ['-i', str(cena['arquivo'])]
-        dur = cena['fim'] - cena['inicio']
+        v = velocidade(plano, cena)
+        dur = duracao_da_cena(plano, cena)
+        # Imagem e voz aceleram juntas, para a boca continuar no tempo da fala. O atempo mantém o tom da voz.
+        passo = 'setpts=PTS-STARTPTS' if v == 1 else 'setpts=(PTS-STARTPTS)/%.4f' % v
+        ritmo = '' if v == 1 else ',atempo=%.4f' % v
         if cobrir:
             ajuste = 'scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d' % (
                 largura, altura, largura, altura)
         else:
             ajuste = 'scale=%d:%d:force_original_aspect_ratio=decrease:flags=lanczos,pad=%d:%d:(ow-iw)/2:(oh-ih)/2' % (
                 largura, altura, largura, altura)
-        filtros.append('[%d:v]trim=start=%.3f:end=%.3f,setpts=PTS-STARTPTS,%s,setsar=1,fps=%d,format=yuv420p[v%d]'
-                       % (i, cena['inicio'], cena['fim'], ajuste, QUADROS, i))
+        filtros.append('[%d:v]trim=start=%.3f:end=%.3f,%s,%s,setsar=1,fps=%d,format=yuv420p[v%d]'
+                       % (i, cena['inicio'], cena['fim'], passo, ajuste, QUADROS, i))
         if sondas[cena['arquivo']]['tem_audio']:
-            origem = '[%d:a]atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS' % (i, cena['inicio'], cena['fim'])
+            origem = '[%d:a]atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS%s' % (i, cena['inicio'], cena['fim'], ritmo)
         else:
             origem = 'anullsrc=r=%d:cl=stereo,atrim=duration=%.3f' % (AUDIO_HZ, dur)
         filtros.append('%s,aresample=%d,aformat=channel_layouts=stereo,afade=t=in:d=%.2f,'
@@ -236,6 +263,9 @@ def montar(arquivo_plano, so_conferir=False):
     legendas = plano.get('legendas') or []
     total = duracao_total(plano)
     relatorio = dict(duracao=round(total, 2), formato=plano.get('formato', '9:16'), avisos=avisos, arquivos=[])
+    sem_acelerar = sum(c['fim'] - c['inicio'] for c in plano['cenas'])
+    if abs(sem_acelerar - total) > 0.005:
+        relatorio['duracao_sem_acelerar'] = round(sem_acelerar, 2)
     if so_conferir:
         return relatorio
     saida = pasta / plano.get('saida', 'video-final.mp4')
