@@ -1,0 +1,50 @@
+# Contributing
+
+Rules for anyone, person or assistant, who changes this package. The tests enforce the ones marked (test).
+
+## Before you change a skill
+
+1. Read the skill and its neighbors. Most wrong behavior comes from two skills claiming the same request.
+2. Write or update the scenario in [evals/scenarios.md](evals/scenarios.md) first, then change the skill.
+3. Run `python -m unittest discover -s tests -p '*.py'` and a round of the scenarios you touched.
+
+## How a skill is written
+
+- **Folder and name match** (test). Lowercase letters, numbers and hyphens.
+- **The description decides when the skill loads.** It says what the skill does, then `Use for` with the words customers really type in Portuguese, English and Spanish, then `Not for` naming the skill to use instead (test). Up to 1,024 characters (test).
+- **The body is short.** Under 300 lines (test). It holds what the assistant needs on every turn: the steps, the judgment calls and the limits. If removing a section would not change what the assistant does next, it belongs in `references/`.
+- **Depth goes in `references/`, sheets to fill in go in `assets/`, work a program does better goes in `scripts/`.** Every file is linked from that skill's `SKILL.md`, with a line saying when to read it (test). A reference longer than 100 lines opens with a `## Conteúdo` list (test).
+- **Each skill folder stands alone.** No link leaves the folder (test). A customer may install a single skill.
+- **Every new file is listed in `EXTRA` in `scripts/package.py`** (test). Only reviewed files are published.
+- **Skills are written in Portuguese with simple words** and answer in the customer's language. No technical terms the customer did not use first.
+- **Only real tools.** A skill names only tools the Click Studios connection has (test).
+
+## Rules that protect the customer
+
+- A skill that can generate shows the cost and waits for a yes. A skill that cannot generate says it spends nothing (test).
+- No promise of views, followers or sales. Nobody predicts virality.
+- No invented number, study, creator, testimonial or result.
+- Formats are copied. Words, faces, voices, brands and music are not.
+- Realistic AI video is labeled as AI when posted. A skill never teaches how to hide it.
+
+## Where examples and platform rules come from
+
+- Formats and hooks come from ads that ran for months, studied in the Meta Ad Library. Not from imagination.
+- A platform rule is written with its weight: said by the platform (with the date), observed, or custom. See `skills/virality-specialist/references/redes.md`. Check the source again before changing it, and update the "conferido em" date.
+- Never embed the model catalog or prices in a skill. The assistant reads them live.
+
+## Releasing
+
+- **Bump the version in every manifest on every change that customers should receive**, and write the entry in `CHANGELOG.md` under that version (test). Installed copies only update when the version string changes. The version lives in the four `plugin.json` files; the Claude marketplace entry does not repeat it (test).
+- Publishing is a merge to `main`. It needs the owner's explicit approval.
+- A tag `vX.Y.Z` builds the downloadable archives.
+
+## Decisions already made
+
+Do not reopen these without new evidence.
+
+- The package is a video team: specialists by role, plus recipes by kind of video. No copywriter or general marketing skills.
+- The seven-stage course method stays as its own skill for course students. Its techniques may be generalized into the specialists; the method and the paid manual are not published.
+- No skill per ad format. Formats live in the format spy's library.
+- Posting time gets one honest paragraph, not a table of magic hours.
+- The video editor assembles with the program when it can run commands, and falls back to an assembly map when it cannot.

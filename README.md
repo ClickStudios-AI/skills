@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-**A video team inside your assistant.** Ten specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
+**A video team inside your assistant.** Eleven specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
 [Guia em português](README.pt-BR.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
@@ -20,8 +20,9 @@ The Click Studios connection gives the assistant access to image and video model
 | [Video editor](skills/video-editor/SKILL.md) | Joins the scenes, adds captions and exports for each network. |
 | [Reviewer](skills/reviewer/SKILL.md) | Checks face, clothes, hands, text and timing before posting. |
 | [Translator](skills/translator/SKILL.md) | Takes the same video to another language. |
+| [Virality specialist](skills/virality-specialist/SKILL.md) | Scores the video before posting, prepares the post and reads the numbers afterwards. |
 
-The producer, scriptwriter, hook specialist, reviewer and video editor generate no images or video. They spend no credits.
+The producer, scriptwriter, hook specialist, reviewer, video editor and virality specialist generate no images or video. They spend no credits.
 
 ## Video recipes
 
@@ -50,6 +51,8 @@ New skills and updates then arrive on their own.
 /plugin install click-studios@super-studios
 ```
 
+To receive later versions, turn on auto-update for the marketplace in `/plugin`, or run `/plugin marketplace update super-studios`.
+
 See [Claude plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
 **Codex CLI**
@@ -65,9 +68,21 @@ The repository includes a [Cursor manifest](.cursor-plugin/plugin.json). In clie
 
 In every case, sign in to your Click Studios account when the client asks. If you already had the connection, keep a single one active.
 
-## First request
+## Ready requests
+
+Copy one, change the details and send it to your assistant.
 
 > I want a short video of my hair salon for Instagram. Show me the cost before generating.
+
+> Here is the script of my video. Give me five different openings and tell me which two you would test first.
+
+> I saw an ad I liked. Here are six screenshots of it. Make one in the same format for my açaí shop, with my own words.
+
+> Join these three scenes in order, vertical, with yellow captions, and give me the version without captions too.
+
+> My video is ready. Score it before I post and write the caption, the call to action and the cover text for Reels.
+
+> I posted this two days ago. Here is a screenshot of the numbers. Why did it stop at 300 views and what do I change in the next one?
 
 ## For Super Studios course students
 
@@ -79,4 +94,4 @@ Installing spends no credits. Generating images or video does, and every skill s
 
 ## For maintainers
 
-Use Python 3.10+ and run `python -m unittest discover -s tests -p '*.py'` from the repository root. The tests need no account and no external dependencies.
+Use Python 3.10+ and run `python -m unittest discover -s tests -p '*.py'` from the repository root. The tests need no account and no external dependencies; the one test that renders a video is skipped when ffmpeg is not installed. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing a skill, and run the [behavior scenarios](evals/README.md) after changing what a skill does.

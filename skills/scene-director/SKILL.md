@@ -1,6 +1,6 @@
 ---
 name: scene-director
-description: "Turns an approved script into scenes and generates them: framing, camera, light, timing, and the request sent to the image and video models. Use for diretor de cena, dividir em cenas, decupagem, plano de filmagem, gerar as cenas, storyboard, shot list, director de escena, in Click Studios. Respond in the user's language."
+description: "Turns an approved script into scenes and generates them: framing, camera, light, timing, and the request sent to the image and video models. Use for diretor de cena, dividir em cenas, decupagem, plano de filmagem, gerar as cenas, storyboard, shot list, director de escena, in Click Studios. Not for writing the script (use scriptwriter), creating recurring characters (use character-creator) or places (use set-designer), or joining finished scenes (use video-editor). Respond in the user's language."
 ---
 
 # Diretor de cena

@@ -1,6 +1,6 @@
 ---
 name: translator
-description: "Takes an approved video to another language: adapts the lines to fit the timing, the captions and on-screen text, and regenerates only the scenes with speech. Use for tradutor, traduzir o vídeo, versão em inglês, versão em espanhol, dublar, legendar em outra língua, translate video, dub, traducir video, in Click Studios. Respond in the user's language."
+description: "Takes an approved video to another language: adapts the lines to fit the timing, the captions and on-screen text, and regenerates only the scenes with speech. Use for tradutor, traduzir o vídeo, versão em inglês, versão em espanhol, dublar, legendar em outra língua, translate video, dub, traducir video, in Click Studios. Not for writing a new script (use scriptwriter) or captions in the same language (use video-editor). Respond in the user's language."
 ---
 
 # Tradutor

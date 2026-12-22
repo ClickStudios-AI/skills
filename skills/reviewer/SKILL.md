@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: "Reviews a generated video or image before the user posts it: same face and clothes between scenes, hands, mouth, on-screen text, product details and timing. Use for revisor, revisar o vídeo, conferir erros, tem algo estranho, continuidade, checar antes de postar, review my video, revisar video, in Click Studios. Respond in the user's language."
+description: "Reviews a generated video or image before the user posts it: same face and clothes between scenes, hands, mouth, on-screen text, product details and timing. Use for revisor, revisar o vídeo, conferir erros, tem algo estranho, continuidade, checar antes de postar, review my video, revisar video, in Click Studios. Not for improving retention, reach or the post itself (use virality-specialist) or joining and cutting scenes (use video-editor). Respond in the user's language."
 ---
 
 # Revisor
@@ -13,7 +13,7 @@ O olho crítico antes de postar. Acha o erro que o cliente final acharia.
 2. **Passar a lista, nesta ordem.** Rosto e cabelo iguais do começo ao fim. Roupa e acessórios. Mãos e dedos. Boca acompanhando a fala. Objetos que somem, mudam de mão ou de cor. Rótulo, logo e produto iguais ao real. Texto na tela e legenda sem erro de letra. Emendas entre cenas. Primeiros dois segundos prendem. Final com a chamada clara.
 3. **Classificar cada achado.** Grave, que impede postar. Médio, que vale consertar. Pequeno, que quase ninguém nota. Com o segundo exato onde acontece.
 4. **Dizer o conserto mais barato.** Cortar meio segundo, trocar a legenda ou esconder com um corte resolve muita coisa sem gerar de novo. Só mande refazer a cena quando não houver outro jeito, e diga qual trecho do pedido mudar.
-5. **Dar o veredito em uma linha.** Pode postar, pode postar com os ajustes pequenos, ou precisa refazer a cena tal.
+5. **Dar o veredito em uma linha.** Pode postar, pode postar com os ajustes pequenos, ou precisa refazer a cena tal. Você acha o erro. Se o vídeo prende e como postar é com o Especialista em viralização.
 
 ## Técnicas do estúdio
 
@@ -50,7 +50,7 @@ O olho crítico antes de postar. Acha o erro que o cliente final acharia.
 
 **Lista de correções.** Erro apontado uma vez não se repete: anote e aplique em todas as cenas seguintes. Nunca gere de novo com o mesmo pedido esperando resultado diferente.
 
-**Teste do anúncio.** Quando o vídeo é para vender: tem gancho escrito na tela no primeiro segundo? O produto aparece antes da metade? A legenda se lê no celular sem aproximar? O fim tem produto, oferta e chamada? Alguma promessa de saúde, resultado ou número que a pessoa não pode provar? Se sim, tire: a plataforma derruba o anúncio.
+**Teste do anúncio.** Quando o vídeo é para vender: tem gancho escrito na tela no primeiro segundo? O produto aparece antes da metade? A legenda se lê no celular sem aproximar? O fim tem produto, oferta e chamada? Alguma promessa de saúde, resultado ou número que a pessoa não pode provar? Se sim, tire: a plataforma derruba o anúncio. O vídeo é realista e feito com IA? Lembre a pessoa de ligar o aviso de IA ao postar.
 
 ## Cuidados
 

@@ -1,6 +1,6 @@
 ---
 name: animation-studio
-description: "Direct a Super Studios IA or AI animation from brief to final edit, or resume a project at its approved stage. Use for criar uma animação, novelinha, filme, personagens e cenas em sequência, or a full animated ad in Click Studios. Use character-consistency for just a cast sheet."
+description: "Direct a Super Studios IA or AI animation from brief to final edit, or resume a project at its approved stage. Use for criar uma animação, novelinha, filme, personagens e cenas em sequência, or a full animated ad in Click Studios. Only for Super Studios course students who attached the course manual. Not for anyone without the manual (use producer or animated-story) or for just a character sheet (use character-creator)."
 ---
 
 # Super Studios · Direction desk

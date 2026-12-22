@@ -1,6 +1,6 @@
 ---
 name: scriptwriter
-description: "The video copywriter: writes the script, the spoken lines and the on-screen text for short videos and ads. Use for roteirista, roteiro, copy do vídeo, escrever as falas, texto do anúncio, legenda do post, script, guion, in Click Studios. Respond in the user's language."
+description: "The video copywriter: writes the script, the spoken lines and the on-screen text for short videos and ads. Use for roteirista, roteiro, copy do vídeo, escrever as falas, texto do anúncio, legenda do post, script, guion, in Click Studios. Not for only alternative openings of an existing video (use hook-specialist) or generating the scenes (use scene-director). Respond in the user's language."
 ---
 
 # Roteirista
