@@ -316,6 +316,11 @@ class TestRender(unittest.TestCase):
             self.clip(folder, 'talk.mp4', '240x426', 6, True, gap=(2, 3.5))   # 1.5 s of silence in the middle
             plan = dict(output='ad.mp4', scenes=[dict(file='talk.mp4')])
             (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            plan['scenes'][0]['keep_pauses'] = True                      # a silent opening keeps its quiet
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            self.assertEqual(m.assemble(folder / 'plan.json', only_check=True)['pauses'], [])
+            del plan['scenes'][0]['keep_pauses']
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
             loose = m.assemble(folder / 'plan.json', only_check=True)
             self.assertEqual(len(loose['pauses']), 1)
             self.assertAlmostEqual(loose['pauses'][0]['seconds'], 1.5, delta=0.1)

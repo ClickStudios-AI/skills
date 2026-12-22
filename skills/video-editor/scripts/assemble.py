@@ -25,7 +25,9 @@ and height, so that a crop to another shape keeps it in the picture (the middle
 when left out). Caption times are seconds of the final video, after speed and
 tightened pauses: run --check first to learn the final duration. "y" is optional:
 where the middle of that one caption sits, as a fraction of the height counted
-from the top, to move it off a face. Delivers the video with captions, the video
+from the top, to move it off a face. "keep_pauses": true on a scene leaves its
+silences as they are even with "tighten_pauses" on: a silent opening, where the
+quiet is the hook. Delivers the video with captions, the video
 without captions and an .srt file. Needs ffmpeg and ffprobe. Uses only the
 standard library of Python 3.9 or newer.
 """
@@ -554,7 +556,8 @@ def assemble(plan_file, only_check=False):
     for n, scene in enumerate(plan['scenes']):
         if probes[scene['file']]['has_audio']:
             quiet = silences(scene['file'], scene['start'], scene['end'])
-            pauses[n] = inner_pauses(quiet, scene['start'], scene['end'])
+            if not scene.get('keep_pauses'):            # a silent opening keeps its quiet
+                pauses[n] = inner_pauses(quiet, scene['start'], scene['end'])
             edges[n] = edge_silence(quiet, scene['start'], scene['end'])
     warnings += join_notes(plan, edges)
     found = [dict(scene=n + 1, start=a, seconds=round(b - a, 2)) for n in sorted(pauses) for a, b in pauses[n]]

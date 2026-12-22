@@ -26,7 +26,7 @@ Quick test: link the scenes with "but" or "so". If two scenes only link with "an
 Each item is worth 0, 1 or 2.
 
 1. **First second.** 2: the image already has something happening and the subject is understood without sound. 1: good-looking, but still or generic. 0: logo, storefront, "hi everyone", black screen, introduction text.
-2. **Clear promise.** 2: in two seconds you can say what the video is about and why to stay. 1: you can guess. 0: it is only understood later on.
+2. **Clear promise.** 2: in two seconds you can say what the video is about and why to stay. 1: you can guess. 0: it is only understood later on. With a silent opening (someone busy with their task, nobody talking) count three seconds: the promise comes with the first line, around the third second. Longer than three seconds of silence is a still stretch.
 3. **A middle that climbs.** 2: something changes on screen every 2 to 4 seconds and each scene gives a reason for the next. 1: there is a still stretch. 0: after the opening nothing new happens.
 4. **Payoff.** 2: what was promised appears whole and early enough. 1: it appears late or by half. 0: it does not appear, or it is smaller than the promise.
 5. **Reason to send or save.** 2: you can say who the viewer would send it to and why, or what they would use later. 1: it is pleasant, but brings nobody to mind. 0: it is an ad that only talks about the brand.

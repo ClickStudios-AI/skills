@@ -212,6 +212,10 @@ class TestVideo(unittest.TestCase):
             orders = {round(w['at'], 1): w['fix'] for w in c.review(video)['work_orders'] if w['at']}
             self.assertIn('tighten_pauses) or cut it', orders[1.0])      # inside a scene: the pause is sped through
             self.assertIn('sits on a join', orders[2.8])                 # on a join: the scene edges move
+            quiet = {round(w['at'], 1) for w in c.review(video, silent_opening=2.0)['work_orders'] if w['at']}
+            self.assertNotIn(1.0, quiet)                                 # inside the planned silent opening
+            self.assertIn(2.8, quiet)                                    # after it, still a pause
+            self.assertIn('still stretch', ' '.join(c.review(video, silent_opening=4.0)['look']))
 
 
 if __name__ == '__main__':
