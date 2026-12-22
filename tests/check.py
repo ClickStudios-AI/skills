@@ -8,6 +8,11 @@ from resolve import resolve
 def read(p):
     return json.loads((ROOT/p).read_text(encoding='utf8'))
 
+SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
+RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend'}
+COURSE={'animation-studio'}
+TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
+
 class TestStudio(unittest.TestCase):
     def setUp(self):
         self.project=read('examples/workshop.json')
@@ -20,13 +25,24 @@ class TestStudio(unittest.TestCase):
         self.assertEqual(read('.mcp.json')['mcpServers']['click-studios']['url'],'https://clickstudios.ai/mcp')
     def test_skills(self):
         entries=list((ROOT/'skills').glob('*/SKILL.md'))
-        self.assertEqual(len(entries),18)
+        self.assertEqual({p.parent.name for p in entries},SPECIALISTS|RECIPES|COURSE)
+        catalog=(ROOT/'docs/catalog.md').read_text(encoding='utf8')
         for p in entries:
             s=p.read_text(encoding='utf8')
             self.assertTrue(s.startswith('---\nname: '+p.parent.name+'\ndescription: "'))
             self.assertIn('"\n---\n',s)
             self.assertGreater(len(s),750)
-            self.assertIn('/'+p.parent.name+'/SKILL.md',(ROOT/'docs/catalog.md').read_text(encoding='utf8'))
+            self.assertIn('/'+p.parent.name+'/SKILL.md',catalog)
+    def test_only_real_tools(self):
+        """A team skill may only name tools the Click Studios connection really has."""
+        for name in SPECIALISTS|RECIPES:
+            for tool in re.findall(r'`([a-z_0-9]+)`',(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')):
+                if '_' in tool: self.assertIn(tool,TOOLS,(name,tool))
+    def test_spending_block(self):
+        """A team skill that can generate shows the cost first; the planning ones say they spend nothing."""
+        for name in SPECIALISTS|RECIPES:
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            self.assertTrue(('estimate_cost' in s) != ('nada aqui gasta créditos' in s),name)
     def test_links(self):
         for p in ROOT.rglob('*.md'):
             if '.git' in p.parts:continue

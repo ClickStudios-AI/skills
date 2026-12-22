@@ -1,8 +1,19 @@
 # Click Studios Skills
 
+## 2.0.0
+
+The package is now a video team for any Click Studios customer, with no course required. [English](README.md) · [Português](README.pt-BR.md)
+
+- Ten specialists: producer, scriptwriter, hook specialist, format spy, scene director, character creator, set designer, video editor, reviewer and translator.
+- Five video recipes: first video, business video, person talking about a product, animated story and viral trend video.
+- Every skill that can generate shows the cost and waits for a yes, and sends the agreed amount as a spending ceiling.
+- Characters, places and objects are saved in the Click Studios elements library and reused by alias.
+- Kept for course students: animation-studio, its offline board, the reference resolver and the course project instructions.
+- Removed: the other 17 workflows of 1.0.0. They remain available in the v1.0.0 release.
+
 ## 1.0.0
 
-First public package for Super Studios. [English setup](README.md) · [Português](README.pt-BR.md)
+First public package for Super Studios.
 
 - Choose from 18 workflows, including seven-stage animation, cast consistency, continuity review and final editing.
 - Install from the repository in Claude Code and Codex. Includes a Cursor manifest and a portable Agent Plugins package.

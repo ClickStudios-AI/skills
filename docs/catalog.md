@@ -1,22 +1,32 @@
-# Catálogo de produção · Production guide
+# Catálogo · Catalog
 
-| Skill | Uso | When to use |
-|---|---|---|
-| [animation-studio](../skills/animation-studio/SKILL.md) | Método completo | Direct an original film through seven production stages. |
-| [ugc](../skills/ugc/SKILL.md) | UGC com celular | Direct informal creator videos, handheld product demos and candid conversations. |
-| [pgc](../skills/pgc/SKILL.md) | Apresentador profissional | Produce a polished expert-led ad or studio product walkthrough with presenter and inserts. |
-| [talking-head](../skills/talking-head/SKILL.md) | Fala para a câmera | Direct a single speaker or talking head for exact delivery, microexpression and lip sync. |
-| [tvc](../skills/tvc/SKILL.md) | Comercial de marca | Plan a broadcast-style brand spot with timed packshot, sound cues and brand assets. |
-| [performance-ads](../skills/performance-ads/SKILL.md) | Anúncios de conversão | Design direct-response campaigns around an offer, verified proof and a measurable hypothesis. |
-| [hook-variants](../skills/hook-variants/SKILL.md) | Variações de abertura | Create alternative hooks with the rest of a video locked. |
-| [ad-variation](../skills/ad-variation/SKILL.md) | Variação controlada | Change a single variable in an existing ad, preserving an approved control. |
-| [ad-remake](../skills/ad-remake/SKILL.md) | Recriação por referência | Rebuild an authorized reference ad shot by shot for a new product or language. |
-| [product-listing-video](../skills/product-listing-video/SKILL.md) | Catálogo de produto | Turn listing photos and specifications into an e-commerce demonstration. |
-| [shot-plan](../skills/shot-plan/SKILL.md) | Decupagem | Convert an approved script into a timed shot list without generating media. |
-| [video-resize](../skills/video-resize/SKILL.md) | Reenquadramento | Reframe existing video to vertical, square or landscape without changing speech or duration. |
-| [viral-story](../skills/viral-story/SKILL.md) | História curta | Write a short narrative, branded microdrama or episodic hook with a visual payoff. |
-| [character-consistency](../skills/character-consistency/SKILL.md) | Elenco consistente | Create a reusable character bible, canonical render, expression sheet or versioned cast with named references. |
-| [creative-factory](../skills/creative-factory/SKILL.md) | Lote de criativos | Build an ordered multi-creative campaign from multiple references, with approvals and a credit ceiling. |
-| [continuity-review](../skills/continuity-review/SKILL.md) | Revisão de continuidade | Audit a rough cut for identity drift, visual glitches, sound errors and cause-and-effect failures. |
-| [film-localization](../skills/film-localization/SKILL.md) | Localização | Adapt approved films across languages while retaining performance and visual continuity. |
-| [final-edit](../skills/final-edit/SKILL.md) | Montagem e som | Finish approved narrative segments with licensed sound, captions and export checks. |
+## Especialistas · Specialists
+
+| Skill | Nome | O que faz | What it does |
+|---|---|---|---|
+| [producer](../skills/producer/SKILL.md) | Produtor | Conduz o vídeo do começo ao fim, na ordem certa. | Runs the whole production in the right order. |
+| [scriptwriter](../skills/scriptwriter/SKILL.md) | Roteirista | Escreve o roteiro, as falas e o texto na tela. | Writes the script, the spoken lines and the on-screen text. |
+| [hook-specialist](../skills/hook-specialist/SKILL.md) | Especialista em ganchos | Cria várias aberturas para o mesmo vídeo. | Creates several openings for the same video. |
+| [format-spy](../skills/format-spy/SKILL.md) | Espião de formatos | Estuda um vídeo de referência e refaz no mesmo formato, com conteúdo novo. | Studies a reference video and remakes its format with new content. |
+| [scene-director](../skills/scene-director/SKILL.md) | Diretor de cena | Transforma o roteiro em cenas e gera cada uma. | Turns the script into scenes and generates each one. |
+| [character-creator](../skills/character-creator/SKILL.md) | Criador de personagens | Cria o personagem que não muda de um vídeo para o outro. | Creates a character that stays the same across videos. |
+| [set-designer](../skills/set-designer/SKILL.md) | Cenógrafo | Cria os lugares, objetos, logo e telas que se repetem. | Creates recurring places, objects, logo and screens. |
+| [video-editor](../skills/video-editor/SKILL.md) | Editor de vídeo | Junta as cenas, põe legenda e entrega no formato de cada rede. | Joins the scenes, adds captions and exports for each network. |
+| [reviewer](../skills/reviewer/SKILL.md) | Revisor | Confere rosto, roupa, mãos, texto e tempo antes de postar. | Checks face, clothes, hands, text and timing before posting. |
+| [translator](../skills/translator/SKILL.md) | Tradutor | Leva o mesmo vídeo para outra língua. | Takes the same video to another language. |
+
+## Tipos de vídeo · Video recipes
+
+| Skill | Nome | O que faz | What it does |
+|---|---|---|---|
+| [first-video](../skills/first-video/SKILL.md) | Meu primeiro vídeo | Três perguntas, o modelo certo e o custo antes de gastar. | Three questions, the right model and the cost before spending. |
+| [business-video](../skills/business-video/SKILL.md) | Vídeo do meu negócio | Foto, preço e oferta viram um anúncio curto. | Photos, price and offer become a short ad. |
+| [product-talk](../skills/product-talk/SKILL.md) | Pessoa falando do produto | Vídeo estilo selfie ou apresentadora, com as falas exatas. | Selfie or presenter style video with exact lines. |
+| [animated-story](../skills/animated-story/SKILL.md) | Novelinha animada | História animada com os mesmos personagens, cena a cena. | Animated story with recurring characters, scene by scene. |
+| [viral-trend](../skills/viral-trend/SKILL.md) | Vídeo viral da moda | Bicho falando, novela de frutas, ASMR e outros formatos em alta. | Talking animals, fruit dramas, ASMR and other trending formats. |
+
+## Curso Super Studios · Course
+
+| Skill | Nome | O que faz | What it does |
+|---|---|---|---|
+| [animation-studio](../skills/animation-studio/SKILL.md) | Método de sete etapas | Para alunos do curso, com o manual do curso. | For course students, with the course manual. |

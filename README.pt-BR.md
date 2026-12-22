@@ -1,58 +1,80 @@
-# Click Studios Skills · Super Studios
+# Habilidades do Click Studios
 
-[English](README.md) · [Catálogo das 18 skills](docs/catalog.md) · [Método de sete etapas](skills/animation-studio/SKILL.md)
+**Um time de vídeo dentro do seu assistente.** Dez especialistas e cinco tipos de vídeo prontos para usar com o [Click Studios](https://clickstudios.ai) no Claude, no ChatGPT e no Cursor.
 
-A conexão dá ao assistente acesso aos modelos. A skill orienta a produção e organiza os arquivos. O modelo recebe os anexos e cria a imagem ou o vídeo. Você pode usar a conexão sozinha para pedidos simples.
+[English](README.md) · [Catálogo](docs/catalog.md) · [Histórico](CHANGELOG.md) · [Privacidade](https://clickstudios.ai/privacy)
 
-[Downloads da versão atual](https://github.com/ClickStudios-AI/skills/releases/latest) · [Histórico](CHANGELOG.md) · [Privacidade](https://clickstudios.ai/privacy)
+A conexão do Click Studios dá ao assistente acesso aos modelos de imagem e vídeo. As habilidades ensinam o assistente a trabalhar como um time de vídeo: perguntar pouco, mostrar o custo antes de gastar e entregar cena por cena.
 
-## Instalação
+## Os especialistas
 
-No Claude Code, com o repositório disponível no GitHub, execute os comandos abaixo. Para usar a cópia local, troque ClickStudios-AI/skills pelo caminho da pasta.
+| Habilidade | O que faz |
+|---|---|
+| [Produtor](skills/producer/SKILL.md) | Conduz o vídeo do começo ao fim, na ordem certa. |
+| [Roteirista](skills/scriptwriter/SKILL.md) | Escreve o roteiro, as falas e o texto na tela. |
+| [Especialista em ganchos](skills/hook-specialist/SKILL.md) | Cria várias aberturas para o mesmo vídeo. |
+| [Espião de formatos](skills/format-spy/SKILL.md) | Estuda um vídeo de referência e refaz no mesmo formato, com conteúdo novo. |
+| [Diretor de cena](skills/scene-director/SKILL.md) | Transforma o roteiro em cenas e gera cada uma. |
+| [Criador de personagens](skills/character-creator/SKILL.md) | Cria o personagem que não muda de um vídeo para o outro. |
+| [Cenógrafo](skills/set-designer/SKILL.md) | Cria os lugares, objetos, logo e telas que se repetem. |
+| [Editor de vídeo](skills/video-editor/SKILL.md) | Junta as cenas, põe legenda e entrega no formato de cada rede. |
+| [Revisor](skills/reviewer/SKILL.md) | Confere rosto, roupa, mãos, texto e tempo antes de postar. |
+| [Tradutor](skills/translator/SKILL.md) | Leva o mesmo vídeo para outra língua. |
+
+Produtor, Roteirista, Especialista em ganchos, Revisor e Editor de vídeo não geram imagem nem vídeo. Eles não gastam créditos.
+
+## Tipos de vídeo
+
+| Habilidade | O que faz |
+|---|---|
+| [Meu primeiro vídeo](skills/first-video/SKILL.md) | Três perguntas, o modelo certo e o custo antes de gastar. |
+| [Vídeo do meu negócio](skills/business-video/SKILL.md) | Foto, preço e oferta viram um anúncio curto. |
+| [Pessoa falando do produto](skills/product-talk/SKILL.md) | Vídeo estilo selfie ou apresentadora, com as falas exatas. |
+| [Novelinha animada](skills/animated-story/SKILL.md) | História animada com os mesmos personagens, cena a cena. |
+| [Vídeo viral da moda](skills/viral-trend/SKILL.md) | Bicho falando, novela de frutas, ASMR e outros formatos em alta. |
+
+## Como instalar
+
+**No aplicativo do Claude**
+
+1. Abra Plugins e entre em Skills.
+2. Clique em Adicionar marketplace.
+3. Cole `ClickStudios-AI/skills` e confirme.
+
+Depois disso as habilidades novas e as atualizações chegam sozinhas.
+
+**No Claude Code**
 
 ```text
 /plugin marketplace add ClickStudios-AI/skills
 /plugin install click-studios@super-studios
 ```
 
-Confira a conexão do Click Studios nas configurações de MCP e autentique-se no próprio serviço. Para iniciar, use `/click-studios:animation-studio`. Se já existir uma conexão com o mesmo serviço, mantenha apenas uma ativa.
-
-Em clientes compatíveis com a ferramenta de instalação de skills, use `npx skills add ClickStudios-AI/skills`. Outra opção é copiar a pasta inteira de uma skill. Conecte separadamente o MCP em `https://clickstudios.ai/mcp`. No ChatGPT ou Claude, se o cliente só aceitar arquivos de projeto, adicione as instruções da skill e as referências necessárias. O cadastro de um aplicativo nas lojas é separado. O PDF do curso continua com o aluno.
-
-Para instalar no Codex CLI, use o terminal.
+**No Codex**
 
 ```sh
 codex plugin marketplace add ClickStudios-AI/skills
 codex plugin add click-studios@super-studios
-codex plugin list --marketplace super-studios --json
 ```
 
-O [manifesto do Cursor](.cursor-plugin/plugin.json) acompanha o repositório. Use um cliente que aceite a importação de plugins por repositório. Se a versão aceitar apenas skills, instale as pastas e configure o MCP separadamente.
+**No Cursor e em outros clientes**
 
-## Uso contínuo no projeto do curso
+O repositório traz um [manifesto do Cursor](.cursor-plugin/plugin.json). Em clientes compatíveis com a ferramenta de skills, use `npx skills add ClickStudios-AI/skills`. Se o cliente só aceitar habilidades avulsas, copie a pasta da habilidade e conecte o Click Studios em `https://clickstudios.ai/mcp`.
 
-Cole as instruções [em português](docs/instrucoes-projeto-pt-BR.txt) ou [em inglês](docs/project-instructions-en.txt) nas instruções do projeto do Claude ou ChatGPT. Anexe seu manual. Ative a skill no cliente que vai usar. A conexão MCP dá acesso às ferramentas. A seleção automática da skill depende do cliente e do pedido. Para indicar o método explicitamente, selecione `animation-studio` na conversa. O texto no PDF por si só não instala a skill.
+Em qualquer caso, entre na sua conta do Click Studios quando o aplicativo pedir. Se você já tinha a conexão ligada, mantenha só uma ativa.
 
-## Primeira história
+## Primeiro pedido
 
-> Quero uma história da Íris, mecânica de bicicletas. Ela ouve uma campainha que reconhece da infância. Me dê três caminhos e pare antes de gastar créditos.
+> Quero um vídeo curto do meu salão de beleza para o Instagram. Me mostre o custo antes de gerar.
 
-1. Aprove a história e as falas.
-2. Confira o mapa de segmentos e as pausas.
-3. Aprove cada personagem de corpo inteiro e depois a ficha de vistas e expressões.
-4. Aprove os lugares e os objetos recorrentes.
-5. Revise os prompts em dez blocos com as falas no idioma final.
-6. Confira o orçamento e cada trecho gerado antes do lote seguinte.
-7. Confira a montagem com e sem legenda. Use apenas música existente autorizada.
+## Para alunos do curso Super Studios
 
-## Como reaproveitar um personagem
+O [método de sete etapas](skills/animation-studio/SKILL.md) continua no pacote. Cole as instruções [em português](docs/instrucoes-projeto-pt-BR.txt) ou [em inglês](docs/project-instructions-en.txt) nas instruções do projeto e anexe o seu manual. O manual do curso não é distribuído aqui.
 
-Abra o [painel opcional](skills/animation-studio/assets/painel.html) no navegador a partir da pasta baixada. Carregue [o projeto de exemplo](examples/workshop.json). A aba Referências guarda nomes, versões e arquivos. Para continuar em outro chat, salve e envie o JSON à conversa autorizada. O painel não faz uploads nem gera conteúdo. Os links do exemplo são fictícios.
+## Créditos e cuidados
 
-A ficha de Íris e a referência da oficina podem orientar a composição de um quadro. O quadro aprovado pode iniciar um vídeo. Verifique primeiro o campo aceito pela variante do modelo. A segunda imagem de um par inicial/final representa a chegada do movimento. Para vários personagens independentes é preciso um campo próprio. [Como verificar](skills/animation-studio/references/connector.md).
-
-Antes de pagar, confirme o modelo, a cotação com os anexos certos e o teto autorizado. Uma alteração que exige nova geração tem seu próprio custo. Não coloque arquivos de alunos, dados de conta ou endereços privados no GitHub.
+Instalar não gasta créditos. Gerar imagem ou vídeo gasta, e toda habilidade mostra o custo e espera o seu ok antes. As habilidades copiam formato, nunca a fala, o rosto, a voz ou a marca de outra pessoa. Use só fotos e vídeos que você pode usar.
 
 ## Para quem mantém o projeto
 
-Use Python 3.10 ou superior e execute `python tests/check.py` na raiz. O teste funciona sem conta e sem dependências externas. Os [exemplos de resolução de referências](README.md#named-references-in-practice) produzem um rascunho local. As instruções respondem no idioma do diretor.
+Use Python 3.10 ou superior e rode `python -m unittest discover -s tests -p '*.py'` na raiz. Os testes funcionam sem conta e sem dependências externas.
