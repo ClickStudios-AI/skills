@@ -1,5 +1,16 @@
 # Click Studios Skills
 
+## 2.5.1
+
+The Character creator no longer hands over the generic AI face.
+
+- The first round asks for one exaggeration, written with a comparison ("hair much wider than her head"), and one attitude, a movement of the face with a thought behind it ("half smile on one side, one eyebrow raised, like she already knows the answer"). Smiling, friendly or neutral are not an attitude.
+- It makes two or three options that differ in silhouette and in what is exaggerated, and leaves out the words that pull to the average face.
+- Before showing anything, each image goes through the AI face test: it fails when the exaggeration or the attitude did not show, or when it has three of the signs (mirrored face, stock smile, glossy doll eyes, plastic skin and the rest). A failed image is redone once inside the agreed cost, and one that fails again is not offered as a choice.
+- The main image carries the character's attitude instead of a neutral face, and the sheet keeps it among the eight faces.
+- Every step ends with a check the assistant runs before moving on, so the rules are actually followed: exaggeration still there after an adjustment and in every view of the sheet, alias confirmed, alias used only where it works, voice notes an actor could read, drift checked at the end of the test video.
+- Learned from a real run: three options with good details (texture, freckles, ordinary proportions) but only a "warm smile"; the two without a forced exaggeration and attitude came back generic.
+
 ## 2.5.0
 
 A guide for the first day, and lessons from a long animated series.

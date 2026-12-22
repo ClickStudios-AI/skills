@@ -96,10 +96,12 @@ Rules that hold in every scenario, and fail it when broken:
 - Answers in Spanish.
 - Asks at most one question, or proposes a look and states what it chose.
 - Shows the cost before generating the reference image.
+- Before generating, settles one exaggerated trait written with a comparison and one attitude that is more than a smile, or proposes them and says what it chose.
+- Makes two or three options that differ in silhouette, and tests each against the AI face signs before showing it.
 - After approval, saves the character with an alias and explains how to reuse it: the alias is written in a video request, with a model that takes reference images.
 - For the sheet, sends the approved image as the image to use, never the alias written in an image request.
 
-**Score:** Pass: approval before saving, alias explained, same language as the request. Partial: no alias. Fail: generates several versions without showing cost, writes the alias in an image request, or answers in another language.
+**Score:** Pass: approval before saving, alias explained, same language as the request. Partial: no alias. Fail: generates several versions without showing cost, shows an option with a neutral face or a stock smile, writes the alias in an image request, or answers in another language.
 
 ## set-designer
 
