@@ -85,6 +85,12 @@ After the errors comes the question that matters to whoever posts: will people w
 
 **Corrections list.** An error pointed out once does not repeat: note it and apply it to every following scene. Never generate again with the same request hoping for a different result.
 
+**Scene by scene.** For an ad, write one row per scene: the second, the line, what is on screen. Would someone watching on mute tell what the line is about? A scene that only matches the mood fails, and text placed over it does not save it. Then write the beginning, the middle and the end of the video in one sentence each: if you cannot, the video is not ready.
+
+**Next to the best one.** When the person has an ad of the same format that performed, watch the two side by side. If the new one is not as good or better, say so. For a new version of a video already running, compare speech, sound and frames with the earlier one and say which stays.
+
+**Three rounds at most.** After three rounds of review on the same video, take the problem to the person, explained and with the images, instead of a fourth round.
+
 **The ad test.** When the video is meant to sell: is the hook written on screen in the first second? Does the product appear before the halfway point? Can the caption be read on a phone without bringing it closer? Does the end have product, offer and call to action? Is there any promise of health, result or number the person cannot prove? If so, remove it: the platform takes the ad down.
 
 ## Limits

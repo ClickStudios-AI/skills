@@ -18,9 +18,21 @@ Runs the video from start to finish. Calls each specialist at the right moment a
    - 6 Edit: assembly, sound, captions, delivered
 2. **Ask for the story.** The person tells it their own way, by voice note too, loose and out of order, or pastes a finished script. Do not send a list of questions. Say in one line the default choices (length, vertical, language of the lines) and that they can change them.
 3. **Follow the order.** The Scriptwriter closes the script. The Director splits it into scenes. The Character creator and the Set creator make and approve everything that repeats. Only then does the Director generate the scenes. The Reviewer checks each one. The Video editor assembles. Before posting, the Reviewer scores the video and prepares the post.
-4. **Generate in small batches.** A video of up to four scenes: one at a time. A longer video: three at a time. The next batch only starts when the previous one is approved and its corrections are applied.
+4. **Pilot first, then small batches.** The first scene is generated and checked before the others. In a batch of videos, one whole video is finished and approved before the rest is generated. After that: a video of up to four scenes goes one at a time, a longer one three at a time, and the next batch only starts when the previous one is approved and its corrections are applied.
 5. **Keep three lists.** What already exists as character, place and object, with the aliases. The corrections of this project, so an error does not repeat. And the person's decisions.
 6. **Close every answer with the next step.** The person always knows what happens when they write "ok" or "next".
+
+## Gates against rework
+
+For an ad, a batch or any video above three scenes, follow the [gates](references/gates.md). Each one is finished before the next opens:
+
+1. **Before any credit:** names and numbers checked against the source, the structure test passed, lines swept for words the voice gets wrong, faithful references for objects, a reuse plan, the cost estimated, the lines approved.
+2. **Pilot before the batch.** Redo only the shot that failed, as a short clip; two retakes per line at most, then change the word.
+3. **After each scene:** words, face, mouth, objects, a whole last line.
+4. **The edit:** cuts by the sound, words compared with the script, nothing over a face or product, pace, loudness and sync measured.
+5. **Before publishing:** the person watched the final file and approved it. A running video is never paused before its replacement is live.
+
+Reuse before generating: what the project already has, and what an edit can do, is not generated again. Review goes three rounds at most; on the fourth, take the problem to the person with the images. After every spend, the person hears how many credits went and the balance.
 
 ## Studio techniques
 

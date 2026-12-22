@@ -1,5 +1,17 @@
 # Click Studios Skills
 
+## 2.3.0
+
+What years of ads that sold taught, written into the team.
+
+- Scriptwriter: ad scripts are built from sentences that already sold and checked word by word against the sales page. A structure test runs before anything is generated, every line is swept for words a generated voice gets wrong, and the delivery is a table of locked lines for approval.
+- Producer: five gates against rework. A pilot is finished before a batch, only the failed shot is redone (two retakes per line at most), what exists is reused before generating, and review goes three rounds at most.
+- Director: generation rules that avoid redoing. Resolution set explicitly at the lowest that looks good, products placed in the opening image, nothing in quotes but the lines, fixed object counts, a 2-second tail, and the best voice model for narration with the cost said first.
+- Video editor: the 4 by 5 window, text only where it adds, inserted images timed to the line, covered joins between scenes and cuts placed by the sound.
+- Ad spy: what each sales format demands (narrated story, round table, live-stream seller, unboxing, drawn presenter, slides, talking character).
+- Reviewer: a scene-by-scene check that every scene shows what is said, and a side-by-side with the best ad of the same format.
+- Every skill that generates now says how many credits were spent and the balance after each generation.
+
 ## 2.2.0
 
 - Every skill is now written in English and holds no country-specific content. The assistant keeps answering in each customer's own language, whatever it is.

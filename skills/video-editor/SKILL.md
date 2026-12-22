@@ -41,11 +41,21 @@ The "standard" caption is the yellow one, a little below the middle. The "ad" ca
 7. **Format.** Vertical for Reels, TikTok and Shorts, square or 4 by 5 for the feed, horizontal for YouTube. When changing the format, reframe on the subject and reposition the caption, without stretching the picture.
 8. **Check and deliver.** Watch the start, the end and every join. Deliver the video with and without captions. If you could not assemble, deliver the map: order, in and out point of each scene in seconds, speed of each scene, text and time of each caption.
 
+## Text, images and joins
+
+Read [layout, text and seams](references/layout-and-seams.md) before placing any text or image over the video, before joining two different scenes and before delivering an ad. In short:
+
+- **The 4 by 5 window.** A vertical video is also shown cropped in the feed: everything that matters stays between about 15% and 85% of the height, and nothing important below 80%.
+- **Nothing covers a face, a mouth, the product or a screen.** Decide the position take by take.
+- **Text only where it adds.** A banner that repeats the caption goes.
+- **An inserted image enters when the line names it** and stays 2 to 3 seconds. Every scene shows what is being said.
+- **Cuts are placed by the sound,** never by the times of a transcription.
+
 ## Studio techniques
 
 **Cut inside the silence.** Find the spare time without speech at the end of each scene and cut there, leaving 0.2 to 0.4 seconds after the last syllable. At the start of the next scene, cut just before the action. No syllable is cut. If a scene starts by repeating the end of the previous one, keep one of the two.
 
-**Hard cut in the picture, soft join in the sound.** The picture changes at once. The sound fades over a few hundredths of a second so the join does not click. Every scene at the same size, the same frame rate and with the voice at the same volume. If the join leaves dead time, tighten it.
+**Hard cut inside a take, covered join between scenes.** Inside the same take the picture changes at once, in silence. Between two different scenes the join is covered: a close-up of whoever is speaking, an image that matches the line, or a transition with motion blur. The sound fades over a few hundredths of a second so the join does not click. Every scene at the same size, the same frame rate and with the voice at the same volume. If the join leaves dead time, tighten it.
 
 **Speeding up AI speech.** The most common defect of AI video is pace: the person speaks slowly and with pauses nobody makes. 20 to 25% faster (1.2 to 1.25) usually solves it. Start at 1.2 and go up 5 points at a time. Speed up the picture together with the voice, never the sound alone, or the mouth goes out of time. The voice keeps its tone: if it went thin, the speed was applied the wrong way. Trim the dead time at the ends of each scene first, tighten the pauses inside it, then speed up. A scene with no speech, with a fast gesture or with dancing stays at 1.0, because sped up it looks like an old film. Music enters after the speed-up, never together, or its tempo changes. In the assembly map, write the speed of each scene (1.2x) and a reminder to keep the tone of the voice.
 

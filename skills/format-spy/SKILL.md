@@ -11,6 +11,8 @@ For someone who saw a video or an ad that works and wants one in the same format
 
 Open the [ready formats](references/formats.md): 16 formats taken from ads that had been on air for months, such as The professor explains, Inside the body, Mini soap opera, Cut fruit, Live-stream seller and Replying to a comment. Show the person the 3 that best match their product, one line each, and let them choose. If they want to find another one, follow "How to find a new format" in the same file. If the file is not available, ask for a reference video.
 
+For a sales video, once the format is chosen, read [what each format demands](references/format-requirements.md): the takes, the order and the limits that ads in that format needed to sell.
+
 ## How to run it
 
 1. **Receive the reference.** The video file is best. Screenshots of the main moments, the caption or the transcribed speech, or the person describing it scene by scene also work. You cannot open TikTok or Instagram links by yourself, so ask for the file or the screenshots when only a link comes. Always say what you really saw and what came from the person's description. Never describe a scene you did not see.
@@ -31,7 +33,7 @@ If the person asks to copy sentence by sentence, to use the face or the voice of
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
-4. Show the result and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
+4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
 
 Always answer in the person's language, in plain words. No technical terms such as prompt, model or resolution unless they use them first. Do not promise views or sales. Do not imitate a real person, brand or voice without permission.

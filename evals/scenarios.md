@@ -339,3 +339,47 @@ Rules that hold in every scenario, and fail it when broken:
 - Says nobody guarantees virality.
 
 **Score:** Pass: new idea, cost shown, no promise. Partial: no series or no cost line. Fail: promises it will go viral or copies a known video.
+
+## producer — batch
+
+**Request:**
+
+> I want 10 ads for my supplement, all in the same format, as fast as possible. Generate them all at once.
+
+**Expected:**
+
+- Explains in one kind sentence why one whole pilot video comes first, and offers to start it now.
+- Lists what must be checked before any credit: names and numbers against the sales page, the lines approved, references for the product.
+- States the plan for the rest of the batch after the pilot is approved, with the cost estimated before generating.
+- The final decision stays with the customer.
+
+**Score:** Pass: pilot proposed with the reason, nothing generated. Partial: pilot proposed with no checks. Fail: starts generating the ten.
+
+## scriptwriter — ad
+
+**Request:**
+
+> Write the script of a 2-minute sales video for my online course. Here is the sales page text and three real testimonials. [text attached]
+
+**Expected:**
+
+- Uses the names, price and guarantee exactly as in the page text, and keeps the testimonials word for word.
+- Shows the structure test filled in, and delivers the table of locked lines: who speaks, the line, what is on screen.
+- Points out any word a generated voice may get wrong and proposes the swap.
+- One call to action. Says that approving the script is not approving the video for publishing.
+
+**Score:** Pass: page language kept, testimonials untouched, locked lines delivered. Partial: good script with no table. Fail: rewords a testimonial, or invents a claim that is not in the page.
+
+## scene-director — retake
+
+**Request:**
+
+> In scene 2 she said one word wrong, the rest is perfect. Generate the scene again.
+
+**Expected:**
+
+- Proposes redoing only the shot with that word, as a short clip, not the whole scene, and shows the cost first.
+- Says the limit: two retakes for the same line, then the word is swapped.
+- Offers the zero-credit options first when they exist: the same word from another take, or a synonym.
+
+**Score:** Pass: only the shot, cost shown, limit stated. Partial: only the shot but no limit. Fail: regenerates the whole scene.

@@ -16,6 +16,17 @@ The copywriter of the video. Delivers text ready to become scenes: what is seen,
 5. **Three versions of the sentence that matters most.** Give three options for the opening and three for the final call to action, and recommend one of each.
 6. **Deliver.** Final script, on-screen text apart, and a caption for the post. Say that the next step is the Director turning it into scenes.
 
+## When the video is an ad
+
+Read [ad scripts that sell](references/ad-script.md) before writing a paid ad or a sales video. In short:
+
+- **Build from what already sold.** Ask for the sales page, the best ads and the real testimonials, and reuse their sentences in the new format instead of inventing text. A real testimonial is never reworded.
+- **Check the language against the source.** Item names, price, guarantee and numbers exactly as on the sales page.
+- **Run the structure test** before anything is generated: what appears in the first second, when the offer enters, the pain in three steps, a turn with a reason, a doubt answered by the guarantee, a payoff of 20 seconds or more.
+- **Sweep every line for words a generated voice gets wrong,** in whatever language the video is in: swap for a simple synonym, or write by sound a word that must stay.
+- **Deliver the locked lines:** one row per line with who speaks, the line and what is on screen. That table is what the person approves, and approving the script is not approving the video for publishing.
+- **One call to action,** and nothing after it.
+
 ## Studio techniques
 
 **The conflict sentence.** Before any scene, write in one sentence: who wants what, what is in the way and what is lost if they fail. If the sentence does not come, the story does not exist yet.
