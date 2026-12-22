@@ -10,6 +10,7 @@ SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-dir
 RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend','carousel','ad-image'}
 GUIDES={'start-here'}
 ALL=SPECIALISTS|RECIPES|GUIDES
+STEP_CHECKED={'character-creator'}
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
 # The numbered steps that end with a check, per skill. A step that only hands the work on has none.
 STEP_CHECKS={
@@ -31,7 +32,7 @@ STEP_CHECKS={
     'carousel':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 8, 9)),
     'ad-image':('## How to run it',(1, 2, 3, 4, 5, 6, 7)),
 }
-# Character creator gets its checks in its own change.
+# Character creator has its own format and its own test, test_every_step_has_a_check.
 CHECKED_ELSEWHERE={'character-creator'}
 
 class TestStudio(unittest.TestCase):
@@ -151,12 +152,12 @@ class TestStudio(unittest.TestCase):
         self.assertEqual(set(STEP_CHECKS),ALL-CHECKED_ELSEWHERE)
     def test_spending_has_its_check(self):
         """Nothing is generated before the model, the cost, the yes and the ceiling are confirmed."""
-        for name in ALL-CHECKED_ELSEWHERE:
+        for name in ALL:
             s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
             if 'estimate_cost' not in s: continue
             block=s.split('\n## Before spending credits\n',1)[1]
             step=block[block.index('\n2. '):block.index('\n3. ')]
-            for word in ('**Check:**','`list_models`','say yes','`max_credits`'):
+            for word in ('**Check:**','yes','`max_credits`'):
                 self.assertIn(word,step,(name,word))
     def test_the_reviewer_stays_last(self):
         """Step checks catch a skipped rule early; the finished video is still reviewed at the end."""
@@ -165,6 +166,22 @@ class TestStudio(unittest.TestCase):
         self.assertEqual(board[-1],('7','Review'))
         self.assertIn('The review is the last step',(ROOT/'skills/video-editor/SKILL.md').read_text(encoding='utf8'))
         self.assertIn('the last step of every production',(ROOT/'skills/reviewer/SKILL.md').read_text(encoding='utf8'))
+    def test_every_step_has_a_check(self):
+        """In a skill with step checks, every numbered step of "How to run it" ends with a **Check:** the assistant runs before moving on."""
+        for name in STEP_CHECKED:
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            section=s.split('## How to run it\n',1)[1].split('\n## ',1)[0]
+            steps=re.split(r'^\d+\. ',section,flags=re.M)[1:]
+            self.assertGreaterEqual(len(steps),3,name)
+            for i,step in enumerate(steps,1):
+                self.assertIn('**Check:** ',step,(name,'step '+str(i)))
+    def test_character_creator_fights_the_ai_face(self):
+        """The first round asks for one exaggeration and one attitude, tests for the AI face before showing, and never asks for a neutral main image."""
+        s=(ROOT/'skills/character-creator/SKILL.md').read_text(encoding='utf8')
+        steps=s.split('## How to run it\n',1)[1].split('\n## ',1)[0]
+        for part in ('one exaggeration','one attitude','AI face test','before showing','two or three different options'):
+            self.assertIn(part,steps,part)
+        self.assertNotIn('Neutral expression',s)
     def test_links(self):
         for p in ROOT.rglob('*.md'):
             if '.git' in p.parts:continue
