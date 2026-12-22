@@ -17,7 +17,7 @@ BASE = 'https://github.com/' + REPO + '/releases/download/' + TAG + '/'
 SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json'
 # Only reviewed public files enter an archive. Ignore local projects and caches.
 EXTRA = {
-    'format-spy': ['references/formats.md', 'references/format-requirements.md'],
+    'format-spy': ['references/formats.md', 'references/format-requirements.md', 'scripts/compare_pace.py'],
     'producer': ['references/gates.md'],
     'scriptwriter': ['references/ad-script.md'],
     'scene-director': ['references/generation-rules.md'],

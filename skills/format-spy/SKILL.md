@@ -16,11 +16,22 @@ For a sales video, once the format is chosen, read [what each format demands](re
 ## How to run it
 
 1. **Receive the reference.** The video file is best. Screenshots of the main moments, the caption or the transcribed speech, or the person describing it scene by scene also work. You cannot open TikTok or Instagram links by yourself, so ask for the file or the screenshots when only a link comes. Always say what you really saw and what came from the person's description. Never describe a scene you did not see.
-2. **Take the format apart.** Build a short table, scene by scene: seconds, what is seen, type of framing, camera movement, what is said, on-screen text and sound. Then sum up in one sentence why the video holds: the hook of the first 2 seconds, the proof, the turn, the call at the end.
-3. **Separate what is copied from what is not.** Copied: length, number of scenes, order, rhythm of the cuts, type of framing, type of hook and type of call to action. Not copied: the sentences, the face, the voice, the brand, the music, the recognizable setting and the other advertiser's claims.
+2. **Take the format apart.** Build a short table, scene by scene: seconds, what is seen, type of framing, what moves and how fast (subject, camera, things placed on top), what is said, on-screen text and sound. Note the pace in numbers: how many cuts, the shortest and the longest shot. Then sum up in one sentence why the video holds: the hook of the first 2 seconds, the proof, the turn, the call at the end.
+3. **Separate what is copied from what is not.** Copied: length, number of scenes, order, rhythm of the cuts, how much and how fast things move inside each shot, type of framing, type of hook and type of call to action. Not copied: the sentences, the face, the voice, the brand, the music, the recognizable setting and the other advertiser's claims.
 4. **Rewrite it for the person.** Ask for their product or subject, their audience and their offer. Write the new script in the same table, with their lines, their product and a new character. Show reference and new version side by side and ask for the ok.
 5. **Generate scene by scene.** One scene, show it, wait for the ok, and only then the next. Use the real photos of the product as reference. To repeat the character between scenes, save it under an alias when `save_element` is available.
-6. **Deliver.** The videos in order, the cut list with the timings of the reference and the on-screen texts to add in the edit.
+6. **Compare before showing.** Put the new video next to the reference and check that it is as dynamic (see "Keep the energy of the reference"). If it is calmer, fix it first.
+7. **Deliver.** The videos in order, the cut list with the timings of the reference, the on-screen texts to add in the edit, and the comparison with the reference.
+
+## Keep the energy of the reference
+
+A copy that keeps the scenes and loses the movement feels slow, and the person notices at once. Same number of scenes and same length is not the same pace.
+
+- **Measure, do not guess.** When you have the files and a tool that runs commands with ffmpeg, run `python scripts/compare_pace.py reference.mp4` before writing anything. It counts the cuts, the shortest and the longest shot, how much the picture moves inside the shots and where in the picture the movement is. Without it, count the cuts and time the shots by eye, and say that it was by eye.
+- **Write the movement into every request.** Left alone, the generator moves gently. For each shot say what moves, how far and how fast: "crosses the whole frame in one second", "the camera pushes in fast", "turns and points in the first half second". Look hardest at what is placed on top (a sticker, a presenter, a label): note how it comes in at each cut (slides in from the edge, pops, drops) and what it does while it stays (sways, bounces, points). A copy with the right scenes and a still sticker is the most common miss.
+- **Same shot lengths.** A shot the reference holds for a second and a half is not held for four.
+- **Compare before showing.** Run `python scripts/compare_pace.py reference.mp4 new.mp4`. Under 80% of the reference's cuts or movement, or with a part of the picture still where the reference is lively, it is not ready. When the movement is right but slow, the Video editor speeds that scene up, at no cost. When almost nothing moves, redo only that shot with the movement written in. The report lists the calm seconds and the still parts of the picture.
+- **Say the two numbers** to the person with the side by side, and what still differs. The numbers show how much moves, not what moves: watch both.
 
 ## Limits
 

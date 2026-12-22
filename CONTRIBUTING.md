@@ -52,3 +52,4 @@ Do not reopen these without new evidence.
 - The reviewer measures with its program when it can run commands, and always says what was not checked. The thresholds are starting points set on ads that performed; the ear and the eye decide.
 - Output is 1080 pixels on the short side at 60 frames a second, and the standard caption sits at about two thirds of the height.
 - A pause inside a take is sped through, never cut out.
+- Copying a format includes its pace. The ad spy measures cuts and movement against the reference before showing a copy.

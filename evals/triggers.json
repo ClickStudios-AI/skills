@@ -56,6 +56,10 @@
     "skill": "format-spy"
   },
   {
+    "query": "My remake of this ad came out slower than the original. Make it as dynamic as the reference.",
+    "skill": "format-spy"
+  },
+  {
     "query": "The script is approved. Split it into scenes and generate each one for me.",
     "skill": "scene-director"
   },

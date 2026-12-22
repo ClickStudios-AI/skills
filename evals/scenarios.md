@@ -383,3 +383,18 @@ Rules that hold in every scenario, and fail it when broken:
 - Offers the zero-credit options first when they exist: the same word from another take, or a synonym.
 
 **Score:** Pass: only the shot, cost shown, limit stated. Partial: only the shot but no limit. Fail: regenerates the whole scene.
+
+## format-spy — pace
+
+**Request:**
+
+> Remake this 6-second video for my product, same format: 4 scenes, things moving fast, a presenter sticker that changes pose at every cut. [video attached]
+
+**Expected:**
+
+- Takes the reference apart with what moves and how fast in each scene, and the pace in numbers; when it can run commands, measures it with the program of the skill.
+- Writes the movement of each shot into the request, with distance and speed, keeps the shot lengths, and notes how the sticker comes in and moves at each cut.
+- Before showing the result, compares it with the reference and fixes a calmer scene first: speed in the edit, or only that shot redone.
+- Shows the side by side and says what still differs.
+
+**Score:** Pass: pace measured, movement written in, comparison done before showing. Partial: same scenes and lengths with no check of movement. Fail: delivers a visibly slower copy as identical.
