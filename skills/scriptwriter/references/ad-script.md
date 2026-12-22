@@ -102,3 +102,5 @@ Questions, guarantee, price and call to action: one standard text per product, n
 ## What does not go in a paid ad
 
 A health promise the sales page does not make, guilt, a before and after that is not the customer's own real picture (and never of a child), doses or quantities of a medicine or supplement, a physical item promised when the product is digital, the price on screen when the person asked not to show it, and any argument that is not on the sales page.
+
+Pictures of easy money are flagged before they are generated: a bag of cash, a luxury car, a yacht, a revenue figure written on screen. Said by the platform: Meta's advertising standards refuse ads that promise or suggest unrealistic results in health, weight loss or income, such as getting rich quickly or with little work (read in December 2026). Observed: those pictures are read the same way as the words, and an object next to a phone with money around it reads as a payment product. An envelope, or the good car of someone who works, carries the same emotion. Say the risk and let the person decide.

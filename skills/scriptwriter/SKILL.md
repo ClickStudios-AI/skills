@@ -38,6 +38,10 @@ Read [ad scripts that sell](references/ad-script.md) before writing a paid ad or
 
 **Plant and harvest.** Place at the start three to five things that return at the end without anyone pointing at them: an object, a hard sentence, the empty place that later appears full in the same framing. A victory with nothing planted becomes an advert.
 
+**Show the good work.** When the story is about someone who is good at what they do, one whole scene shows the work itself: patient, detailed, with nobody praising it and no triumphant music. Saying the person is good is not the same thing, and without that scene the ending has no weight.
+
+**Nobody is the villain.** Whoever lets the hero down is in a hurry or distracted, never mean: they stand for the viewer. When a request has to be cut short, something from outside does it (a child pulling an arm, a call from the door). A rude character makes the scene irritating when it should be sad.
+
 **Show instead of tell.** The result appears in something concrete. Nobody explains the lesson or gives a speech. If it needs explaining, the scene did not work.
 
 **Lines.** One idea per line, the way that person really talks. Every line changes something: it reveals, confronts, decides or leaves a question. A line that changes nothing goes. Each character speaks in their own way, so you know who it is with your eyes closed. In a fight the emotion climbs in steps and bursts in a single sentence, and then comes silence. At the most moving point the voice drops, each sentence slower and closer. No trailing dots in the middle of a line.

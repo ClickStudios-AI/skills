@@ -38,6 +38,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 
 - **Bump the version in every manifest on every change that customers should receive**, and write the entry in `CHANGELOG.md` under that version (test). Installed copies only update when the version string changes. The version lives in the four `plugin.json` files; the Claude marketplace entry does not repeat it (test).
 - Publishing is a merge to `main`. It needs the owner's explicit approval.
+- **Update the guide in the same change.** `skills/start-here/references/manual.md` has an entry for every skill, says whether each one spends credits and states the current version under "This version", with what is new in plain words (test). A new skill, a renamed one or a change in what a skill asks for or hands back is written there too.
 - A tag `vX.Y.Z` builds the downloadable archives.
 
 ## Decisions already made
@@ -47,6 +48,7 @@ Do not reopen these without new evidence.
 - The package is a video team: specialists by role, plus recipes by kind of video. No copywriter or general marketing skills.
 - The package holds the video team only. No other product is named or bundled here.
 - No skill per ad format. Formats live in the ad spy's library.
+- One guide, Start here. It explains the pack and never generates. Its first answer is short; the full manual is given when asked.
 - Posting time gets one honest paragraph, not a table of magic hours.
 - The video editor assembles with the program when it can run commands, and falls back to an assembly map when it cannot.
 - The reviewer measures with its program when it can run commands, and always says what was not checked. The thresholds are starting points set on ads that performed; the ear and the eye decide.

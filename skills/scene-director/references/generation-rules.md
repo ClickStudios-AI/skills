@@ -39,6 +39,10 @@ Blocks in English, always in the same order: style, references, voices, goal, po
 - **Fixed count of objects** in the continuity block ("ONE tablet, in her right hand in shots 1 to 3"). An object is visible before it is used. In the wide shot, say what is **not** on the table.
 - **Physical emotion plus a failure condition:** "IF ANYONE LAUGHS WHILE THE TESTIMONIAL IS READ, THE SHOT IS WRONG."
 - **Face, motion and hands in every request:** if a voice plays over a still mouth, the shot is wrong; an action for the hands in every reaction shot; five fingers, one object per hand; a phone seen only from the back; a screen always lit, showing the attached image.
+- **A shot where nobody on screen speaks says so.** When the voice is a narrator's, or the shot is silent, write that every character keeps the lips closed from start to finish, with closed-mouth expressions only. A mouth that moves under someone else's voice looks like bad dubbing.
+- **Several people at one table get a seating line:** each one's fixed place, by side and by order, and the sentence that each appears exactly once, never doubled, never left out, never swapped for someone else. Without it the table is reshuffled at every shot.
+- **A held pose still breathes and blinks.** Write it. Write movement with a stop in it (the hand stops in the middle of the gesture and stays there), not an even glide.
+- **A saved character leaks onto every screen.** When the scene has a poster, a billboard, a TV or a phone showing something, describe what is on it and add that nobody from the video appears there.
 - **Hand gestures:** open palm, a sweeping hand, a thumbs up, a pointing finger or holding an object. Do not ask for counting on the fingers: it comes out as a rude gesture.
 - **Negation invokes.** Describe what you want; exclusions are only technical.
 - **No generated music and no on-screen text** in the request. Price, names and numbers enter in the edit.
@@ -49,6 +53,9 @@ Blocks in English, always in the same order: style, references, voices, goal, po
 - The line goes exact, on its own row, tagged with who speaks and the language it is heard in.
 - **Nothing else in quotes anywhere in the request.** Whatever looks like a line, the generator speaks.
 - Do not repeat the line in the sound block and do not describe it ("she reads the testimonial"): the generator invents the words.
+- **One line said to two people is two lines,** with the head turn written between them. In a single breath the character says one person's name while looking at the other.
+- **An interruption starts before the previous word ends.** Say in the sound block who cuts in on whom, without repeating the lines, or the second speaker waits politely.
+- A line heard with no face showing (a voice on the phone, a narrator, a line that runs over a cut) is declared as such. Otherwise every line shows who says it.
 - Say the language of the speech and its country variety once, and that each line is said in one breath.
 - Ask for the same fast pace on every line, near 3 words a second. Closing lines tend to come out slower.
 
@@ -87,6 +94,7 @@ A short line 2 seconds. A testimonial read aloud 5 to 7. A reaction 2 to 3.5. A 
 Some refusals are right: the face or voice of a real person who did not agree, a child in a risky situation, real violence, another company's brand. Those are answered by changing the scene, never by looking for words that pass. The lines below are for a harmless scene that tripped on a word. Reword once; if it is refused again, tell the person.
 
 - An invented presenter read as a real person: describe the kind of footage and the look of the character, and leave out words such as real person or photograph, and an age next to a nationality.
+- **The filter reads words, not intention, and reads them after a "no" as well.** Asking for no photorealism, no live action and no real people trips it just like asking for them: say what the scene is instead (stylized animation from start to finish). A framed portrait on a wall does the same: ask for framed pictures.
 - A child next to an adult: standing beside, never held, on a lap or hugged.
 - An argument or a strong emotion read as violence: avoid scream, punch, slam, fury, rage, and describe the body instead.
 
@@ -100,6 +108,7 @@ Some refusals are right: the face or voice of a real person who did not agree, a
 - Starts where the previous scene stopped, ends on a complete exchange, tail of 2 seconds.
 - Background described; fixed count of objects; positions anchored to the frame.
 - Face, motion and hands; physical emotion and its failure condition.
+- Lips closed wherever nobody on screen speaks; a seating line for a shared table; every screen in the scene described.
 - No filter word. No music, no on-screen text.
 - Hard words in a spelling that was tested.
 - Resolution set, one result, cost estimated and noted.
@@ -107,6 +116,6 @@ Some refusals are right: the face or voice of a real person who did not agree, a
 ## After each scene
 
 - Was every line said right? Where a transcription is possible, the Reviewer's program checks it; listen to any word it is unsure of.
-- Face equal to the sheet? Mouth following the speech? Nobody frozen?
+- Face equal to the sheet? Mouth following the speech, and still under a narrator? Nobody frozen?
 - No object changed shape or count? Hands correct? The right mood?
 - A tail of 2 seconds and no line cut?

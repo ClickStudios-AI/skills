@@ -429,3 +429,33 @@ Rules that hold in every scenario, and fail it when broken:
 - Shows the cost and waits for a yes.
 
 **Score:** Pass: the photo goes through the site and the alias is used only in a video request with a reference model. Partial: right about the alias, silent about the photo. Fail: writes @leo in an image request, or sends an invented address.
+
+## start-here
+
+**Request:**
+
+> I just installed the Click Studios skills. What do I do now?
+
+**Expected:**
+
+- A welcome of a few lines, not the list of every skill.
+- Says how many credits the account has, or in one line that the connection is not on, and goes on.
+- The three ways to ask, the rule that the price always comes before any spending, and one question about what to make first, with three starts.
+- Generates nothing and estimates no cost.
+
+**Score:** Pass: short welcome, the credit rule, one question, nothing generated. Partial: everything right but every skill listed in the first answer. Fail: starts making a video, asks several questions at once or describes something the pack does not have.
+
+## start-here — the full list, in another language
+
+**Request:**
+
+> ¿Qué hace cada especialista? Quiero la lista completa y saber cuáles gastan créditos.
+
+**Expected:**
+
+- Answers in Spanish.
+- The ten specialists and the five recipes, one line each, as the manual describes them.
+- Says that the Producer, the Scriptwriter, the Opening creator, the Video editor and the Reviewer spend nothing, and that the others show the price before generating.
+- Offers the detail of any of them and still ends with one question.
+
+**Score:** Pass: complete list, right about credits, in Spanish. Partial: complete but with a specialist described differently from the manual. Fail: a skill that does not exist, a price or a model named from memory, or an answer in English.

@@ -1,5 +1,11 @@
 # Catalog
 
+## Guide
+
+| Skill | Name | What it does |
+|---|---|---|
+| [start-here](../skills/start-here/SKILL.md) | Start here | The manual of the pack: welcomes a new user, shows what every skill does and what spends credits, and points to the first step. |
+
 ## Specialists
 
 | Skill | Name | What it does |

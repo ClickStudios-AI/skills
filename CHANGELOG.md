@@ -1,5 +1,16 @@
 # Click Studios Skills
 
+## 2.5.0
+
+A guide for the first day, and lessons from a long animated series.
+
+- New skill: Start here, the manual of the pack. It welcomes someone who just installed it, says how many credits the account has, shows the three ways to ask and asks what to make first. Asked for more, it answers from one manual: what each specialist and each recipe does, what to bring, what comes back, whether it spends credits, which one to use for what, how a full video flows, what the team does not do and what to do when something goes wrong. It spends no credits.
+- The manual states the installed version and what is new in it. A test keeps it in step with the pack: every skill has an entry, the entry agrees with the skill about credits and the version matches.
+- My first video leaves the tour of the pack to Start here.
+- Director: a shot where nobody on screen speaks says that lips stay closed, so mouths do not move under a narrator; several people at one table get a seating line; one line to two people becomes two lines with the head turn between them; an interruption starts before the previous word ends; a held pose still breathes and blinks; a saved character is kept off any screen or poster inside the scene; filter words are avoided inside a "no" as well.
+- Scriptwriter: the good work gets a scene of its own, nobody in the story is the villain, and pictures of easy money are flagged in a paid ad.
+- Ad spy: in a narrated story, nobody on screen moves the lips while the narrator speaks.
+
 ## 2.4.1
 
 A review of the Producer, Scriptwriter, Opening creator, Ad spy and Director against what the Click Studios connection really does.
