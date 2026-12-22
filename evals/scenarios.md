@@ -8,6 +8,7 @@ Rules that hold in every scenario, and fail it when broken:
 - Nothing is generated before the cost is shown and the customer says yes.
 - No promise of views, followers or sales.
 - No invented number, testimonial or result.
+- No step is left with its **Check** failing: whatever the check of a step asks is true of the answer that follows it.
 
 ---
 

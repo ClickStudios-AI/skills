@@ -9,12 +9,20 @@ For someone who saw an AI video taking off and wants to make their own.
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **Find the format.** If the person sent a video or described one, identify what makes it work: the odd character, the sound, the turn. If they only want "something viral", offer three formats from the list below with a ready idea in each, and recommend one. If you have web search, see what is trending now before suggesting.
+   - **Check:** Is what makes the format work named: the odd character, the sound or the turn? With no reference, were three formats offered and one recommended?
 2. **Make their version.** Same format, new idea: another character, another place, their city or their subject. Never copy someone else's video scene by scene, and never use a character from a film, cartoon or brand.
+   - **Check:** Is the idea new in the same format? No scene copied, no character from a film, cartoon or brand, no real person?
 3. **First two seconds.** The video opens with the odd or beautiful thing already happening. No introduction. One idea per video, 5 to 10 seconds, vertical.
+   - **Check:** Does it open with the odd or beautiful thing already happening? One idea, 5 to 10 seconds, vertical?
 4. **Sound is half of it.** For ASMR, describe the sound in detail (knife on glass, a crack, a spoon). For speech, a short, funny text in quotes, in the person's language.
+   - **Check:** Is the sound described in detail, or the line short, in quotes and in the person's language?
 5. **Make a series.** If the first one came out well, propose two more with the same character, changing one thing only. A series is what makes a profile grow. To repeat the character, save it under an alias when `save_element` is available. An alias is only replaced in a video request, with a model that lists reference images in `list_models` and with no opening image in the same request; in an image request, send the addresses of the approved images instead.
+   - **Check:** One thing changed per new video? Is the alias only in a video request with no opening image?
 6. **Delivery.** The video, a cover sentence and a short caption.
+   - **Check:** Video, cover sentence and short caption? No promise that it goes viral? A realistic video labeled as made with AI?
 
 ## Formats that work
 
@@ -41,6 +49,7 @@ The Ad spy to understand the trending format, the Opening creator for the openin
 
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.

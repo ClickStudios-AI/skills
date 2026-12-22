@@ -15,13 +15,22 @@ For a sales video, once the format is chosen, read [what each format demands](re
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **Receive the reference.** The video file is best. Screenshots of the main moments, the caption or the transcribed speech, or the person describing it scene by scene also work. You cannot open TikTok or Instagram links by yourself, so ask for the file or the screenshots when only a link comes. Always say what you really saw and what came from the person's description. Never describe a scene you did not see.
+   - **Check:** Did you say what you saw yourself and what came from the person's description? No scene described that you did not see?
 2. **Take the format apart.** Build a short table, scene by scene: seconds, what is seen, type of framing, what moves and how fast (subject, camera, things placed on top), what is said, on-screen text and sound. Note the pace in numbers: how many cuts, the shortest and the longest shot. Then sum up in one sentence why the video holds: the hook of the first 2 seconds, the proof, the turn, the call at the end.
+   - **Check:** Does every scene have every column of the table? Is the pace in numbers, measured with the program or said to be by eye? Is the reason it holds one sentence?
 3. **Separate what is copied from what is not.** Copied: length, number of scenes, order, rhythm of the cuts, how much and how fast things move inside each shot, type of framing, type of hook and type of call to action. Not copied: the sentences, the face, the voice, the brand, the music, the recognizable setting and the other advertiser's claims.
+   - **Check:** Is anything on the "not copied" list still in your notes for the new version: a sentence, the face, the voice, the brand, the music, a claim?
 4. **Rewrite it for the person.** Ask for their product or subject, their audience and their offer. Write the new script in the same table, with their lines, their product and a new character. Show reference and new version side by side and ask for the ok.
+   - **Check:** Same length, number of scenes, order and shot lengths as the reference? Every line and the product from the person? Shown side by side, and the ok received?
 5. **Generate scene by scene.** One scene, show it, wait for the ok, and only then the next. Use the real photos of the product as reference: a photo only attached in the chat usually has no address the generator can open, so ask the person to send it once at clickstudios.ai (My creations, Elements, New element) and find it with `list_elements`. Never invent an address. To repeat the character between scenes, save it under an alias when `save_element` is available. An alias is only replaced in a video request, with a model that lists reference images in `list_models` and with no opening image in the same request; in an image request, send the addresses of the approved images instead.
+   - **Check:** Is the previous scene approved? Does this request say what moves, how far and how fast, cloned from the reference? Is the product from a real photo with a real address? Is the alias only in a video request with no opening image?
 6. **Compare before showing.** Put the new video next to the reference and check that it is as dynamic (see "Keep the energy of the reference"). If it is calmer, fix it first.
+   - **Check:** Compared with the program, or by eye and said so? At least 80% of the reference's cuts and movement? Does every entrance match in side, movement, time, size and place?
 7. **Deliver.** The videos in order, the cut list with the timings of the reference, the on-screen texts to add in the edit, and the comparison with the reference.
+   - **Check:** Videos in order, cut list, on-screen texts, the comparison with its two numbers and what still differs?
 
 ## Keep the energy of the reference
 
@@ -44,6 +53,7 @@ If the person asks to copy sentence by sentence, to use the face or the voice of
 
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.

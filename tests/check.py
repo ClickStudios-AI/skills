@@ -11,6 +11,26 @@ RECIPES={'first-video','business-video','product-talk','animated-story','viral-t
 GUIDES={'start-here'}
 ALL=SPECIALISTS|RECIPES|GUIDES
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
+# The numbered steps that end with a check, per skill. A step that only hands the work on has none.
+STEP_CHECKS={
+    'producer':('## How to run it',(1, 2, 3, 4, 6)),
+    'scriptwriter':('## How to run it',(1, 2, 3, 4, 5, 6, 7)),
+    'hook-specialist':('## How to run it',(1, 2, 3, 4, 5, 7)),
+    'format-spy':('## How to run it',(1, 2, 3, 4, 5, 6, 7)),
+    'scene-director':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 9)),
+    'set-designer':('## How to run it',(1, 2, 3, 4, 5, 6, 8)),
+    'translator':('## How to run it',(1, 2, 3, 4, 5, 6, 7)),
+    'video-editor':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 8, 9)),
+    'reviewer':('## How to run it',(1, 2, 3, 4, 5, 6, 7)),
+    'first-video':('## How to run it',(1, 2, 3, 4, 5)),
+    'business-video':('## How to run it',(1, 2, 3, 4, 5, 6)),
+    'product-talk':('## How to run it',(1, 2, 3, 4, 5)),
+    'animated-story':('## The five stages',(1, 2, 3, 4, 5)),
+    'viral-trend':('## How to run it',(1, 2, 3, 4, 5, 6)),
+    'start-here':('## The first answer',(5,)),
+}
+# Character creator gets its checks in its own change.
+CHECKED_ELSEWHERE={'character-creator'}
 
 class TestStudio(unittest.TestCase):
     def test_manifests(self):
@@ -105,6 +125,44 @@ class TestStudio(unittest.TestCase):
             self.assertIn('| '+name+' |',manual,name+' is missing from "Which one for what"')
         self.assertIn('\nVersion '+read('plugin.json')['version']+'.\n',manual,
             'Update "This version" in skills/start-here/references/manual.md')
+    def test_every_step_has_its_check(self):
+        """A rule written in a step only counts when the step ends with a check that the assistant runs before moving on."""
+        gate='A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.'
+        last=' It does not replace the Reviewer, who still reviews the finished video last.'
+        for name,(heading,steps) in STEP_CHECKS.items():
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            self.assertEqual(s.count(gate),1,name)
+            self.assertEqual(last in s,name not in {'reviewer','start-here'},name)
+            section=s.split('\n'+heading+'\n',1)[1].split('\n## ',1)[0]
+            self.assertLess(section.index(gate),section.index('\n1. '),name)
+            blocks=dict((int(n),b) for n,b in re.findall(r'^(\d+)\. (.*?)(?=^\d+\. |\n\n|\Z)',section,re.M|re.S))
+            self.assertEqual({n for n,b in blocks.items() if '**Check:**' in b},set(steps),name)
+            for n,b in blocks.items():
+                checks=re.findall(r'^   - \*\*Check:\*\* (.+)$',b,re.M)
+                self.assertEqual(len(checks),b.count('**Check:**'),(name,n))
+                if not checks: continue
+                self.assertEqual(len(checks),1,(name,n))
+                self.assertTrue(b.rstrip().endswith(checks[0]),(name,n,'the check closes the step'))
+                self.assertTrue(checks[0].endswith('?'),(name,n))
+                self.assertLessEqual(checks[0].count('?'),7,(name,n))
+                self.assertLessEqual(len(checks[0]),460,(name,n,'a check is short'))
+        self.assertEqual(set(STEP_CHECKS),ALL-CHECKED_ELSEWHERE)
+    def test_spending_has_its_check(self):
+        """Nothing is generated before the model, the cost, the yes and the ceiling are confirmed."""
+        for name in ALL-CHECKED_ELSEWHERE:
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            if 'estimate_cost' not in s: continue
+            block=s.split('\n## Before spending credits\n',1)[1]
+            step=block[block.index('\n2. '):block.index('\n3. ')]
+            for word in ('**Check:**','`list_models`','say yes','`max_credits`'):
+                self.assertIn(word,step,(name,word))
+    def test_the_reviewer_stays_last(self):
+        """Step checks catch a skipped rule early; the finished video is still reviewed at the end."""
+        producer=(ROOT/'skills/producer/SKILL.md').read_text(encoding='utf8')
+        board=re.findall(r'^   - (\d) (\w+)',producer,re.M)
+        self.assertEqual(board[-1],('7','Review'))
+        self.assertIn('The review is the last step',(ROOT/'skills/video-editor/SKILL.md').read_text(encoding='utf8'))
+        self.assertIn('the last step of every production',(ROOT/'skills/reviewer/SKILL.md').read_text(encoding='utf8'))
     def test_links(self):
         for p in ROOT.rglob('*.md'):
             if '.git' in p.parts:continue

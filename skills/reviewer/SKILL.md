@@ -9,13 +9,22 @@ The critical eye before posting, and the last step of every production: after th
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.
+
 1. **Say what you can see.** If you received the file and can open the frames, review the frames. If you received only screenshots, the verdict is valid only for the screenshots. You judge sound only if you can hear it or measure it. Never describe what you did not see.
+   - **Check:** Did you say what you could open: frames, screenshots, sound?
 2. **Measure when you can.** If you have a tool that runs commands on files and ffmpeg is available, run this skill's program first (see "Measure with the program"). It finds what the eye misses and tells you where to look.
+   - **Check:** Was the program run where it can run? Is its not_checked list kept to tell the person?
 3. **Go through the list, in this order.** Face and hair the same from start to finish. Clothes and accessories. Hands and fingers. Mouth following the speech. Objects that vanish, change hand or change colour. Label, logo and product the same as the real one. On-screen text and captions with no spelling error. Joins between scenes. Speech pace, neither dragging nor rushed. The first two seconds hold. The end has a clear call to action.
+   - **Check:** Was every item on the list looked at, in order, none skipped because the video looks fine? Was every join and every cut strip opened?
 4. **Classify each finding.** Serious, which blocks posting. Medium, worth fixing. Small, which almost nobody notices. With the exact second, and the frame when it matters. Check that it is real before going on (four tests in [send it back](references/send-back.md)).
+   - **Check:** Does each finding have its severity, its exact second and its frame? Did it pass the four tests, so it is real and not taste?
 5. **Write a work order for each finding and send it back.** You do not fix the video yourself. Each order goes to the specialist who owns that fix (the Video editor for cuts, pauses, speed, text and volume; the Director for a shot to regenerate; the Character creator or Set creator when a face or place drifts; the Scriptwriter, Opening creator or Translator for words), with the smallest change that solves it fully. Cutting half a second, changing the caption or hiding it with a cut solves a lot without generating again. Only send a shot to be regenerated when there is no other way, and say which part of the request to change. Table, format and the [work order](assets/work-order.md) sheet are in [send it back](references/send-back.md).
+   - **Check:** One order per finding, addressed to its owner, with the smallest fix and the free fix first? Did you fix nothing yourself?
 6. **Check the new version.** Run the program again with `--before` and the previous file: every stretch of picture that changed must match an order and nothing else may have moved. The sound is not compared, so listen to each fixed place or compare the loudness and the pauses of the two reports. Look at each fixed place and 1 second around it. Close the order or reopen it. Three rounds at most, then the person decides, with the pictures.
+   - **Check:** Does every stretch that changed match an order? Was each fix seen and heard with 1 second around it? Is this at most the third round?
 7. **Give the verdict in one line.** Ready to post, ready to post with the small fixes, or sent back with N work orders. Never hand over a video with a serious or medium order still open.
+   - **Check:** Is no serious or medium order open? Is the verdict one line? Was the person told what was not checked?
 
 ## Measure with the program
 

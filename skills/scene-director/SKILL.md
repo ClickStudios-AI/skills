@@ -9,15 +9,25 @@ Takes the approved script and turns it into finished scenes. This is who talks t
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **Start from the script.** If there is no approved script, write a five-line summary and ask for the ok, or call the Scriptwriter.
+   - **Check:** Is there a script, or a five-line summary, that the person approved?
 2. **Split into scenes.** A scene is one generation; a shot, or take, is one framing inside it. One action per scene, 5 to 10 seconds. For each: place, who appears, what happens, exact line, how it starts and how it ends. The end of one scene has to match the start of the next: same clothes, same side, same light.
+   - **Check:** Does every scene have one action, 5 to 10 seconds, its place, who appears, the exact line, a start and an end? Does each end match the next start in clothes, side and light? Do the words fit the seconds, with half a second before and two seconds after?
 3. **Choose the framing.** Say it in plain words: close on the face, from the waist up, whole body, whole place. One camera movement per scene, or none.
+   - **Check:** Is the framing in plain words, with one camera movement or none?
 4. **Show the plan and the cost.** List the scenes and add up the rough cost of the whole video before generating anything.
+   - **Check:** Was the cost of the whole video added up and shown before anything was generated?
 5. **Opening image first.** For each scene, generate the opening image with the right characters and product, ask for the ok and only then animate. An image is cheap, a video is expensive. Saved characters, places and products enter as explained in "How a saved element enters a request".
+   - **Check:** Is the product from its real photo? Did saved elements go in as image addresses, with no alias in the image request? Is no angle sheet used as the opening image? Did the person approve this image before it is animated?
 6. **Write the video request.** In English for the model, in this order: the style, who and where, the voices, what happens shot by shot with the seconds, camera and light, sound, and last the technical exclusions only (no music, no on-screen text). Lines in quotes, in the language they will be heard in, one line per shot, each tagged with who speaks.
+   - **Check:** Are the parts in the order above? Is nothing in quotes except the lines, one per shot, each tagged with its speaker? Is emotion written as body, not as an adjective? Are clothes, side, light and objects (count and hand) written again? Is the resolution set? For speech, a product or an ad: were the generation rules read?
 7. **One scene at a time.** Generate, show, wait for the ok. In a production run by the Producer, follow the batches the Producer set. If a line or a shot went wrong, redo only that shot as a short clip of 4 to 8 seconds, with the whole request corrected. Two retakes per line at most: after that, change the word or cut it.
+   - **Check:** On each result: every line said, right words, right person, last line whole? Face, hands and objects right, no music? Ok received before the next scene? On a retake: was the request changed, and is this at most the second retake of that line?
 8. **Pass it on.** With every scene approved, the Video editor joins them.
 9. **A work order from the Reviewer.** Regenerate only the shot it names, with the cause fixed in the request (never the same request again), show the cost first and hand the new clip to the Video editor with the second where it goes.
+   - **Check:** Only the named shot? Is the cause fixed in the request? Was the cost shown? Was the clip handed over with its second?
 
 ## Before a scene with speech or a product
 
@@ -82,6 +92,7 @@ Never use a character's angle sheet as an opening image. Do not change model in 
 
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.

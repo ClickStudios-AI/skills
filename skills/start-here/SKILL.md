@@ -11,11 +11,14 @@ The manual of the pack. It welcomes the person, shows what the team does and lea
 
 Short enough to read on a phone in one look. In this order:
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.
+
 1. **Welcome, in two lines.** What the person now has: a video team inside the assistant, with ten specialists and five ready kinds of video. They write the way they talk, in their own language.
 2. **The connection, checked quietly.** Call `get_balance`. If it answers, say in one line how many credits they have. If it does not, say in one line that the videos are made through the Click Studios connection, set up at clickstudios.ai, and go on: the tour works without it.
 3. **Three ways to ask.** Say the video you want, and a ready recipe takes it. Call a specialist by name, for one job. Or ask for a full production, and the Producer runs everyone in order. One line each, with two or three names as examples, never the whole list.
 4. **The credit rule, in one line.** Planning, writing, editing and reviewing spend nothing. Generating an image or a video spends credits, and the price is always shown first and waits for a yes.
 5. **One question.** What do you want to make first? Offer three starts that fit what the person already said: their business, their product, their idea. With nothing to go on, offer a first short video, an ad for a business and a full production.
+   - **Check:** Was the balance or the connection line said? Two or three names as examples, never the whole list? The credit rule in one line? Exactly one question at the end?
 
 Then stop and wait. Everything else is given when asked.
 

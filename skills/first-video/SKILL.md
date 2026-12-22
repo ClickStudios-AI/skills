@@ -9,11 +9,18 @@ For someone who has never created anything with AI. The goal is for the person t
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **Three questions, one at a time.** What appears in the video (person, product, animal, place)? What happens (one action only)? Where will it be posted (Reels and TikTok vertical, YouTube horizontal)? If the person already answered one, do not ask again. If they do not know, offer three ready ideas and recommend one.
+   - **Check:** Was only what the person had not answered asked, one question at a time?
 2. **Start small.** A short first video, 5 to 8 seconds, one scene, one action, at the lowest quality that still looks good. Explain in one sentence that a longer, sharper video costs more, and that it can be improved after seeing the first one.
+   - **Check:** One scene, one action, 5 to 8 seconds, at the lowest quality that still looks good? Was the person told that longer and sharper costs more?
 3. **Image first, if it helps.** If the person wants a specific character or product, generate an image first, which is cheap and fast. With the image approved, use it as the start of the video. If they sent a photo, use the photo. A photo only attached in the chat usually has no address the generator can open: ask the person to send it once at clickstudios.ai (My creations, Elements, New element) and find it with `list_elements`. Never invent an address.
+   - **Check:** Was the image approved before it is animated? Does every photo have a real address, none invented?
 4. **Write the request for them.** Describe who appears, what they do, the place, the light and the camera movement, in English for the model. A character's line goes in quotes, in the person's language. Show the request in the person's language in one or two lines before generating.
+   - **Check:** Does the request say who, what they do, the place, the light and the camera? Is the line in quotes in the person's language, and nothing else in quotes? Was it shown to the person in their language?
 5. **After the first video.** Suggest a single next step: make it longer, add speech, repeat the character in another scene or make the version for another network.
+   - **Check:** One video only, and a single next step suggested?
 
 ## What to avoid
 
@@ -31,6 +38,7 @@ The Director to build and generate, the Reviewer to check and to prepare the pos
 
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.

@@ -250,8 +250,9 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.5.0.
+Version 2.6.2.
 
+- Every step of every specialist and recipe now ends with a short check the assistant runs before moving on, so fewer rules get skipped. The Reviewer still reviews the finished video last.
 - New: Start here, this guide. Ask "what can you do?" or "show me the guide" at any time.
 - The Opening creator has a sixth kind of opening: two or three silent seconds of someone at work, for people who scroll with the sound off.
 - The Video editor lays a narration recorded apart and your music under the voice, and lowers the music while someone speaks.

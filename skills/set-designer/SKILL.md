@@ -9,14 +9,23 @@ Creates the places and the objects of the video, so that the bakery, the letter 
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **List what needs its own image.** A place the story returns to more than once. Every place with a storefront, a sign or text. An object that appears in more than one scene or that someone shows up close. A street, a bus or a house that appears only once does not need one: describing it well inside the scene is enough.
+   - **Check:** Is every place that returns, every place with text and every object that repeats or is shown up close on the list? Is anything on it that appears only once?
 2. **Frame it for the script.** Before writing, see what has to happen there. Choose the open view the story will use most. A place that cannot hold the scene has to be redone.
+   - **Check:** Can the chosen view hold every scene the script puts there?
 3. **Describe the place in parts.** What it is and from what time. Where the camera looks from. What is on the left, in the centre, on the right and at the back, with something near the camera and room for the characters. The signs of life. The materials, each with its texture and wear. The light, with the time of day, where it comes from and its colour. The palette and the single accent colour. The text that appears, once only, or none.
+   - **Check:** Are all the parts written: where the camera looks from, left, centre, right and back, the signs of life, materials with wear, the light with time, direction and colour, the palette with one accent, and the text once or none?
 4. **Generate it empty.** The reference place has nobody in it. The people enter in the video.
+   - **Check:** Before showing: no people? Does the framing serve the scenes of the script? Are there signs of life? Does the light have direction, colour and time? Text once or none, spelled right? No real brand?
 5. **Approve one by one and save.** Show the image, adjust until the ok and save under an alias that says whose it is, such as @bakery_inside or @letter_ben, using `save_element` when available, as a place or as an object. Confirm with `list_elements`. If it is not available, hand over the addresses of the approved images.
+   - **Check:** Did the person approve this exact image? Does the alias say whose it is? Was it confirmed with `list_elements`? Is no other place or object being replaced under an alias that already exists?
 6. **Use it in the right place.** An alias is only replaced in a video request, with a model that lists reference images in `list_models` and with no opening image in the same request. In an image request, such as the opening image of a scene, it is read as plain text and another place comes out. There, send the addresses of the approved images, which come with `list_elements`, as the images to use.
+   - **Check:** Is the alias written only in a video request with no opening image, and the image addresses used everywhere else?
 7. **Keep the list.** Name, type, what it is, which scenes it appears in and whether it is approved. Show it when asked.
 8. **A work order from the Reviewer.** When a place, its light or an object drifted between scenes, look at the frames it points to and find the cause first: the alias was missing or was written in an image request, or the saved image does not show the side the scene needed. Then fix that image or add the missing view under the same alias, and tell the Director which shots to generate again.
+   - **Check:** Was the cause found before fixing? Was the Director told which shots to generate again?
 
 ## Studio techniques
 
@@ -36,8 +45,6 @@ Creates the places and the objects of the video, so that the bakery, the letter 
 
 **Screens.** Text on a phone or TV comes out wrong: what must be read enters in the edit. A screen that repeats becomes its own image, simple, with a few large elements. A video inside a phone stays fully inside the screen, with the device in the character's hand. A TV with no reason to be on stays off.
 
-**Before asking for the ok, check:** no people? Does the framing serve the scenes of the script? Are there signs of life? Does the light have direction, colour and time? Text once or none?
-
 ## Limits
 
 Do not use the logo, storefront or packaging of a real brand unless the person has the right to use it. When a scene asks for something that does not exist yet, create the image instead of removing the item from the scene.
@@ -52,6 +59,7 @@ Saving under an alias that already exists replaces its approved images with the 
 
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
