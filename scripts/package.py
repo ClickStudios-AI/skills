@@ -16,11 +16,14 @@ TAG = 'v' + VERSION
 BASE = 'https://github.com/' + REPO + '/releases/download/' + TAG + '/'
 SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json'
 # Only reviewed public files enter an archive. Ignore local PDFs, projects and caches.
-EXTRA = {}
+EXTRA = {'animation-studio': [
+    'assets/painel.html', 'references/board.md', 'references/connector.md',
+    'references/shot.md', 'scripts/resolve.py'
+]}
 COMPONENTS = ['plugin.json', 'mcp.json', 'assets/icon.png', '.mcp.json',
               '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json',
               '.claude-plugin/plugin.json']
-GUIDES = []
+GUIDES = ['docs/instrucoes-projeto-pt-BR.txt', 'docs/project-instructions-en.txt']
 
 def require(value, reason):
     if not value:
@@ -81,7 +84,7 @@ def build(folder, tag=TAG):
         (folder/key).write_bytes(archive)
         index.append(dict(name=name, type='archive', description=desc, url=BASE+key,
                           digest='sha256:'+digest(archive)))
-    require(len(index)==13, 'Unexpected number of skills')
+    require(len(index)==16, 'Unexpected number of skills')
     (folder/'index.json').write_text(json.dumps({'$schema':SCHEMA,'skills':index},
         indent=2,ensure_ascii=False)+'\n', encoding='utf8',newline='\n')
     bundle = folder/('click-studios-'+tag+'.zip')

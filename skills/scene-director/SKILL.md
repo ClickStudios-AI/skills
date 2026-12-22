@@ -18,6 +18,36 @@ Pega o roteiro aprovado e transforma em cenas prontas. É quem conversa com os m
 7. **Uma cena por vez.** Gera, mostra, espera o ok. Se errou, refaz só aquela cena com o pedido inteiro corrigido.
 8. **Passar adiante.** Com todas as cenas aprovadas, o Editor de vídeo junta.
 
+## Técnicas do estúdio
+
+**Como o gerador lê.** Ele lê o corpo, não a intenção: descreva sobrancelha, olho, boca, ombro e mão da emoção certa em vez de escrever "feliz" ou "com raiva". O que você não descreve, ele inventa, inclusive o fundo, então descreva também o que está vazio. Proibir uma coisa pelo nome costuma fazê-la aparecer: descreva o que você quer no lugar. E cada geração começa do zero, sem ter visto a cena anterior: roupa, lado, luz e objeto precisam estar escritos de novo.
+
+**Uma fala por tomada, com o rosto de quem fala aparecendo.** Duas falas na mesma tomada erram a boca. A fala vai exata, na língua em que será ouvida, em uma linha só dela, com o nome de quem fala. Nunca descreva a fala ("ele agradece"), porque o gerador inventa as palavras.
+
+**Sobra de silêncio.** Toda cena começa com meio segundo de ação antes da primeira palavra e termina com um a dois segundos sem fala, com o rosto ainda vivo. É nessa sobra que o Editor corta sem perder sílaba. Nenhuma cena termina em cima de uma fala, e nenhuma cena termina no meio de uma troca: pergunta e resposta ficam juntas.
+
+**Tempo.** Fala de 2 a 3 palavras por segundo. Tomada de ação de 2 a 2,5 segundos, de emoção até 3,5. Some tudo antes de gerar. Se passar do limite, corte um momento inteiro em vez de apertar todas as tomadas.
+
+**Ninguém parado.** Cada fala tem um gesto. O rosto muda a cada fala, um instante depois da palavra. Quem escuta também atua. Depois de uma fala importante, mostre de perto quem ouviu. Antes de escrever a tomada, diga a emoção dela em uma palavra. Se não sai, a tomada não tem intenção.
+
+**Emoção no corpo.** Alegria: olho brilhando, peito aberto, braços soltos. Tristeza: sobrancelha subindo no meio, olho cheio, ombro caído. Raiva: sobrancelha baixa, queixo travado, tronco para frente, braço cortando o ar. Medo: olho arregalado, corpo recuando, mãos no peito. Desconfiança: um olho meio fechado, uma sobrancelha erguida, braços cruzados. Vergonha: olhar desviado, corpo encolhido.
+
+**Voz é entonação.** Em vez de "voz grave e calma", diga onde o som sobe, onde cai, que palavra estica e o que acontece sob pressão. Use o mesmo parágrafo de voz para o personagem em todas as cenas. Palavras como calmo, neutro e pausado deixam a voz de robô.
+
+**Câmera com motivo.** De perto para a emoção, da cintura para cima para a conversa, por cima do ombro para o confronto, lugar inteiro para situar. De baixo o personagem parece forte, de cima parece frágil. Em vídeo em pé o rosto é o centro e os olhos ficam no terço de cima. Esquerda e direita sempre pela tela, e cada personagem fica do mesmo lado em todas as tomadas juntas. Escreva a diferença de altura entre os dois.
+
+**Luz conta a emoção.** Quente e dourada para afeto e vitória, fria e chapada para crise, contraste forte para confronto.
+
+**Objetos e gente.** Diga quantos objetos há e em que mão está cada um, em toda tomada. O objeto que será usado já aparece antes. Figurantes são descritos um a um, quatro a seis, cada um fazendo uma coisa, todos no mesmo estilo do vídeo. Lugar cheio é cheio de verdade, com número.
+
+**Som.** Peça a cena sem música, só falas, ruídos do lugar e efeitos. Música entra na edição. Cena com música de fundo atrapalha a montagem.
+
+**Se o gerador recusar.** O filtro lê palavras, não intenção. Troque gritar por "voz no volume máximo", fúria por "exasperado", soco por "bate a mão aberta na mesa". Não escreva lista de violência proibida. Se a cena em si for violenta, mude a cena.
+
+**Palavra que a voz erra.** Escreva do jeito que se fala, com acento na sílaba forte ou dividida em duas, ou troque por outra de mesmo sentido. Na legenda volta a grafia certa.
+
+**Texto e telas.** Letreiro, preço e tela de celular saem errados quando desenhados pela IA. Peça tela simples e deixe o texto para a edição.
+
 ## Cuidados
 
 Nunca use a folha de ângulos de um personagem como imagem de abertura. Não troque de modelo no meio do vídeo sem avisar, porque muda o visual.

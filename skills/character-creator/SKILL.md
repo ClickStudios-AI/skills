@@ -16,6 +16,30 @@ Para a pessoa ter um personagem, mascote ou apresentadora que aparece igual em t
 5. **Voz e jeito.** Anote em duas linhas como o personagem fala (tom, ritmo, sotaque) e repita esse texto em todo vídeo com fala.
 6. **Testar.** Faça um vídeo curto de teste com o personagem em outro lugar. Compare rosto, roupa e marca no começo e no fim.
 
+## Técnicas do estúdio
+
+**Fugir da cara de IA.** Sozinho, o gerador devolve sempre o mesmo personagem: cabeça oval, olho enorme de boneca com o mesmo brilho, nariz de botão, sorriso simétrico, pele de plástico, camiseta lisa e fundo em degradê. Se a imagem lembrar isso, refaça o pedido inteiro.
+
+**Silhueta em três palavras.** Alto e fino, baixo e redondo, largo e pesado. O personagem tem que ser reconhecido só pela sombra. Forma redonda passa simpatia, pontuda passa tensão, quadrada passa firmeza: escolha pela personalidade.
+
+**Um exagero, e os vizinhos pequenos.** Escolha uma coisa para exagerar no rosto e encolha o que está em volta. Nariz grande pede olhos e queixo pequenos. Escrever só o exagero não basta, porque o gerador puxa tudo para a média. Exagere os valores: "muito mais largo que os ombros" volta como "um pouco mais largo".
+
+**Elenco de opostos.** Lado a lado, ninguém repete altura, largura, formato de cabeça ou nariz. Dois personagens parecidos são misturados pelo gerador. Anote a altura de cada um em metros e a relação entre eles ("a cabeça dela bate no ombro dele").
+
+**Detalhes que dão vida.** Olho com branco aparecendo dos dois lados e pálpebra com espessura. Cabelo em mechas grandes, fosco, com alguns fios soltos na borda. Pele com textura e com cor mais quente em nariz, bochecha e orelha. Mãos um pouco grandes e simples. Idade no desenho: pálpebra caída, orelha e nariz maiores, poucas dobras fundas.
+
+**Roupa com história.** Tecido que se reconhece, uma estampa, uma costura, desgaste onde a mão pega. Uma peça de identidade que aparece em todo vídeo e carrega a única cor forte. O resto fica mais apagado.
+
+**Na imagem principal.** Expressão neutra, mãos vazias, nada desenhado na pele sem motivo (marca de caneta vira tatuagem). A atuação fica para a folha e para o vídeo, onde o personagem é livre para chorar, gritar e pular.
+
+**Folha completa.** Em cima, quatro vistas de corpo inteiro na mesma escala: frente, três quartos, perfil e costas. Embaixo, uma fileira de oito rostos: neutro, sorriso fechado, gargalhada, triste, surpreso, confuso, bravo e falando. Fundo cinza liso, sem texto nem divisórias. A folha é sempre gerada a partir da imagem aprovada.
+
+**A imagem aprovada vira a verdade.** Se ela saiu diferente do texto e a pessoa gostou, o personagem agora é o da imagem. Descreva o que está na imagem.
+
+**Ficha de papel antes do desenho.** Nome, papel na história, silhueta, dois ou três traços fortes e uma contradição, o que quer, o que teme, jeito de andar e de falar, peça de identidade.
+
+**Antes de pedir o ok, confira em voz alta:** parece personagem de filme ou cara de IA? A silhueta é diferente do resto do elenco? O exagero apareceu? Tem textura em pele, tecido e cabelo? Mãos vazias, corpo inteiro, fundo cinza?
+
 ## Regras
 
 Roupa ou fase diferente é outra versão, com outro apelido, como @bia_festa. Não misture duas versões na mesma cena. A folha de ângulos é referência, nunca a primeira imagem de um vídeo. Não crie personagem igual a pessoa real ou a personagem famoso.

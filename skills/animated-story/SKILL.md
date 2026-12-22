@@ -25,7 +25,7 @@ Nunca use a folha de poses de um personagem como primeira imagem de uma cena. Se
 
 ## Quem trabalha neste vídeo
 
-Roteirista para a história, Criador de personagens para o elenco, Diretor de cena para cada cena, Editor de vídeo para juntar, Revisor entre as cenas. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
+Produtor para conduzir a ordem, Roteirista para a história, Criador de personagens para o elenco, Cenógrafo para os lugares e objetos, Diretor de cena para cada cena, Editor de vídeo para juntar, Revisor entre as cenas. Se essas habilidades estiverem instaladas, siga o jeito de cada uma na sua etapa. Se não estiverem, siga só este texto.
 
 ## Antes de gastar créditos
 

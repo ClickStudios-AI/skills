@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-**A video team inside your assistant.** Eight specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
+**A video team inside your assistant.** Ten specialists and five ready video recipes for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
 [Guia em português](README.pt-BR.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
@@ -10,16 +10,18 @@ The Click Studios connection gives the assistant access to image and video model
 
 | Skill | What it does |
 |---|---|
+| [Producer](skills/producer/SKILL.md) | Runs the whole production in the right order. |
 | [Scriptwriter](skills/scriptwriter/SKILL.md) | Writes the script, the spoken lines and the on-screen text. |
 | [Hook specialist](skills/hook-specialist/SKILL.md) | Creates several openings for the same video. |
 | [Format spy](skills/format-spy/SKILL.md) | Studies a reference video and remakes its format with new content. |
 | [Scene director](skills/scene-director/SKILL.md) | Turns the script into scenes and generates each one. |
 | [Character creator](skills/character-creator/SKILL.md) | Creates a character that stays the same across videos. |
+| [Set designer](skills/set-designer/SKILL.md) | Creates recurring places, objects, logo and screens. |
 | [Video editor](skills/video-editor/SKILL.md) | Joins the scenes, adds captions and exports for each network. |
 | [Reviewer](skills/reviewer/SKILL.md) | Checks face, clothes, hands, text and timing before posting. |
 | [Translator](skills/translator/SKILL.md) | Takes the same video to another language. |
 
-The scriptwriter, the hook specialist and the reviewer only write and check. They spend no credits.
+The producer, scriptwriter, hook specialist, reviewer and video editor generate no images or video. They spend no credits.
 
 ## Video recipes
 
@@ -66,6 +68,10 @@ In every case, sign in to your Click Studios account when the client asks. If yo
 ## First request
 
 > I want a short video of my hair salon for Instagram. Show me the cost before generating.
+
+## For Super Studios course students
+
+The [seven-stage method](skills/animation-studio/SKILL.md) stays in the package. Copy the [English](docs/project-instructions-en.txt) or [Portuguese](docs/instrucoes-projeto-pt-BR.txt) instructions into the project instructions and attach your own manual. The paid course manual is not distributed here.
 
 ## Credits and scope
 

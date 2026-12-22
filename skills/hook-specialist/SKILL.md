@@ -16,6 +16,16 @@ Quem decide se o vídeo é assistido são os dois primeiros segundos. Esta habil
 5. **Recomendar.** Aponte as duas que você testaria primeiro e explique em uma linha cada.
 6. **Passar adiante.** Para gerar as aberturas, só o trecho novo é criado, o resto do vídeo é reaproveitado. Isso é com o Diretor de cena e o Editor de vídeo.
 
+## Técnicas do estúdio
+
+**Reconhecimento prende mais que curiosidade.** Abrir numa falha humana que quase ninguém confessa (fingir que está tudo bem, adiar o que prometeu, não pedir ajuda por orgulho) segura mais do que abrir com alguém admirável, com o produto ou com alguém feliz.
+
+**Comece no meio.** O personagem já está correndo, a porta já está abrindo, a mão já está tremendo com o objeto. Nada de acordar, se arrumar e sair.
+
+**Um bom gancho tem pelo menos um destes:** emoção forte logo de cara, algo estranho que a pessoa quer entender, um confronto visível, ou uma fala curta que muda o clima.
+
+**O ofício aparece por um gesto.** Nos primeiros segundos já se vê onde estamos e o que aquela pessoa faz: alguém sovando massa, varrendo o salão, afiando a faca.
+
 ## Cuidados
 
 Sem isca falsa: nada de prometer o que o vídeo não mostra. Sem susto, nojo ou polêmica gratuita. Ninguém garante viralização.

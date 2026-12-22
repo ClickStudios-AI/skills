@@ -21,6 +21,24 @@ Veja o que você consegue fazer nesta conversa. Se você tem uma ferramenta que 
 6. **Formato.** Em pé para Reels, TikTok e Shorts, quadrado ou 4 por 5 para o feed, deitado para YouTube. Ao mudar o formato, reenquadre no assunto e reposicione a legenda, sem esticar a imagem.
 7. **Conferir e entregar.** Assista ao começo, ao fim e a cada emenda. Entregue o vídeo com legenda e sem legenda. Se não pôde montar, entregue o mapa: ordem, ponto de entrada e saída de cada cena em segundos, texto e tempo de cada legenda.
 
+## Técnicas do estúdio
+
+**Cortar dentro do silêncio.** Ache a sobra sem fala no fim de cada cena e corte ali, deixando de 0,2 a 0,4 segundo depois da última sílaba. No começo da cena seguinte, corte logo antes da ação. Nenhuma sílaba é cortada. Se uma cena começa repetindo o fim da anterior, fique com uma das duas.
+
+**Corte seco na imagem, emenda macia no som.** A imagem troca de uma vez. O som ambiente cruza em 0,1 a 0,2 segundo para a emenda não estalar. Deixe todas as cenas no mesmo tamanho, na mesma taxa de quadros e com a voz no mesmo volume. Se a emenda deixar tempo morto, aperte.
+
+**Qualidade na saída.** As cenas podem ter sido geradas em resolução baixa para gastar menos. Exporte o vídeo final em 1080p, ampliando com boa qualidade.
+
+**Legenda padrão.** Amarela, em negrito, sem serifa, com contorno preto fino, sem caixa atrás. A cerca de dois terços da altura da tela, contando de cima, longe dos botões do aplicativo. Letra com perto de 3% da altura do quadro (uns 56 px em 1080 por 1920), linha com no máximo 60% da largura. Uma frase por vez, entrando e saindo com a fala. Nunca cobre rosto, boca ou texto: se cobrir, mova só aquela legenda. A legenda usa a grafia certa, mesmo que a fala tenha sido escrita pelo som para a voz acertar.
+
+**Música e fala.** Quando alguém fala, a música desce de 12 a 18 dB, começando um pouco antes da fala e voltando logo depois. A fala é sempre o som mais alto. Nos trechos só de ação a música sobe e conduz a emoção.
+
+**A música troca quando a emoção troca.** Não a cada cena. Antes de montar, escreva o mapa: os blocos de clima do vídeo, do começo ao fim, e uma música por bloco. A troca cai num corte de imagem, de preferência no tempo forte da música nova, e a que sai termina no fim de uma frase musical. Trocar toda hora deixa o vídeo nervoso. Uma música só o vídeo inteiro mata a virada.
+
+**Entre na parte certa da música.** Nem sempre do segundo zero: pule a introdução longa e entre no ponto que combina com a cena.
+
+**Antes de entregar, confira:** nenhuma emenda visível, nenhuma sílaba cortada, música descendo em toda fala, legenda sem cobrir rosto, todo texto de tela posto na edição, e o vídeo entendido sem som numa tela pequena.
+
 ## Cuidados
 
 Guarde sempre os arquivos originais. Não refaça uma cena que só precisa de corte.

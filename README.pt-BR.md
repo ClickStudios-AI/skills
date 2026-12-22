@@ -1,6 +1,6 @@
 # Habilidades do Click Studios
 
-**Um time de vídeo dentro do seu assistente.** Oito especialistas e cinco tipos de vídeo prontos para usar com o [Click Studios](https://clickstudios.ai) no Claude, no ChatGPT e no Cursor.
+**Um time de vídeo dentro do seu assistente.** Dez especialistas e cinco tipos de vídeo prontos para usar com o [Click Studios](https://clickstudios.ai) no Claude, no ChatGPT e no Cursor.
 
 [English](README.md) · [Catálogo](docs/catalog.md) · [Histórico](CHANGELOG.md) · [Privacidade](https://clickstudios.ai/privacy)
 
@@ -10,16 +10,18 @@ A conexão do Click Studios dá ao assistente acesso aos modelos de imagem e ví
 
 | Habilidade | O que faz |
 |---|---|
+| [Produtor](skills/producer/SKILL.md) | Conduz o vídeo do começo ao fim, na ordem certa. |
 | [Roteirista](skills/scriptwriter/SKILL.md) | Escreve o roteiro, as falas e o texto na tela. |
 | [Especialista em ganchos](skills/hook-specialist/SKILL.md) | Cria várias aberturas para o mesmo vídeo. |
 | [Espião de formatos](skills/format-spy/SKILL.md) | Estuda um vídeo de referência e refaz no mesmo formato, com conteúdo novo. |
 | [Diretor de cena](skills/scene-director/SKILL.md) | Transforma o roteiro em cenas e gera cada uma. |
 | [Criador de personagens](skills/character-creator/SKILL.md) | Cria o personagem que não muda de um vídeo para o outro. |
+| [Cenógrafo](skills/set-designer/SKILL.md) | Cria os lugares, objetos, logo e telas que se repetem. |
 | [Editor de vídeo](skills/video-editor/SKILL.md) | Junta as cenas, põe legenda e entrega no formato de cada rede. |
 | [Revisor](skills/reviewer/SKILL.md) | Confere rosto, roupa, mãos, texto e tempo antes de postar. |
 | [Tradutor](skills/translator/SKILL.md) | Leva o mesmo vídeo para outra língua. |
 
-Roteirista, Especialista em ganchos e Revisor só escrevem e conferem. Eles não gastam créditos.
+Produtor, Roteirista, Especialista em ganchos, Revisor e Editor de vídeo não geram imagem nem vídeo. Eles não gastam créditos.
 
 ## Tipos de vídeo
 
@@ -64,6 +66,10 @@ Em qualquer caso, entre na sua conta do Click Studios quando o aplicativo pedir.
 ## Primeiro pedido
 
 > Quero um vídeo curto do meu salão de beleza para o Instagram. Me mostre o custo antes de gerar.
+
+## Para alunos do curso Super Studios
+
+O [método de sete etapas](skills/animation-studio/SKILL.md) continua no pacote. Cole as instruções [em português](docs/instrucoes-projeto-pt-BR.txt) ou [em inglês](docs/project-instructions-en.txt) nas instruções do projeto e anexe o seu manual. O manual do curso não é distribuído aqui.
 
 ## Créditos e cuidados
 

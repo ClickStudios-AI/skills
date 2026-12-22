@@ -4,11 +4,12 @@
 
 The package is now a video team for any Click Studios customer, with no course required. [English](README.md) · [Português](README.pt-BR.md)
 
-- Eight specialists: scriptwriter, hook specialist, format spy, scene director, character creator, video editor, reviewer and translator.
+- Ten specialists: producer, scriptwriter, hook specialist, format spy, scene director, character creator, set designer, video editor, reviewer and translator.
 - Five video recipes: first video, business video, person talking about a product, animated story and viral trend video.
 - Every skill that can generate shows the cost and waits for a yes, and sends the agreed amount as a spending ceiling.
-- Characters are saved in the Click Studios elements library and reused by alias.
-- Removed: the 18 workflows of 1.0.0, including the seven-stage course method, its offline board and reference resolver, and the course project instructions. They remain available in the v1.0.0 release.
+- Characters, places and objects are saved in the Click Studios elements library and reused by alias.
+- Kept for course students: animation-studio, its offline board, the reference resolver and the course project instructions.
+- Removed: the other 17 workflows of 1.0.0. They remain available in the v1.0.0 release.
 
 ## 1.0.0
 
@@ -17,7 +18,7 @@ First public package for Super Studios.
 - Choose from 18 workflows, including seven-stage animation, cast consistency, continuity review and final editing.
 - Install from the repository in Claude Code and Codex. Includes a Cursor manifest and a portable Agent Plugins package.
 - Download the full plugin ZIP or an individual skill archive. The index lists file URLs and SHA-256 digests.
-- Add Portuguese or English project instructions to request the studio workflow across chats.
+- Add [Portuguese](docs/instrucoes-projeto-pt-BR.txt) or [English](docs/project-instructions-en.txt) project instructions to request the studio workflow across chats.
 - Check named references with the offline resolver and keep project state in the bilingual board. Actual generation requires a connected Click Studios account and a model that accepts the requested inputs.
 
 The paid manual, real user data and credentials are excluded. Installation alone does not spend credits.

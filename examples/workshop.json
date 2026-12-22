@@ -1,0 +1,48 @@
+{
+  "title": "O som da oficina",
+  "stage": 5,
+  "cards": [
+    {
+      "name": "iris",
+      "text": "Óculos de cobre, cachos curtos, jaqueta azul. Ficha aprovada.",
+      "status": "approved",
+      "tab": "refs",
+      "kind": "cast",
+      "family": "iris",
+      "url": "https://example.invalid/iris.png",
+      "ratio": "16:9"
+    },
+    {
+      "name": "bench",
+      "text": "Bancada com sino vermelho à direita.",
+      "status": "approved",
+      "tab": "refs",
+      "kind": "set",
+      "family": "bench",
+      "url": "https://example.invalid/bench.png",
+      "ratio": "16:9"
+    },
+    {
+      "name": "iris_workshop",
+      "text": "Quadro composto aprovado para a abertura.",
+      "status": "approved",
+      "tab": "refs",
+      "kind": "frame",
+      "family": "opening",
+      "url": "https://example.invalid/iris_workshop.png",
+      "ratio": "9:16"
+    },
+    {
+      "tab": "script",
+      "name": "O retorno",
+      "text": "Íris testa a campainha e reconhece o som. Você ainda lembra desse som?",
+      "status": "approved"
+    },
+    {
+      "tab": "segments",
+      "name": "01 • 8 s",
+      "text": "[REFERENCES]\n@iris — copper glasses, cropped curls and petrol work coat.\n@bench — bike stand by frosted window. Red bell already mounted.\n[VOICES]\n@iris: Brazilian Portuguese, Recife. She starts low, pitch rises on the question, then softens on the final word.\n[GOAL]\nOne shot, zero cuts. Segment 1, 8 seconds. She recognizes a familiar sound.\n[CONTINUITY]\nIris left, handlebars right. One bell. Window behind her. Right index finger on the lever.\n[SHOTS]\nShot 1 | 0–8s | Medium. Iris is already testing the bell. The ring decays. She glances toward the door, surprised, then asks at 2–5.5s.\n@iris: {Você ainda lembra desse som?}\nHer face relaxes. Hold a quiet final two seconds.\n[VISUAL STYLE]\nStylized 3D, matte metal, worn cotton and cool window light.\n[CAMERA AND PERFORMANCE]\nOne shot, zero cuts. Gentle push toward her eyes. Both lips visible, no other speaker.\n[AUDIO]\nOne bell at the start, quiet room tone. Native synchronous speech. No music.\n[EXCLUSIONS]\nOnly words in braces are spoken. No captions, extra hands or cuts.\n[MAINTAIN CONSISTENCY]\nOne mechanic on frame left. Bell stays bolted to the handlebar on frame right. No costume change.",
+      "status": "pending"
+    }
+  ]
+}
