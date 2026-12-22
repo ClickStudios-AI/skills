@@ -13,6 +13,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 - **Folder and name match** (test). Lowercase letters, numbers and hyphens.
 - **The description decides when the skill loads.** It says what the skill does, then `Use for` with the words customers really type, then `Not for` naming the skill to use instead (test). Up to 1,024 characters (test).
 - **The body is short.** Under 300 lines (test). It holds what the assistant needs on every turn: the steps, the judgment calls and the limits. If removing a section would not change what the assistant does next, it belongs in `references/`.
+- **A step that carries a rule ends with a check** (test). One `   - **Check:**` line closing the step, with the yes-or-no questions the assistant answers before moving on: the rules of that step that are easiest to skip, nothing else. Short, and never a second copy of the step. A new step with a rule gets its check and its number in `STEP_CHECKS` in `tests/check.py`.
 - **Depth goes in `references/`, sheets to fill in go in `assets/`, work a program does better goes in `scripts/`.** Every file is linked from that skill's `SKILL.md`, with a line saying when to read it (test). A reference longer than 100 lines opens with a `## Contents` list (test).
 - **Each skill folder stands alone.** No link leaves the folder (test). A customer may install a single skill.
 - **A program two skills use lives in both folders, as the same file** (test): `make_slide.py` in the Carousel and in the Ad image. Change one and copy it to the other.
@@ -55,4 +56,5 @@ Do not reopen these without new evidence.
 - The reviewer measures with its program when it can run commands, and always says what was not checked. The thresholds are starting points set on ads that performed; the ear and the eye decide.
 - Output is 1080 pixels on the short side at 60 frames a second, and the standard caption sits at about two thirds of the height.
 - A pause inside a take is sped through, never cut out.
+- Each step is checked by the assistant itself before the next one, and the Reviewer still reviews the finished video last. The checks do not replace it.
 - Copying a format includes its pace. The ad spy measures cuts and movement against the reference before showing a copy.

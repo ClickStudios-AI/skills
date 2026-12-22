@@ -273,10 +273,10 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.7.0.
+Version 2.7.1.
 
 - New video menu with 48 choices. Try 17 for a live seller, 20 for a teacher or 31 for a romantic drama. Choosing and planning spend nothing.
-
+- Every step of every specialist and recipe now ends with a short check the assistant runs before moving on, so fewer rules get skipped. The Reviewer still reviews the finished video last.
 - The Character creator starts every character with one exaggerated trait and a clear attitude, tests each option against the generic AI face before showing it, and checks each step before moving on.
 - New: Carousel. A post people swipe, from the story slide by slide to the finished slides.
 - New: Ad image. One picture that sells, for the feed, a story or a chat message.

@@ -9,13 +9,21 @@ The first two seconds decide whether the video is watched. This skill creates se
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **See the video or the script.** Understand what the video delivers in the middle and at the end. The hook can only promise what the rest keeps.
+   - **Check:** Do you know what the middle and the end deliver, from the video or the script and not from a guess?
 2. **Create six openings of different kinds.** One by action (the thing already happening), one by question, one by broken expectation, one by the result shown first, one by the common mistake ("you are doing this wrong") and one silent scene (see "The silent opening" below). Each with the image, the line and the on-screen text; the silent one has no line.
+   - **Check:** Six openings, each of a different kind, one of them silent? Each with image, line and on-screen text? Does each promise only what the video shows?
 3. **Test on mute.** The first image of each option has to hold without sound. If it needs the line to make sense, redo it. Image, on-screen text and line say the same thing: if each promises something different, the viewer understands none.
+   - **Check:** Was each first image judged without its line? Do image, text and line say the same thing? Does the silent one follow every rule of "The silent opening"?
 4. **Fit it in.** Say at which exact point each opening joins the rest of the video, so the cut does not jump. Same total length, same middle, same call to action.
+   - **Check:** Is the joining point said in seconds for each opening? Are the total length, the middle and the call to action unchanged?
 5. **Recommend.** Point to the two you would test first (one of them can be the silent scene against a hook written on screen) and explain each in one line.
+   - **Check:** Exactly two recommended, one line each? No promise that either will go viral?
 6. **Pass it on.** To generate the openings only the new stretch is created; the rest of the video is reused. That is for the Director and the Video editor. Knowing which opening won after posting is for the Reviewer.
 7. **A work order from the Reviewer.** When the order is a weak first second, two or three new openings are enough. Nothing else in the video changes.
+   - **Check:** Two or three openings only, and nothing else in the video changed?
 
 ## Studio techniques
 

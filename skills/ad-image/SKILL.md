@@ -11,13 +11,22 @@ Every picture answers three questions before it leaves. **Would someone who neve
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.
+
 1. **Understand in a few questions, one at a time.** What is sold and to whom? What is the offer: price, old price, deadline? Which real photos exist: the product, everything that comes with it, the person behind it? Where will it run: feed, story or a chat message? Use everything the person already sent.
+   - **Check:** Are the product, the buyer, the offer, the real photos and where it runs known, with nothing asked twice?
 2. **One message.** The title says what the product is and for whom. It does not open with a problem and hand the product over as the cure.
+   - **Check:** Does the title say what the product is and for whom, without opening on a problem?
 3. **Write the words first** and show them: the title, three or four advantages of one line each, the price block. Ask for the ok on the words: they cost nothing to change.
+   - **Check:** Title, three or four advantages of one line each, the price block? Did the person approve the words?
 4. **One main picture, large.** A real photo of the product comes first. A product cut out of its background stands on the picture whole. Generate only the scene around it, with the cost shown first, and never ask a picture model to redraw a label, a book cover or a screen: the real one is placed on top.
+   - **Check:** Is the main picture a real photo of the product, large? Was only the scene around it generated, with no label, cover or screen redrawn?
 5. **Draw with the program,** described below, in the format of where it will run.
+   - **Check:** Was the program's check run and fixed first? Is the format the one of where it runs?
 6. **Look at it in full size** and go back to the three questions. Then read every number against what the person gave.
+   - **Check:** Was it opened in full size? Was every number read against what the person gave?
 7. **Delivery.** One file per format, and a caption with the same offer. Say what the person must check with their own eyes: the price, the deadline, the name.
+   - **Check:** One file per format and a caption with the same offer? Was the person told to check the price, the deadline and the name?
 
 ## The mould
 
@@ -81,6 +90,7 @@ The Scriptwriter for the words, the Director for a generated scene, the Set crea
 
 1. Call `list_models` for images and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A picture usually comes back in the same call of `generate_image`. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, the picture can still be made with the person's own photos: drawing needs no connection. Explain that the connection is set up at clickstudios.ai.

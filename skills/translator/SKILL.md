@@ -9,18 +9,27 @@ Takes the same video to another language, without losing the timing of the lines
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **Receive the original.** The script with the lines and the length of each scene, the scene files or the version of the video without captions, and which language and country it is going to. Captions burned into a video cannot be taken off: without the clean version, the captioned scenes are made again. The same language changes from country to country: Spanish for Mexico and for Spain, English for the United States and for the United Kingdom, are different versions.
+   - **Check:** Are the language and the country both known? Is the version without captions in hand, or was the person told the captioned scenes are made again?
 2. **Adapt, do not translate word for word.** The new line has to fit the same time. Say it at a natural pace and count the seconds: in a language written with spaces, natural speech runs near 2 to 3 words a second. Languages differ in length: if the line gets long, shorten the sentence and keep the idea. Slang and jokes become the ones of the target country.
+   - **Check:** Was each new line said at a natural pace and timed, and does it fit the same seconds? Is the idea kept, in the words of the target country?
 3. **Check what changes from country to country.** Price and currency, measures, phone number, product name, and claims the person may or may not make there. Ask instead of converting on your own.
+   - **Check:** Price, currency, measures, phone number, product name and claims: was each one asked, and none converted on your own?
 4. **Show side by side.** A table per scene: original line, new line, seconds. Ask for the ok before any generation.
+   - **Check:** Is every scene in the table, and was the ok received before any generation?
 5. **Choose the cheapest path, scene by scene.**
    - No speech and no text: reuse as is.
    - Captions or text added in the edit: the Video editor swaps them. Nothing is generated.
    - Text drawn inside the picture (a sign, a letter, a screen): the Set creator redoes that image in the new language and only that scene is generated again. Covering it in the edit is only for text that hides nothing.
    - A character speaking: generate only that scene again, the same way the original was made, with the new line. The same opening image, or the same saved alias with a model that lists reference images in `list_models`: never both in one request.
    - Narration recorded apart from the picture: generate the new voice with `generate_audio`, in the voice closest to the original that the catalog has. The picture is reused: the Video editor lays the new voice over it with `"narration"` in its plan, and the music under it, and the new language usually runs longer or shorter, so the clips are placed again on the final video.
+   - **Check:** For each scene, was the cheapest path that works chosen? Never an opening image and an alias in one request? Are character and brand names left untranslated?
 6. **Hand over for the edit and the review.** The new scenes and voices, and the captions in the new language with their timings, go to the Video editor. The finished version goes to the Reviewer, which checks the new lines, captions and joins like those of any video. Deliver the translated post caption with it.
+   - **Check:** Does the version go to the Video editor and then the Reviewer, not straight to the person? Is the post caption translated too?
 7. **A work order from the Reviewer.** A caption or a line in the wrong language, or a translation that sounds wrong: change only that text or that line, keep the rest word for word, and say which scene the change knocks down.
+   - **Check:** Did only that text or line change? Is the scene it knocks down named?
 
 ## Limits
 
@@ -32,6 +41,7 @@ Do not imitate the voice of a real person without permission. Character and bran
 
 1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
+   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
 4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.

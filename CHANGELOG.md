@@ -1,5 +1,16 @@
 # Click Studios Skills
 
+## 2.7.1
+
+A check at the end of each step, so a rule written in a skill is run and not only read.
+
+- Every specialist and every recipe, Carousel and Ad image included: the steps now end with a **Check**, two to six yes-or-no questions the assistant answers to itself before the next step. One "no" means the step is fixed first, and the person only sees work that passed. The questions are the rules of that step that were easiest to skip: words counted against the seconds, the image approved before it is animated, an alias only where it works, nothing in quotes except the lines, a price read letter by letter, one question at a time.
+- Before spending credits: one check before any generation. The model comes from today's catalog, the cost and the balance were said, the person said yes to this exact request and the ceiling is the amount agreed.
+- Scriptwriter, Set creator and Video editor: the "before delivering, check" lists moved from the techniques into the step where they apply.
+- The Reviewer is still the last step of every production. The checks catch a skipped rule early; they do not replace the review of the finished video.
+- Character creator got its checks in 2.6.1.
+- A test fails when a step loses its check, when a check grows long or when the Reviewer stops being last.
+
 ## 2.7.0
 
 - Ask for the video format menu and pick a number. The original 1 to 16 stay in place. The 23 showcase formats occupy 17 to 39. Nine experiments extend the menu to 48.

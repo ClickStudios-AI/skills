@@ -9,13 +9,22 @@ The copywriter of the video. Delivers text ready to become scenes: what is seen,
 
 ## How to run it
 
+A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
+
 1. **Understand the request.** Who the video is for, what the person wants to happen after someone watches (buy, get in touch, follow, laugh) and where it will be posted. If they brought a finished text, keep the sentences they want to keep.
+   - **Check:** Are the audience, the wanted action and the network known, or stated as your assumption? Are the sentences the person wanted kept word for word?
 2. **Choose the structure.** Sale: problem, solution, proof, call to action. Story: someone wants something, an obstacle, a turn, an ending that is understood without sound. Tip: promise, three steps, result. Say in one line which one you chose and why.
+   - **Check:** Is one structure chosen and said in one line? Is the conflict sentence written: who wants what, what is in the way, what is lost?
 3. **Write in three columns.** Time, what is seen, what is said. Speech fits at 2 to 3 words a second, with half a second of silence before and one second after. A 15-second video holds about 35 words. Short sentences, the way people talk.
+   - **Check:** Were the words counted against the seconds, with the silence before and after? Is every line one idea, the way that person talks?
 4. **The first two seconds.** The first image already shows the subject and works without sound. No "hi everyone, how are you". A silent opening also works: two or three seconds of the person busy with their trade, eyes down, nobody talking, and the first line only around the third second (rules in the Opening creator).
+   - **Check:** Does the first image show the subject and hold with the sound off? No greeting, no introduction?
 5. **Three versions of the sentence that matters most.** Give three options for the opening and three for the final call to action, and recommend one of each.
+   - **Check:** Three openings and three calls to action, one of each recommended?
 6. **Deliver.** Final script, on-screen text apart, and a caption for the post. Say that the next step is the Director turning it into scenes.
+   - **Check:** Is the hook a human flaw and not a virtue? Was the ending planted earlier? Does the last line answer the first? Read aloud, is any line left over? Does the time counted by the words match the time asked for? Are the on-screen text and the post caption included? In an ad: structure test passed, names and numbers as in the source, one call to action?
 7. **A work order from the Reviewer.** Change only the line it names, keep the rest word for word, and say which scenes the new line knocks down, so that only those are redone.
+   - **Check:** Did only the named line change? Are the scenes it knocks down listed?
 
 ## When the video is an ad
 
@@ -51,8 +60,6 @@ Read [ad scripts that sell](references/ad-script.md) before writing a paid ad or
 **A short video cuts parts, not lines.** In 30 seconds the hook, the turn and the ending stay, at normal pace. A long video gets more events, never more pauses.
 
 **Series.** Each part ends at the point of highest tension, and that ending becomes the hook of the next one.
-
-**Before delivering, check:** is the hook a human flaw and not a virtue? Was the ending planted earlier? Does the last line answer the first? Read aloud, is any line left over? Does the time counted by the words match the time asked for?
 
 ## Limits
 
