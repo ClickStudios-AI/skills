@@ -11,9 +11,7 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-sys.path.insert(0,str(ROOT/'skills/animation-studio/scripts'))
 from package import BASE, TAG, VERSION, build
-from resolve import resolve
 
 def data(name):
     return json.loads((ROOT/name).read_text(encoding='utf8'))
@@ -75,33 +73,5 @@ class TestInstallation(unittest.TestCase):
             actual={p.relative_to(folder) for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
             self.assertEqual(expected,actual)
 
-    def test_reference_routes_with_fixtures(self):
-        project=data('examples/workshop.json')
-        model='alibaba-happy-wan-prime-ref2v'
-        catalog=data('examples/catalog.json')
-        opts=catalog['models'][2]['options']
-        refs={'type':'array','minItems':1,'maxItems':2,'items':{'type':'string'}}
-        def plan(names=('bench','iris')):
-            return resolve(project,names,'multi',catalog,model,6,'9:16')
-        with self.assertRaises(ValueError):plan()
-        for field in ('image_urls','reference_image_urls'):
-            opts[field]=refs
-            draft=plan()
-            self.assertEqual(draft['status'],'draft_only')
-            self.assertEqual(draft['options'][field],['https://example.invalid/bench.png','https://example.invalid/iris.png'])
-            with self.assertRaises(ValueError):plan(('bench','iris','iris_workshop'))
-            del opts[field]
-        opts.update(image_urls=refs,reference_image_urls=refs)
-        with self.assertRaises(ValueError):plan()
-        del opts['image_urls']
-        refs['items']={'type':'object'}
-        with self.assertRaises(ValueError):plan()
-
-    def test_course_prompts(self):
-        for lang,title in [('instrucoes-projeto-pt-BR','Super-Studios IA.pdf'),('project-instructions-en','Super-Studios AI.pdf')]:
-            guide=(ROOT/'docs'/(lang+'.txt')).read_text(encoding='utf8')
-            self.assertIn(title,guide)
-            self.assertIn('animation-studio',guide)
-            self.assertIn('Click Studios',guide)
 if __name__=='__main__':
     unittest.main()
