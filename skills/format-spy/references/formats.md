@@ -19,7 +19,7 @@ Use this list when the person has no reference video, when they ask "what is wor
 - **In videos made with AI:** caption in the middle of the screen, 1 or 2 words at a time, in capitals, and a cut every 2 to 4 seconds. Nobody tries to look filmed.
 - **In videos of a real person:** a single shot, a small caption or a fixed bubble.
 - **Showing the inside** (the body, the skin, the fabric under a magnifier, the part opened up) is the moment that explains without needing a real expert.
-- **The end is always the same:** big product, offer or price, and "link below". Strong variant: "comment the word X" (for example "Comment GUIDE") to receive the link by message, which also gets the video shown more.
+- **The end is always the same:** big product, offer or price, and "link below". Strong variant: "comment the word X" (for example "Comment GUIDE") to receive the link by message. It only works when someone, or an automatic reply tool, really answers every comment.
 
 ## The 16 formats
 

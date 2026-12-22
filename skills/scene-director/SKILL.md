@@ -10,12 +10,12 @@ Takes the approved script and turns it into finished scenes. This is who talks t
 ## How to run it
 
 1. **Start from the script.** If there is no approved script, write a five-line summary and ask for the ok, or call the Scriptwriter.
-2. **Split into scenes.** One action per scene, 5 to 10 seconds. For each: place, who appears, what happens, exact line, how it starts and how it ends. The end of one scene has to match the start of the next: same clothes, same side, same light.
+2. **Split into scenes.** A scene is one generation; a shot, or take, is one framing inside it. One action per scene, 5 to 10 seconds. For each: place, who appears, what happens, exact line, how it starts and how it ends. The end of one scene has to match the start of the next: same clothes, same side, same light.
 3. **Choose the framing.** Say it in plain words: close on the face, from the waist up, whole body, whole place. One camera movement per scene, or none.
 4. **Show the plan and the cost.** List the scenes and add up the rough cost of the whole video before generating anything.
-5. **Opening image first.** For each scene, generate the opening image with the right characters and product, ask for the ok and only then animate. An image is cheap, a video is expensive. Saved characters enter by their alias, such as @ana.
-6. **Write the video request.** In English for the model, in this order: who and where, what happens second by second, camera, light and style, sound, and what must not appear. Lines in quotes, in the language they will be heard in, one line per person who speaks.
-7. **One scene at a time.** Generate, show, wait for the ok. If a line or a shot went wrong, redo only that shot as a short clip of 4 to 8 seconds, with the whole request corrected. Two retakes per line at most: after that, change the word or cut it.
+5. **Opening image first.** For each scene, generate the opening image with the right characters and product, ask for the ok and only then animate. An image is cheap, a video is expensive. Saved characters, places and products enter as explained in "How a saved element enters a request".
+6. **Write the video request.** In English for the model, in this order: the style, who and where, the voices, what happens shot by shot with the seconds, camera and light, sound, and last the technical exclusions only (no music, no on-screen text). Lines in quotes, in the language they will be heard in, one line per shot, each tagged with who speaks.
+7. **One scene at a time.** Generate, show, wait for the ok. In a production run by the Producer, follow the batches the Producer set. If a line or a shot went wrong, redo only that shot as a short clip of 4 to 8 seconds, with the whole request corrected. Two retakes per line at most: after that, change the word or cut it.
 8. **Pass it on.** With every scene approved, the Video editor joins them.
 9. **A work order from the Reviewer.** Regenerate only the shot it names, with the cause fixed in the request (never the same request again), show the cost first and hand the new clip to the Video editor with the second where it goes.
 
@@ -30,13 +30,22 @@ Read the [generation rules](references/generation-rules.md) before writing the r
 - **A tail of 2 seconds** after the last line, faces still moving.
 - **A voice generated apart from the picture uses the best voice model the catalog has,** with the cost said first. Mouth and sound only match in the clip's own sound.
 
+## How a saved element enters a request
+
+An alias only works in one place: a video request made from references.
+
+- **In a video request,** write the alias, such as @ana, with a model that lists reference images in `list_models`, and send no opening image in the same request: the connection refuses the two together. If it answers that the model does not take saved elements, use the model it suggests.
+- **In an image request,** such as the opening image, an alias is read as plain text: the image is charged and another face comes out. Send the addresses of the element's approved images, which come with `list_elements`, as the images to use, with a model that accepts images.
+- **When animating from an approved opening image,** write no alias. The image already holds the character: name them in words.
+- **The person's own photo** (the product, the shop, their face) usually has no address the generator can open when it is only attached in the chat. Never invent an address. Ask the person to send it once at clickstudios.ai, in My creations, Elements, New element, and to give it an alias. After that it is a saved element like any other.
+
 ## Studio techniques
 
 **How the generator reads.** It reads the body, not the intention: describe eyebrow, eye, mouth, shoulder and hand of the right emotion instead of writing "happy" or "angry". What you do not describe, it invents, the background included, so describe what is empty too. Forbidding something by name often makes it appear: describe what you want in its place. And every generation starts from zero, without having seen the previous scene: clothes, side, light and object have to be written again.
 
 **One line per take, with the speaker's face showing.** Two lines in the same take get the mouth wrong. The line goes exact, in the language it will be heard in, on a line of its own, with the name of who speaks. Never describe the line ("he thanks her"), because the generator invents the words.
 
-**Spare silence.** Every scene starts with half a second of action before the first word and ends with one to two seconds without speech, the face still alive. The Video editor cuts in that spare time without losing a syllable. No scene ends on top of a line, and no scene ends in the middle of an exchange: question and answer stay together.
+**Spare silence.** Every scene starts with half a second of action before the first word and ends with two seconds without speech, the face still alive. The Video editor cuts in that spare time without losing a syllable. No scene ends on top of a line, and no scene ends in the middle of an exchange: question and answer stay together.
 
 **Time.** Speech at 2 to 3 words a second. An action take 2 to 2.5 seconds, an emotion take up to 3.5. Add everything up before generating. If it passes the limit, cut a whole moment instead of squeezing every take.
 
@@ -54,7 +63,7 @@ Read the [generation rules](references/generation-rules.md) before writing the r
 
 **Sound.** Ask for the scene without music, only lines, sounds of the place and effects. Music enters in the edit. A scene with background music gets in the way of the assembly.
 
-**If the generator refuses.** The filter reads words, not intention. Swap shout for "voice at full volume", fury for "exasperated", punch for "slaps an open hand on the table". Do not write a list of forbidden violence. If the scene itself is violent, change the scene.
+**If the generator refuses.** First ask whether the refusal is right: a real person's face or voice, a child in a risky situation, real violence or another company's brand are refused on purpose, and the answer is to change the scene, never to find words that pass. When the scene is harmless, the filter tripped on a word: swap shout for "voice at full volume", fury for "exasperated", punch for "slaps an open hand on the table". Do not write a list of forbidden violence. Reword once; if it is refused again, tell the person and propose another scene.
 
 **A word the voice gets wrong.** Whatever the language, write it the way it sounds, with the stress marked or split into syllables, or swap it for another word with the same meaning. The caption goes back to the correct spelling.
 

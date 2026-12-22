@@ -154,6 +154,11 @@ def compare(reference, new):
                                 'is almost still in the new video (%.1f). See what moves there in the reference: '
                                 'often something placed on top, such as a sticker, a presenter or a label.'
                                 % (name, r, n))
+    if new['cuts'] != reference['cuts']:
+        look.append('The new video has %d cuts against %d in the reference: find which scene is missing or extra '
+                    '(a soft transition can hide a cut from this count). The entrance strips are paired in order, '
+                    'so from the first cut that differs they show different moments.'
+                    % (new['cuts'], reference['cuts']))
     if abs(new['duration'] - reference['duration']) > max(0.5, reference['duration'] * 0.1):
         look.append('Length differs: %.1f s against %.1f s.' % (new['duration'], reference['duration']))
     if r_move is not None and r_move > 1.5:
@@ -181,8 +186,14 @@ def main():
             raise SystemExit('%s is not installed, so the videos cannot be measured here.' % tool)
     reference = measure(args.reference)
     report = compare(reference, measure(args.new)) if args.new else reference
+    if args.entrances and not args.new:
+        report['note'] = '--entrances needs the new video too: no strip was saved.'
     if args.new and args.entrances:
         report['entrances'] = entrances(report['reference'], report['new'], args.entrances)
+        expected = min(report['reference']['cuts'], report['new']['cuts']) + 1
+        if len(report['entrances']) < expected:
+            report['look'].insert(0, 'Only %d of %d entrance strips could be saved: compare the other cuts by eye.'
+                                     % (len(report['entrances']), expected))
         report['look'].insert(0, 'Open each strip (reference on top, new below) and compare, cut by cut, how every '
                                  'element comes in: from which side, with which movement, how long it takes, and '
                                  'what it does once in place.')

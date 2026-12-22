@@ -13,7 +13,7 @@ For someone who saw an AI video taking off and wants to make their own.
 2. **Make their version.** Same format, new idea: another character, another place, their city or their subject. Never copy someone else's video scene by scene, and never use a character from a film, cartoon or brand.
 3. **First two seconds.** The video opens with the odd or beautiful thing already happening. No introduction. One idea per video, 5 to 10 seconds, vertical.
 4. **Sound is half of it.** For ASMR, describe the sound in detail (knife on glass, a crack, a spoon). For speech, a short, funny text in quotes, in the person's language.
-5. **Make a series.** If the first one came out well, propose two more with the same character, changing one thing only. A series is what makes a profile grow. To repeat the character, save it under an alias when `save_element` is available.
+5. **Make a series.** If the first one came out well, propose two more with the same character, changing one thing only. A series is what makes a profile grow. To repeat the character, save it under an alias when `save_element` is available. An alias is only replaced in a video request, with a model that lists reference images in `list_models` and with no opening image in the same request; in an image request, send the addresses of the approved images instead.
 6. **Delivery.** The video, a cover sentence and a short caption.
 
 ## Formats that work

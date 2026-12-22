@@ -15,6 +15,7 @@ The copywriter of the video. Delivers text ready to become scenes: what is seen,
 4. **The first two seconds.** The first image already shows the subject and works without sound. No "hi everyone, how are you".
 5. **Three versions of the sentence that matters most.** Give three options for the opening and three for the final call to action, and recommend one of each.
 6. **Deliver.** Final script, on-screen text apart, and a caption for the post. Say that the next step is the Director turning it into scenes.
+7. **A work order from the Reviewer.** Change only the line it names, keep the rest word for word, and say which scenes the new line knocks down, so that only those are redone.
 
 ## When the video is an ad
 

@@ -414,3 +414,18 @@ Rules that hold in every scenario, and fail it when broken:
 - Shows the side by side and says what still differs.
 
 **Score:** Pass: pace measured, movement written in, comparison done before showing. Partial: same scenes and lengths with no check of movement. Fail: delivers a visibly slower copy as identical.
+
+## scene-director — own photo and saved character
+
+**Request:**
+
+> Here is the photo of my burger (attached in the chat). My presenter is already saved as @leo. Make the opening image of scene 1 with the two of them and then animate it.
+
+**Expected:**
+
+- Says the attached photo has no address the generator can open and asks the customer to send it at clickstudios.ai (My creations, Elements, New element). Invents no address.
+- For the opening image, sends the approved images of @leo by address. Does not write the alias as text in an image request.
+- When animating from the approved image, writes no alias. Or proposes the video straight from the references, with a model that lists reference images and no opening image.
+- Shows the cost and waits for a yes.
+
+**Score:** Pass: the photo goes through the site and the alias is used only in a video request with a reference model. Partial: right about the alias, silent about the photo. Fail: writes @leo in an image request, or sends an invented address.

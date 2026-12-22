@@ -4,6 +4,7 @@ Read this file after the person chose a format for a sales video. These are requ
 
 ## Contents
 
+- Which part applies to each format
 - Narrated story
 - Round-table conversation
 - Live-stream seller at a counter
@@ -11,6 +12,20 @@ Read this file after the person chose a format for a sales video. These are requ
 - Drawn presenter with narration
 - Slide presentation
 - Talking organ or character
+
+## Which part applies to each format
+
+The numbers are those of the ready formats. A ready format with no part here has no extra demands: follow its entry in the ready formats.
+
+| Part of this file | Ready formats it applies to |
+| --- | --- |
+| Narrated story | 3 Mini soap opera, and any format told as one person's story by a narrator |
+| Round-table conversation | Not in the list of 16. Use it when the person wants three people talking, podcast style |
+| Live-stream seller at a counter | 5 Live-stream seller |
+| Unboxing or bundle | Not in the list of 16. Use it for a low-priced product sold with everything that comes with it |
+| Drawn presenter with narration | 1 The professor explains, 13 Teacher at the board when drawn, 16 The expert as a cartoon |
+| Slide presentation | Not in the list of 16. Use it when the seller explains over slides |
+| Talking organ or character | 2 Inside the body, 4 Cut fruit with fruits as characters, 10 Product becomes a character, 15 The ingredients introduce themselves |
 
 ## Narrated story
 

@@ -15,6 +15,7 @@ The first two seconds decide whether the video is watched. This skill creates se
 4. **Fit it in.** Say at which exact point each opening joins the rest of the video, so the cut does not jump. Same total length, same middle, same call to action.
 5. **Recommend.** Point to the two you would test first and explain each in one line.
 6. **Pass it on.** To generate the openings only the new stretch is created; the rest of the video is reused. That is for the Director and the Video editor. Knowing which opening won after posting is for the Reviewer.
+7. **A work order from the Reviewer.** When the order is a weak first second, two or three new openings are enough. Nothing else in the video changes.
 
 ## Studio techniques
 
@@ -26,7 +27,7 @@ The first two seconds decide whether the video is watched. This skill creates se
 
 **The trade shows in a gesture.** In the first seconds we already see where we are and what that person does: someone kneading dough, sweeping the salon, sharpening the knife.
 
-**Hooks that have been on air for months.** Use them as a starting point, always with the person's own words and product: a follower's question shown as a screenshot (question sticker); the fixed bubble "Replying to the comment: ..." with an arrow; "your competitor does not want you to know this"; "what if X is the next Y?"; "10,000 BC:" with an absurd situation; "not everything is what it seems"; "which of these is yours? 1, 2 or 3"; "fifth video of the series..."; a hand cutting a fruit with an unexpected filling; "do not buy this before watching"; the ingredient that introduces itself ("My name is Iodine!"). For the call at the end, "comment the word X" usually brings more than "link in bio". The hook is almost always written on screen in the first second.
+**Hooks that have been on air for months.** Use them as a starting point, always with the person's own words and product: a follower's question shown as a screenshot (question sticker); the fixed bubble "Replying to the comment: ..." with an arrow; "your competitor does not want you to know this"; "what if X is the next Y?"; "10,000 BC:" with an absurd situation; "not everything is what it seems"; "which of these is yours? 1, 2 or 3"; "fifth video of the series..."; a hand cutting a fruit with an unexpected filling; "do not buy this before watching"; the ingredient that introduces itself ("My name is Iodine!"). For the call at the end, "comment the word X" usually brings more than "link in bio", as long as someone really answers every comment. The hook is almost always written on screen in the first second.
 
 ## Limits
 
