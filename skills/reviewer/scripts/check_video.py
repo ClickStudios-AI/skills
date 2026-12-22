@@ -14,8 +14,9 @@ Usage:
     --sheets DIR      folder for the picture sheets (one frame a second, every cut, and the seams)
     --zoom T:x,y,w,h  enlarge one part of the picture from 0.5 s before to 0.5 s after second T;
                       x, y, w and h are fractions of the frame, such as 6.0:0.55,0.2,0.3,0.3 for an earring
-    --before OLD      the version before the fix: says which seconds changed and writes a sheet
-                      with the old version on top and the new one below
+    --before OLD      the version before the fix: says which seconds of the picture changed and writes
+                      a sheet with the old version on top and the new one below. When the fix changed
+                      the length, the frames are matched from the start and from the end
 
 Prints a JSON report. "problems" are measured failures. "look" are places a person, or the
 assistant, must open and judge. "work_orders" sends each measured failure to the specialist
@@ -38,7 +39,9 @@ from pathlib import Path
 
 HOP = 0.01                    # the sound is measured in steps of 10 ms
 PAUSE_MAX = 0.3               # a silence longer than this inside the speech is paid time with nothing in it
-SILENT_STRETCH = 0.7          # no stretch of a story stays this long with no sound at all
+SILENT_STRETCH = 0.7          # no stretch of a story stays this long with nothing but the background
+DEAD_SILENCE = -70.0          # under this level there is no room and no music, only digital silence
+FLAT_SOUND = 20.0             # loud and quiet moments closer than this: music or noise all the way, pauses cannot be told
 EDGE_DB, EDGE_SECONDS = -20.0, 0.05   # sound within 20 dB of the speech in the first or last 50 ms: it starts or ends on a voice
 LOUD_AD, LOUD_QUIET = -9.0, -16.0     # ads sit near -9 LUFS; under -16 the phone speaker loses the voice
 PEAK_CEILING = -1.0
@@ -74,6 +77,8 @@ def probe(video):
     num, _, den = v.get('r_frame_rate', '0/1').partition('/')
     out = dict(width=int(v['width']), height=int(v['height']), fps=round(float(num) / float(den or 1), 2),
                duration=round(float(data['format']['duration']), 2), has_audio='audio' in streams)
+    if str(v.get('nb_frames', '')).isdigit():
+        out['frames'] = int(v['nb_frames'])
     if out['has_audio'] and v.get('duration') and streams['audio'].get('duration'):
         out['picture_minus_sound'] = round(float(v['duration']) - float(streams['audio']['duration']), 3)
     return out
@@ -118,15 +123,24 @@ def islands(db, threshold):
 
 
 def sound_report(db, seams=()):
-    """Pauses, silent stretches, and joins or edges that land on sound, from the levels alone."""
+    """Pauses, silent stretches, and joins or edges that land on sound, from the levels alone.
+
+    With music or noise all the way through, the quiet moments sit too close to the loud ones to tell a
+    pause from speech: `steady_background` says so and no pause is reported."""
+    if not db:
+        return dict(speech_threshold_db=None, speaking_seconds=0.0, pauses=[], seams_on_sound=[],
+                    starts_on_sound=False, ends_on_sound=False, steady_background=False)
     threshold = speech_threshold(db)
     parts = islands(db, threshold)
+    ordered = sorted(db)
+    loud = ordered[len(db) * 95 // 100]
+    steady = loud - ordered[len(db) // 10] < FLAT_SOUND
     pauses = []
     for (_, end), (start, _) in zip(parts, parts[1:]):
         gap = (start - end - 1) * HOP
-        if gap > PAUSE_MAX:
-            pauses.append(dict(at=round((end + 1) * HOP, 2), seconds=round(gap, 2)))
-    loud = sorted(db)[len(db) * 95 // 100] if db else 0.0
+        if gap > PAUSE_MAX and not steady:
+            pauses.append(dict(at=round((end + 1) * HOP, 2), seconds=round(gap, 2),
+                               level_db=round(max(db[end + 1:start]), 1)))
     edge = int(EDGE_SECONDS / HOP)
     edge_level = loud + EDGE_DB
     cut_into = []
@@ -139,8 +153,9 @@ def sound_report(db, seams=()):
         speaking_seconds=round(sum(b - a + 1 for a, b in parts) * HOP, 2),
         pauses=pauses,
         seams_on_sound=cut_into,
-        starts_on_sound=bool(db) and max(db[:edge]) > edge_level,
-        ends_on_sound=bool(db) and max(db[-edge:]) > edge_level,
+        starts_on_sound=max(db[:edge]) > edge_level,
+        ends_on_sound=max(db[-edge:]) > edge_level,
+        steady_background=steady,
     )
 
 
@@ -198,8 +213,34 @@ def pace(words):
                 words_per_minute=round(len(words) / spoken * 60) if spoken else None)
 
 
+def _unspaced(c):
+    """Scripts written without spaces between words: Chinese, Japanese, Thai, Lao, Khmer, Burmese."""
+    return ('\u2e80' <= c <= '\u9fff' or '\uf900' <= c <= '\ufaff' or '\u0e00' <= c <= '\u0eff'
+            or '\u1000' <= c <= '\u109f' or '\u1780' <= c <= '\u17ff')
+
+
 def tokens(text):
-    return [t for t in re.split(r'[\W_]+', unicodedata.normalize('NFC', text.lower())) if t]
+    """The words of a text, lower case, without punctuation, in any script.
+
+    Marks that belong to a letter (the vowel signs of Hindi, Thai or Arabic) stay with it. A script written
+    without spaces is compared letter by letter, because the transcriber splits it where it likes."""
+    out, word = [], ''
+    for c in unicodedata.normalize('NFC', text.lower()) + ' ':
+        kind = unicodedata.category(c)[0]
+        if kind == 'M' and (word or out):
+            if word:
+                word += c
+            else:
+                out[-1] += c
+        elif kind in 'LN' and not _unspaced(c):
+            word += c
+        else:
+            if word:
+                out.append(word)
+                word = ''
+            if kind in 'LN':
+                out.append(c)
+    return out
 
 
 def compare(script, words):
@@ -259,7 +300,8 @@ def cut_strips(video, info, folder, cuts):
     made = []
     for t in cuts[:MAX_CUT_STRIPS]:
         out = Path(folder) / ('cut-%07.2f.jpg' % t)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.4f' % max(0.0, t - 2 * frame), '-i', str(video),
+        # Half a frame early: a seek that lands a hair after the frame would drop it and shift the whole strip.
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.4f' % max(0.0, t - 2.5 * frame), '-i', str(video),
                         '-an', '-vf', 'scale=320:-2,tile=4x1:padding=6:color=white', '-frames:v', '1',
                         '-q:v', '3', str(out)])
         if out.exists():
@@ -267,13 +309,28 @@ def cut_strips(video, info, folder, cuts):
     return made
 
 
-def zoom(video, info, folder, spec):
-    """Ten frames a second of one part of the picture, around one moment, enlarged."""
-    at, _, box = spec.partition(':')
-    x, y, w, h = (float(v) for v in box.split(','))
+def zoom_box(spec):
+    """Read "T:x,y,w,h". Raises ValueError with what is expected when it is written another way."""
+    at, _, box = str(spec).partition(':')
+    try:
+        x, y, w, h = (float(v) for v in box.split(','))
+        at = float(at)
+    except ValueError:
+        raise ValueError('--zoom %s: write it as T:x,y,w,h, such as 6.0:0.55,0.2,0.3,0.3.' % spec) from None
     if not (0 <= x < 1 and 0 <= y < 1 and 0 < w <= 1 - x + 1e-9 and 0 < h <= 1 - y + 1e-9):
         raise ValueError('--zoom %s: x, y, w and h are fractions of the frame, inside it.' % spec)
-    at = float(at)
+    return x, y, w, h, at
+
+
+def clear(folder, pattern):
+    """Remove this program's own sheets from an earlier run, so that an old picture is never read as the new video."""
+    for stale in Path(folder).glob(pattern):
+        stale.unlink()
+
+
+def zoom(video, info, folder, spec):
+    """Ten frames a second of one part of the picture, around one moment, enlarged."""
+    x, y, w, h, at = zoom_box(spec)
     out = Path(folder) / ('zoom-%07.2f.jpg' % at)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0.0, at - 0.5), '-t', '1', '-i', str(video),
                     '-an', '-vf', 'fps=10,crop=iw*%s:ih*%s:iw*%s:ih*%s,scale=360:-2,tile=5x2:padding=6:color=white'
@@ -281,14 +338,34 @@ def zoom(video, info, folder, spec):
     return str(out) if out.exists() else None
 
 
+def _psnr(new, old, skip_new=0, skip_old=0):
+    """How alike each pair of frames is, new against old, after dropping the first frames of one of them."""
+    def chain(label, skip):
+        drop = 'trim=start_frame=%d,' % skip if skip else ''
+        return '[%s:v]%ssettb=AVTB,setpts=PTS-STARTPTS[%s]' % (label, drop, 'ab'[int(label)])
+    r = run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(new), '-i', str(old), '-an', '-lavfi',
+             '%s;%s;[a][b]psnr=stats_file=-' % (chain('0', skip_new), chain('1', skip_old)), '-f', 'null', '-'])
+    values = []
+    for line in r.stdout.splitlines():
+        found = re.search(r'psnr_avg:(\S+)', line)
+        if found:
+            values.append(float('inf') if found.group(1) == 'inf' else float(found.group(1)))
+    return values
+
+
 def changed_parts(old, new, info, folder=None):
-    """Which seconds of the new version differ from the old one, so that a fix touched only what it should."""
+    """Which seconds of the new picture differ from the old one, so that a fix touched only what it should.
+
+    Same length: every frame is compared with the frame at the same place. Different length (a trim, a
+    tightened pause, a change of speed): the frames are matched from the start and from the end, and what
+    lies between is the stretch that changed. Only the picture is compared, never the sound."""
     before = probe(old)
     if before is None:
         raise ValueError('Could not open "%s" as a video.' % old)
     frame = 1.0 / (info['fps'] or 30)
     out = dict(before=before, seconds_longer=round(info['duration'] - before['duration'], 2))
     if folder:
+        clear(folder, 'before-after-*.jpg')
         sheet = Path(folder) / 'before-after-%02d.jpg'
         width = 216
         height = int(round(width * info['height'] / info['width'] / 2)) * 2
@@ -296,27 +373,34 @@ def changed_parts(old, new, info, folder=None):
                         '[0:v]fps=1,scale=%d:%d[a];[1:v]fps=1,scale=%d:%d[b];[a][b]vstack,tile=8x1:padding=6:color=white'
                         % (width, height, width, height), '-q:v', '4', str(sheet)])
         out['sheets'] = sorted(str(p) for p in Path(folder).glob('before-after-*.jpg'))
-    if abs(out['seconds_longer']) > frame or (before['width'], before['height']) != (info['width'], info['height']):
-        out['note'] = ('The two versions do not share one timeline (different length or size), so frames were not '
-                       'compared one by one. Use the before-after sheet.')
+    if (before['width'], before['height']) != (info['width'], info['height']) or before['fps'] != info['fps']:
+        out['note'] = ('The two versions have a different size or frame rate, so frames were not compared one by one. '
+                       'Use the before-after sheet.')
         return out
-    r = run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(new), '-i', str(old), '-an', '-lavfi',
-             '[0:v]settb=AVTB,setpts=PTS-STARTPTS[a];[1:v]settb=AVTB,setpts=PTS-STARTPTS[b];[a][b]psnr=stats_file=-',
-             '-f', 'null', '-'])
-    values = []
-    for line in r.stdout.splitlines():
-        found = re.search(r'psnr_avg:(\S+)', line)
-        if found:
-            values.append(float('inf') if found.group(1) == 'inf' else float(found.group(1)))
-    ranges, start = [], None
-    for i, value in enumerate(values + [float('inf')]):
-        if value < CHANGED_PSNR and start is None:
-            start = i
-        elif value >= CHANGED_PSNR and start is not None:
-            ranges.append(dict(start=round(start * frame, 2), end=round(i * frame, 2)))
-            start = None
-    out['changed'] = ranges
+    now = info.get('frames') or round(info['duration'] / frame)
+    was = before.get('frames') or round(before['duration'] / frame)
+    values = _psnr(new, old)
     out['frames_compared'] = len(values)
+    if now == was:
+        ranges, start = [], None
+        for i, value in enumerate(values + [float('inf')]):
+            if value < CHANGED_PSNR and start is None:
+                start = i
+            elif value >= CHANGED_PSNR and start is not None:
+                ranges.append(dict(start=round(start * frame, 2), end=round(i * frame, 2)))
+                start = None
+        out['changed'] = ranges
+        return out
+    # Different length: count the frames that still match from the start, then from the end.
+    head = next((i for i, value in enumerate(values) if value < CHANGED_PSNR), len(values))
+    tail_values = _psnr(new, old, skip_new=max(0, now - was), skip_old=max(0, was - now))
+    tail = next((i for i, value in enumerate(reversed(tail_values)) if value < CHANGED_PSNR), len(tail_values))
+    tail = max(0, min(tail, min(now, was) - head))
+    out['changed'] = [dict(start=round(head * frame, 2), end=round((now - tail) * frame, 2),
+                           was_start=round(head * frame, 2), was_end=round((was - tail) * frame, 2))]
+    out['note'] = ('The versions differ in length, so frames were matched from the start and from the end: the '
+                   'picture is the same before and after the stretch given, which runs from the first change to '
+                   'the last. Open the before-after sheet for what lies inside it.')
     return out
 
 
@@ -328,12 +412,14 @@ def sheets(video, info, folder, seams, cuts=()):
     window = ''
     if info['height'] > info['width'] * 1.5:      # tall video: mark what a 4:5 feed crop still shows
         window = ",drawbox=x=0:y=(ih-iw*5/4)/2:w=iw:h=iw*5/4:color=lime@0.9:t=3"
+    clear(folder, 'second-by-second-*.jpg')
     pattern = folder / 'second-by-second-%02d.jpg'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-an',
                     '-vf', 'fps=1%s,scale=216:-2,tile=8x%d' % (window, min(4, max(1, math.ceil(info['duration'] / 8)))),
                     '-q:v', '4', str(pattern)])
     made += sorted(str(p) for p in folder.glob('second-by-second-*.jpg'))
     for t in seams:
+        clear(folder, 'seam-%07.2f-*.jpg' % t)
         pattern = folder / ('seam-%07.2f-%%d.jpg' % t)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0.0, t - 1), '-t', '2', '-i', str(video),
                         '-an', '-vf', 'scale=160:-2,tile=10x6', '-q:v', '4', str(pattern)])
@@ -349,8 +435,14 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
     info = probe(video)
     if info is None:
         raise ValueError('Could not open "%s" as a video.' % video)
+    if (zooms or before) and not sheet_folder:
+        raise ValueError('--zoom and --before write pictures: give --sheets with a folder too.')
+    for spec in zooms:
+        zoom_box(spec)                       # a badly written zoom stops here, before the long measures
     report = dict(file=info, problems=[], look=[], not_checked=[], work_orders=[])
     problems, look, orders = report['problems'], report['look'], report['work_orders']
+    picture = picture_report(video)
+    joins = sorted(set(seams) | set(picture['cuts']))
 
     def send(at, owner, fix):
         """The last problem goes back to the specialist who fixes it, with the smallest change that solves it."""
@@ -375,11 +467,22 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
                 problems.append('Loudness at %.1f LUFS: too quiet for a phone speaker. Ads sit near %.0f.'
                                 % (loud['lufs'], LOUD_AD))
                 send(None, EDITOR, 'Level the volume to about %.0f LUFS for an ad, -14 for a social post.' % LOUD_AD)
+        if sound['steady_background']:
+            report['not_checked'].append('Pauses: the sound never falls far below its loud moments (music or '
+                                         'background noise all the way through), so a pause in the speech '
+                                         'cannot be measured. Listen for them.')
         for p in sound['pauses']:
-            kind = 'No sound at all' if p['seconds'] > SILENT_STRETCH else 'Pause'
-            problems.append('%s of %.2f s at %.1f s.' % (kind, p['seconds'], p['at']))
-            send(p['at'], EDITOR, 'Speed through the pause (tighten_pauses) or cut it at the silence, '
-                                  'unless it is a planned beat.')
+            kind = 'Pause of'
+            if p['seconds'] > SILENT_STRETCH:   # say what is really there: dead silence, or the room or music going on
+                kind = 'No sound at all for' if p['level_db'] < DEAD_SILENCE else 'Nothing but background sound for'
+            problems.append('%s %.2f s at %.1f s.' % (kind, p['seconds'], p['at']))
+            if any(p['at'] - 0.05 <= t <= p['at'] + p['seconds'] + 0.05 for t in joins):
+                send(p['at'], EDITOR, 'This pause sits on a join. Move the end of the scene before it and the '
+                                      'start of the scene after it closer to the words: tighten_pauses does '
+                                      'not touch the edges of a scene. Leave it only if it is a planned beat.')
+            else:
+                send(p['at'], EDITOR, 'Speed through the pause (tighten_pauses) or cut it at the silence, '
+                                      'unless it is a planned beat.')
         for t in sound['seams_on_sound']:
             look.append('The join at %.2f s lands on sound: listen 1 s before and after for a cut word '
                         '(music gives a false alarm).' % t)
@@ -425,7 +528,7 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
         count = len(tokens(script))
         report['pace'] = dict(words_per_minute=round(count / report['sound']['speaking_seconds'] * 60),
                               note='From the word count of the script and the time with sound. Windows were not measured.')
-    report['picture'] = picture = picture_report(video)
+    report['picture'] = picture
     for b in picture['black_frames']:
         problems.append('Black picture at %.2f s for %.2f s.' % (b['at'], b['seconds']))
         send(b['at'], EDITOR, 'Trim the black frames, or cover them with the end of the shot before.')
@@ -454,19 +557,22 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
     else:
         report['not_checked'].append('Seams, cuts and layout: give --sheets, and --seams with the join times.')
     if zooms or before:
-        if folder is None:
-            raise ValueError('--zoom and --before write pictures: give --sheets with a folder too.')
         folder.mkdir(parents=True, exist_ok=True)
     for spec in zooms:
         report.setdefault('zooms', []).append(zoom(video, info, folder, spec))
     if before:
         report['before_after'] = diff = changed_parts(before, video, info, folder)
         if 'changed' in diff:
-            look.append('Changed against the version before: %s. Check that these are exactly the places the work '
-                        'orders asked for, and that nothing else moved.'
-                        % (', '.join('%.2f-%.2f s' % (c['start'], c['end']) for c in diff['changed']) or 'nothing'))
+            where = ', '.join('%.2f-%.2f s' % (c['start'], c['end']) + (
+                ' (%.2f-%.2f s in the version before)' % (c['was_start'], c['was_end']) if 'was_start' in c else '')
+                for c in diff['changed'])
+            look.append('Picture changed against the version before: %s. Check that these are exactly the places '
+                        'the work orders asked for, and that nothing else moved.%s'
+                        % (where or 'nothing', ' ' + diff['note'] if 'note' in diff else ''))
         else:
             look.append(diff['note'])
+        report['not_checked'].append('Sound of the two versions: only the picture was compared. Listen to each '
+                                     'fixed place, or compare the loudness and the pauses of the two reports.')
     report['verdict'] = ('send back: %d work order(s)' % len(orders)) if orders else \
         'nothing measured is wrong: finish the look list and the frame review before saying it is ready'
     return report

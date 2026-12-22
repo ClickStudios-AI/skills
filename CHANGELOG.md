@@ -1,5 +1,20 @@
 # Click Studios Skills
 
+## 2.4.2
+
+A review of the Character creator, Set creator, Video editor, Reviewer and Translator, with the two programs run on real scenes.
+
+- The Reviewer is the last step of every production: after the Video editor, and after the Translator when there is a version in another language. The Video editor and the Translator now hand over to it, and the tables list the three in that order.
+- `assemble.py`, volume: the search for the ad loudness kept raising the gain after the voice had stopped getting louder (more than 30 decibels in a test with real scenes), which lifted the room and the breaths, and it delivered the last try even when an earlier one was closer. It now stops when more gain stops paying and delivers the best try.
+- `assemble.py`, joins: silence at the edges of a scene is out of reach of `tighten_pauses`, so dead time where two scenes meet went through. The check now measures it and says where to move the end of one scene and the start of the next.
+- `assemble.py`: `"focus"` keeps the subject in the picture when a scene is cropped to another shape, `"y"` moves one caption off a face, captions wrap in languages written without spaces (Chinese, Japanese, Thai), a phone video stored lying down is read upright, and the output can no longer overwrite a scene file.
+- `check_video.py`: the strip at each cut could show one frame before and three after, not two and two; fixed. With music or background noise all the way through it reported pauses that were not there ("no sound at all" over a music bed); it now says the pauses cannot be measured and asks to listen. A pause on a join is sent to the scene edges, not to `tighten_pauses`.
+- `check_video.py`, `--before`: it compared nothing when the fix changed the length of the video, which is what most fixes do. It now matches the frames from the start and from the end and gives the stretch that changed. Old sheets are cleared, so a picture of an earlier version is never read as the new one, and a badly written `--zoom` stops at once.
+- `check_video.py`: the comparison of the transcription with the script works in scripts written without spaces and keeps the marks of Hindi, Thai and Arabic with their letters.
+- Character creator and Set creator: where a saved alias works (a video request with a model that takes reference images and no opening image), what `save_element` takes (images generated here), how the person's own picture gets in (sent once at clickstudios.ai) and what saving under an existing alias does. Both say how to answer a work order from the Reviewer. The angle sheet is the same in the steps and in its description (four views, eight faces).
+- Translator: asks for the version without captions, tells text added in the edit from text drawn inside the picture, never sends an alias and an opening image in one request, and says how to answer a work order.
+- Video editor and Reviewer no longer disagree on two numbers: the silence left where two scenes meet (under 0.3 seconds for the two sides together) and the spare time after the last word of a scene (two seconds, as in the Director).
+
 ## 2.4.1
 
 A review of the Producer, Scriptwriter, Opening creator, Ad spy and Director against what the Click Studios connection really does.

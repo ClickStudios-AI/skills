@@ -39,7 +39,7 @@ No text, banner, seal or card over a face (drawn faces included), a mouth, the p
 
 ## Captions
 
-- Standard and tidy: the same font, size and position for the whole video, never over a face, a mouth, a screenshot or other text. Where a card or screenshot is on screen, move the caption or turn it off for that stretch.
+- Standard and tidy: the same font, size and position for the whole video, never over a face, a mouth, a screenshot or other text. Where a card or screenshot is on screen, move the caption or turn it off for that stretch. In the program's plan, that one caption takes its own height; the others stay in the standard place.
 - A narrated video takes captions word by word, one or two words per block, entering at the exact start of the word and leaving at its end. A caption that sits for seconds summing up the speech is an error.
 - Times are measured on the final video, after speed and tightened pauses, and measured again after any change of pace.
 - The caption shows the speech as it was said. If the speech is wrong, fix the speech.
@@ -67,7 +67,7 @@ No text, banner, seal or card over a face (drawn faces included), a mouth, the p
 
 ## Cuts and pauses by the sound
 
-- The end of a line is where the sound falls under the noise, plus about a tenth of a second. The start of a word after a pause goes back to where the voice begins. Transcription times arrive late and eat the first syllable.
+- The end of a line is where the sound falls under the noise, plus about a tenth of a second. The start of a word after a pause goes back to where the voice begins. Transcription times arrive late and eat the first syllable. The program's check measures the silence at the edges of each scene and says where to move the end and the start.
 - A pause is not cut out of a take, it is sped through, so objects do not jump. That is what the tighten option of the program does.
 - No silent moment in an ad: every pause above about 0.3 seconds goes, including the spare time at the end of each take, because it is paid time.
 - The end of a take with a voice still sounding is rejected. Each take edge gets a short fade of the sound.

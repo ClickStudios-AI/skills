@@ -16,19 +16,21 @@ See what you can do in this conversation. If you have a tool that runs commands 
 The program `scripts/assemble.py`, in this skill's folder, trims, joins, speeds up, tightens pauses, makes every scene the same size and frame rate, levels the volume, burns the captions in the studio standard and checks the length and the loudness of the result. Use it instead of writing ffmpeg commands by hand.
 
 1. **Write the plan.** A `plan.json` file in the folder of the scenes, with the format (9:16, 1:1, 4:5 or 16:9), the scenes in order with start and end in seconds, the speed, and the captions with time and text. The model is at the top of the program.
-2. **Check first.** Run `python scripts/assemble.py plan.json --check`. It points out a missing file, a wrong time, captions that overlap or pass two lines, and tells the final length. Fix and repeat until nothing blocking is left.
-3. **Assemble.** Run it without `--check`. Out come the video with captions, the video without captions and the caption file apart.
-4. **Read the report and look at the result.** A scene with no sound, a scene of another proportion that was cropped at the edges, a scene that was enlarged, the pauses it found and the measured loudness. Open one frame of each join and one of each caption before delivering. If a cropped scene lost its subject, set `"fit": "contain"` in the plan.
+2. **Check first.** Run `python scripts/assemble.py plan.json --check`. It points out a missing file, a wrong time, captions that overlap or pass two lines, dead time where two scenes meet, and tells the final length. Fix and repeat until nothing blocking is left.
+3. **Assemble.** Run it without `--check`, with a new output name for every version, so no earlier version is lost. Out come the video with captions, the video without captions and the caption file apart.
+4. **Read the report and look at the result.** A scene with no sound, a scene of another proportion that was cropped at the edges, a scene that was enlarged, the pauses it found and the measured loudness. Open one frame of each join and one of each caption before delivering. If a cropped scene lost its subject, say where the subject is in that scene with `"focus": [0.3, 0.5]` (how far from the left and from the top, from 0 to 1). Keep `"fit": "contain"` for when nothing else shows the whole subject, because it leaves empty bands.
 
 **Speed.** `"speed": 1.2` in the plan makes the video 20% faster: picture and voice speed up together, the mouth stays in time with the speech and the voice keeps its tone. It applies to the whole video, and a scene can carry its own (`"speed"` inside the scene). Above 1.3 the program warns that someone should listen.
 
-**Pauses.** `"tighten_pauses": true` finds every silence longer than 0.3 seconds inside a scene and runs through it fast. The pause is sped up, never cut out: a cut in the middle of a take makes hands and objects jump. Use it when the speech has gaps nobody makes when talking. Leave it off for a scene where the silence is the point.
+**Pauses.** `"tighten_pauses": true` finds every silence longer than 0.3 seconds inside a scene and runs through it fast. The pause is sped up, never cut out: a cut in the middle of a take makes hands and objects jump. Use it when the speech has gaps nobody makes when talking. Leave it off for a scene where the silence is the point. Silence at the very start or end of a scene is not sped up: the check measures how much there is where two scenes meet and says where to move the end of one and the start of the next.
 
-**Volume.** `"volume": "ad"` is the default: the voice is levelled to the loudness of ads that hold attention on a phone speaker, with the peak kept under the ceiling so it does not distort. Use `"social"` for a calmer video or one with music in front, and `"original"` to leave the sound untouched. The report says the loudness measured in the delivered file.
+**Volume.** `"volume": "ad"` is the default: the voice is levelled to the loudness of ads that hold attention on a phone speaker, with the peak kept under the ceiling so it does not distort. Not every voice gets there: the program stops where more volume would only raise the background and the breaths, and the report says the loudness it reached. Use `"social"` for a calmer video, one with music in front or one with no speech, and `"original"` to leave the sound untouched. The report says the loudness measured in the delivered file.
 
 **Captions are timed on the final video.** Speed and tightened pauses change the length, so run `--check` to learn the final length and only then mark the caption times.
 
-The "standard" caption is the yellow one, a little below the middle. The "ad" caption is the one in capitals in the middle of the screen, for video made with AI: put one or two words per caption. The program does not add music and does not fix an error inside a scene. If it fails and you cannot solve it, deliver the assembly map and say what happened.
+The "standard" caption is the yellow one, a little below the middle: one short sentence at a time, for a story with characters talking. The "ad" caption is the one in capitals in the middle of the screen, for a narrated video or an ad made with AI: put one or two words per caption. To take one caption off a face, a product or a card, give that caption its own height, such as `"y": 0.25` for a quarter of the way down; the others stay where they are.
+
+The program does not add music, does not lay a voice recorded apart over the scenes and does not fix an error inside a scene. For those, or if it fails and you cannot solve it, deliver the assembly map and say what happened.
 
 ## How to run it
 
@@ -39,7 +41,7 @@ The "standard" caption is the yellow one, a little below the middle. The "ad" ca
 5. **On-screen text.** Price, phone number and business name enter here, in the edit, and are not drawn by the AI inside the scene. That way they always come out right.
 6. **Sound.** Speech leads. Music only if the person has the right to use it, much lower than the voice. You do not create music.
 7. **Format.** Vertical for Reels, TikTok and Shorts, square or 4 by 5 for the feed, horizontal for YouTube. When changing the format, reframe on the subject and reposition the caption, without stretching the picture.
-8. **Check and deliver.** Watch the start, the end and every join. Deliver the video with and without captions. If you could not assemble, deliver the map: order, in and out point of each scene in seconds, speed of each scene, text and time of each caption.
+8. **Check and hand over for review.** Watch the start, the end and every join. The review is the last step: hand the video, with and without captions, to the Reviewer, with the list of joins and their exact seconds, and the person receives it when it passes. If the person asked only for the edit, deliver it and say that it was not reviewed. If you could not assemble, deliver the map: order, in and out point of each scene in seconds, speed of each scene, text and time of each caption.
 9. **A work order from the Reviewer.** Do exactly the change it asks, nothing else, and export a new version with a new name. Say which seconds changed, so the Reviewer can check that nothing else moved. If the order cannot be done in the edit without a new defect, say so and send it to the Director instead of hiding the problem.
 
 ## Text, images and joins
@@ -54,7 +56,7 @@ Read [layout, text and seams](references/layout-and-seams.md) before placing any
 
 ## Studio techniques
 
-**Cut inside the silence.** Find the spare time without speech at the end of each scene and cut there, leaving 0.2 to 0.4 seconds after the last syllable. At the start of the next scene, cut just before the action. No syllable is cut. If a scene starts by repeating the end of the previous one, keep one of the two.
+**Cut inside the silence.** Find the spare time without speech at the end of each scene and cut there, leaving one to two tenths of a second after the last syllable. At the start of the next scene, cut just before the action. Where two scenes meet, the silence of the two sides together stays under 0.3 seconds, unless the picture needs the time. No syllable is cut. If a scene starts by repeating the end of the previous one, keep one of the two.
 
 **Hard cut inside a take, covered join between scenes.** Inside the same take the picture changes at once, in silence. Between two different scenes the join is covered: a close-up of whoever is speaking, an image that matches the line, or a transition with motion blur. The sound fades over a few hundredths of a second so the join does not click. Every scene at the same size, the same frame rate and with the voice at the same volume. If the join leaves dead time, tighten it.
 
@@ -62,7 +64,7 @@ Read [layout, text and seams](references/layout-and-seams.md) before placing any
 
 **Quality on the way out.** The scenes may have been generated at low resolution to spend less. Export the final video at 1080p and 60 frames a second, enlarging with good quality.
 
-**Standard caption.** Yellow, bold, sans serif, with a thin black outline, no box behind. At about two thirds of the height of the screen, counted from the top, away from the app's buttons. Letters near 3% of the height of the frame (about 56 px at 1080 by 1920), a line at most 60% of the width. One sentence at a time, entering and leaving with the speech. It never covers a face, a mouth or text: if it does, move only that caption. The caption uses the correct spelling, even when the line was written by sound for the voice to get it right.
+**Standard caption.** Yellow, bold, sans serif, with a thin black outline, no box behind. At about two thirds of the height of the screen, counted from the top, away from the app's buttons. Letters near 3% of the height of the frame (about 56 px at 1080 by 1920), a line at most 60% of the width. One short sentence at a time, entering and leaving with the speech. It never covers a face, a mouth or text: if it does, move only that caption. The caption uses the correct spelling, even when the line was written by sound for the voice to get it right.
 
 **Music and speech.** When someone speaks, the music drops 12 to 18 dB, starting a little before the speech and coming back right after. Speech is always the loudest sound. In stretches of action only, the music rises and carries the emotion.
 

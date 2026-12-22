@@ -10,20 +10,24 @@ The plan is a JSON file:
       "format": "9:16",                  9:16, 1:1, 4:5 or 16:9
       "output": "final-video.mp4",
       "fit": "cover",                    cover (crop the excess) or contain (black bars)
-      "caption_style": "standard",       standard (yellow, lower third) or ad (capitals, centre)
+      "caption_style": "standard",       standard (yellow, two thirds of the way down) or ad (capitals, centre)
       "speed": 1.2,                      1.0 changes nothing; 1.2 is 20% faster
       "tighten_pauses": true,            speed through silences longer than 0.3 s inside a scene
       "volume": "ad",                    ad (-9 LUFS), social (-14 LUFS) or original (untouched)
-      "scenes": [{"file": "scene1.mp4", "start": 0.0, "end": 4.8}],
-      "captions": [{"start": 0.2, "end": 2.4, "text": "Is your coffee bitter?"}]
+      "scenes": [{"file": "scene1.mp4", "start": 0.0, "end": 4.8, "focus": [0.3, 0.5]}],
+      "captions": [{"start": 0.2, "end": 2.4, "text": "Is your coffee bitter?", "y": 0.25}]
     }
 
 "start" and "end" of a scene are seconds inside its file. "speed" changes picture
 and voice together and keeps the tone of the voice; a scene can carry its own.
-Caption times are seconds of the final video, after speed and tightened pauses:
-run --check first to learn the final duration. Delivers the video with captions,
-the video without captions and an .srt file. Needs ffmpeg and ffprobe. Uses only
-the standard library of Python 3.9 or newer.
+"focus" is optional: where the subject is in that scene, as fractions of its width
+and height, so that a crop to another shape keeps it in the picture (the middle
+when left out). Caption times are seconds of the final video, after speed and
+tightened pauses: run --check first to learn the final duration. "y" is optional:
+where the middle of that one caption sits, as a fraction of the height counted
+from the top, to move it off a face. Delivers the video with captions, the video
+without captions and an .srt file. Needs ffmpeg and ffprobe. Uses only the
+standard library of Python 3.9 or newer.
 """
 import argparse
 import json
@@ -31,6 +35,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 # Short side of 1080 px: what Reels, TikTok and Shorts show without scaling down.
@@ -58,10 +63,20 @@ SPEED_WARNING = 1.3
 VOLUMES = {'ad': -9.0, 'social': -14.0, 'original': None}
 PEAK_CEILING = -1.0
 LOUDNESS_TOLERANCE = 0.5
+# A voice only gets louder up to a point. Past it, each decibel of gain raises the room and the breaths and
+# not the voice: stop when a decibel of gain gives less than MIN_RETURN of loudness, and never push more than
+# MAX_PUSH past the plain difference between the sound and the target.
+LEVEL_TRIES = 12
+MAX_STEP = 4.0
+MAX_PUSH = 12.0
+MIN_RETURN = 0.2
 # A pause is sound more than 34 dB under the loudest moment of the scene for more than 0.3 s.
 PAUSE_MIN = 0.3
 PAUSE_DROP = 34.0
 PAUSE_KEEP = 0.1                  # natural silence left on each side of a tightened pause
+EDGE = 0.05                       # silence this close to the start or the end of a scene touches it
+# Captions of a tall video stay inside what a 4:5 feed crop still shows, clear of the app buttons.
+CAPTION_TOP, CAPTION_BOTTOM = 0.17, 0.80
 PAUSE_FACTOR = 3.5                # a pause is sped up, never cut out: a cut makes hands and objects jump
 
 
@@ -75,15 +90,39 @@ def size(fmt):
     return SIZES[fmt]
 
 
+def letters(text):
+    """Room the text takes on a line: a wide letter (Chinese, Japanese, Korean) counts as two, a mark
+    that sits on another letter counts as none."""
+    return sum(0 if unicodedata.category(c)[0] == 'M' else 2 if unicodedata.east_asian_width(c) in 'WF' else 1
+               for c in text)
+
+
 def wrap(text, per_line):
-    """Split the text into lines of up to `per_line` letters, never inside a word."""
+    """Split the text into lines of up to `per_line` letters, never inside a word.
+
+    A run with no space in it that is longer than a whole line, as in Chinese, Japanese or Thai, is cut
+    where the line ends, never between a letter and its mark."""
     lines, current = [], ''
     for word in text.split():
-        if current and len(current) + 1 + len(word) > per_line:
+        if current and letters(current) + 1 + letters(word) > per_line:
             lines.append(current)
-            current = word
-        else:
-            current = (current + ' ' + word).strip()
+            current = ''
+        while letters(word) > per_line:                       # no spaces to break at: fill the line and go on
+            room = per_line - (letters(current) + 1 if current else 0)
+            cut = 0
+            while cut < len(word) and letters(word[:cut + 1]) <= room:
+                cut += 1
+            while 0 < cut < len(word) and unicodedata.category(word[cut])[0] == 'M':
+                cut -= 1
+            if cut == 0 and not current:
+                cut = 1                                       # one letter wider than the line still has to go somewhere
+            if cut:
+                lines.append((current + ' ' + word[:cut]).strip())
+                word = word[cut:]
+            else:
+                lines.append(current)
+            current = ''
+        current = (current + ' ' + word).strip()
     if current:
         lines.append(current)
     return lines
@@ -123,6 +162,23 @@ def total_duration(plan, pauses=None):
     return sum(frames(p) for p in pieces(plan, pauses)) / FPS
 
 
+def number(value, what):
+    """The value as a number, or a PlanError that names what is wrong in the plan."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise PlanError('%s must be a number of seconds, such as 4.8.' % what)
+    return value
+
+
+def focus(scene):
+    """Where the subject of the scene is, as fractions of its width and height. The middle when not said."""
+    point = scene.get('focus', [0.5, 0.5])
+    if (not isinstance(point, (list, tuple)) or len(point) != 2
+            or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in point)):
+        raise PlanError('"focus" must be two numbers from 0 to 1, such as [0.3, 0.5]: where the subject is, '
+                        'counted from the left and from the top.')
+    return point
+
+
 def check(plan, probes, pauses=None):
     """Return the list of warnings. Raise PlanError at the first problem that prevents assembling."""
     warnings = []
@@ -143,6 +199,9 @@ def check(plan, probes, pauses=None):
             raise PlanError('Scene %d: file "%s" was not found.' % (n, scene.get('file')))
         scene.setdefault('start', 0.0)
         scene.setdefault('end', probe['duration'])
+        number(scene['start'], 'Scene %d: "start"' % n)
+        number(scene['end'], 'Scene %d: "end"' % n)
+        focus(scene)
         if not 0 <= scene['start'] < scene['end']:
             raise PlanError('Scene %d: "start" must be smaller than "end".' % n)
         if scene['end'] > probe['duration'] + TOLERANCE:
@@ -169,8 +228,18 @@ def check(plan, probes, pauses=None):
     previous = 0.0
     per_line = STYLES[style]['per_line']
     for n, cap in enumerate(plan.get('captions') or [], 1):
-        if not str(cap.get('text', '')).strip():
+        if not isinstance(cap, dict) or not isinstance(cap.get('text'), str) or not cap['text'].strip():
             raise PlanError('Caption %d is empty.' % n)
+        number(cap.get('start'), 'Caption %d: "start"' % n)
+        number(cap.get('end'), 'Caption %d: "end"' % n)
+        if 'y' in cap:
+            y = cap['y']
+            if isinstance(y, bool) or not isinstance(y, (int, float)) or not 0.05 <= y <= 0.95:
+                raise PlanError('Caption %d: "y" must be a number from 0.05 to 0.95: where the middle of the '
+                                'caption sits, counted from the top.' % n)
+            if height > width * 1.5 and not CAPTION_TOP <= y <= CAPTION_BOTTOM:
+                warnings.append('Caption %d sits at %d%% of the height, outside what a 4:5 feed crop shows '
+                                '(%d%% to %d%%).' % (n, round(y * 100), CAPTION_TOP * 100, CAPTION_BOTTOM * 100))
         if not 0 <= cap['start'] < cap['end']:
             raise PlanError('Caption %d: "start" must be smaller than "end".' % n)
         if cap['start'] < previous - 0.001:
@@ -219,6 +288,8 @@ def ass(captions, width, height, style='standard'):
         if e['capitals']:
             text = text.upper()
         text = '\\N'.join(wrap(text.replace('{', '(').replace('}', ')'), e['per_line']))
+        if 'y' in cap:                                        # this caption only, moved off a face or a card
+            text = '{\\an5\\pos(%d,%d)}' % (width // 2, round(height * cap['y'])) + text
         begin, finish = _clock(cap['start'], '.')[1:-1], _clock(cap['end'], '.')[1:-1]
         lines.append('Dialogue: 0,%s,%s,Caption,%s' % (begin, finish, text))
     return header + '\n'.join(lines) + '\n'
@@ -241,12 +312,19 @@ def command(plan, probes, output, ass_file=None, pauses=None, sound=None):
     Without `sound`, the result carries the joined sound uncompressed, ready to be levelled.
     With `sound` (a finished audio file), only the picture is built and that file is copied in."""
     width, height = size(plan.get('format', '9:16'))
-    if plan.get('fit', 'cover') == 'cover':
-        fit = 'scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d' % (
+
+    def fit(scene):
+        if plan.get('fit', 'cover') != 'cover':
+            return 'scale=%d:%d:force_original_aspect_ratio=decrease:flags=lanczos,pad=%d:%d:(ow-iw)/2:(oh-ih)/2' % (
+                width, height, width, height)
+        cover = 'scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d' % (
             width, height, width, height)
-    else:
-        fit = 'scale=%d:%d:force_original_aspect_ratio=decrease:flags=lanczos,pad=%d:%d:(ow-iw)/2:(oh-ih)/2' % (
-            width, height, width, height)
+        x, y = focus(scene)
+        if (x, y) != (0.5, 0.5):                              # keep the subject in the picture, as far as the edge allows
+            cover += ':clip(iw*%.4f-%d\\,0\\,iw-%d):clip(ih*%.4f-%d\\,0\\,ih-%d)' % (
+                x, width // 2, width, y, height // 2, height)
+        return cover
+
     parts = pieces(plan, pauses)
     args, filters, joined = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y'], [], ''
     for i, piece in enumerate(parts):
@@ -256,7 +334,7 @@ def command(plan, probes, output, ass_file=None, pauses=None, sound=None):
         step = 'setpts=PTS-STARTPTS' if v == 1 else 'setpts=(PTS-STARTPTS)/%.4f' % v
         filters.append('[%d:v]trim=start=%.3f:end=%.3f,%s,%s,setsar=1,fps=%d,tpad=stop_mode=clone:stop_duration=0.2,'
                        'trim=end_frame=%d,setpts=PTS-STARTPTS,format=yuv420p[v%d]'
-                       % (i, piece['start'], piece['end'], step, fit, FPS, n, i))
+                       % (i, piece['start'], piece['end'], step, fit(plan['scenes'][piece['scene']]), FPS, n, i))
         joined += '[v%d]' % i
         if sound:
             continue
@@ -304,8 +382,15 @@ def probe(file):
     videos = [s for s in data.get('streams', []) if s.get('codec_type') == 'video']
     if not videos:
         return None
-    return dict(duration=float(data['format']['duration']), width=int(videos[0]['width']),
-                height=int(videos[0]['height']),
+    wide, tall = int(videos[0]['width']), int(videos[0]['height'])
+    turn = [side.get('rotation') for side in videos[0].get('side_data_list', []) if 'rotation' in side]
+    turn = turn[0] if turn else (videos[0].get('tags') or {}).get('rotate', 0)
+    try:
+        if abs(int(float(turn))) % 180 == 90:                 # a phone video stored lying down: ffmpeg turns it upright
+            wide, tall = tall, wide
+    except (TypeError, ValueError):
+        pass
+    return dict(duration=float(data['format']['duration']), width=wide, height=tall,
                 has_audio=any(s.get('codec_type') == 'audio' for s in data['streams']))
 
 
@@ -314,8 +399,8 @@ def has_filter(name):
     return any(line.split()[1:2] == [name] for line in r.stdout.splitlines())
 
 
-def find_pauses(file, start, end):
-    """Silences longer than PAUSE_MIN strictly inside start..end, as (start, end) in seconds of the file."""
+def silences(file, start, end):
+    """Every silence inside start..end, as (start, end) in seconds counted from `start`."""
     span = ['-ss', '%.3f' % start, '-t', '%.3f' % (end - start), '-i', str(file), '-vn']
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats'] + span + ['-af', 'volumedetect', '-f', 'null', '-'],
                        capture_output=True, text=True)
@@ -324,16 +409,55 @@ def find_pauses(file, start, end):
         return []
     noise = float(peak.group(1)) - PAUSE_DROP
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats'] + span + [
-        '-af', 'silencedetect=noise=%.1fdB:d=%.2f' % (noise, PAUSE_MIN), '-f', 'null', '-'],
+        '-af', 'silencedetect=noise=%.1fdB:d=%.2f' % (noise, EDGE), '-f', 'null', '-'],
         capture_output=True, text=True)
     starts = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', r.stderr)]
     ends = [float(x) for x in re.findall(r'silence_end: (-?[\d.]+)', r.stderr)]
-    found = []
-    for begin, finish in zip(starts, ends):
-        # Silence that touches the start or the end of the scene is trimmed with "start" and "end", not sped up.
-        if begin > 0.05 and finish < (end - start) - 0.05:
-            found.append((round(start + begin, 3), round(start + finish, 3)))
-    return found
+    ends += [end - start] * (len(starts) - len(ends))        # still silent when the scene ends
+    return [(max(0.0, begin), min(end - start, finish)) for begin, finish in zip(starts, ends)]
+
+
+def inner_pauses(found, start, end):
+    """Silences longer than PAUSE_MIN strictly inside the scene, as (start, end) in seconds of the file.
+
+    Silence that touches the start or the end of the scene is trimmed with "start" and "end", not sped up."""
+    return [(round(start + begin, 3), round(start + finish, 3)) for begin, finish in found
+            if finish - begin > PAUSE_MIN and begin > EDGE and finish < (end - start) - EDGE]
+
+
+def edge_silence(found, start, end):
+    """Seconds of silence at the very start and at the very end of the scene."""
+    lead = max([finish for begin, finish in found if begin <= EDGE], default=0.0)
+    tail = max([(end - start) - begin for begin, finish in found if finish >= (end - start) - EDGE], default=0.0)
+    return round(lead, 3), round(tail, 3)
+
+
+def find_pauses(file, start, end):
+    """Silences longer than PAUSE_MIN strictly inside start..end, as (start, end) in seconds of the file."""
+    return inner_pauses(silences(file, start, end), start, end)
+
+
+def join_notes(plan, edges):
+    """Warnings for dead time the pause tightening cannot reach: where two scenes meet and where the video starts.
+
+    `edges` maps a scene number to its (silence at the start, silence at the end), in seconds of the file."""
+    notes, scenes = [], plan['scenes']
+    lead = edges.get(0, (0.0, 0.0))[0]
+    if lead / speed(plan, scenes[0]) > PAUSE_MIN:
+        notes.append('The video starts with %.2f s before the first sound. Unless the picture needs that time, '
+                     'set "start" of scene 1 near %.2f.' % (lead / speed(plan, scenes[0]),
+                                                           scenes[0]['start'] + lead - EDGE))
+    for n in range(len(scenes) - 1):
+        tail, lead = edges.get(n, (0.0, 0.0))[1], edges.get(n + 1, (0.0, 0.0))[0]
+        gap = tail / speed(plan, scenes[n]) + lead / speed(plan, scenes[n + 1])
+        if gap > PAUSE_MIN:
+            notes.append('%.2f s with no sound where scenes %d and %d meet (%.2f s at the end of scene %d, %.2f s '
+                         'at the start of scene %d, in seconds of the files). Tightening does not reach the edges '
+                         'of a scene: unless the picture needs that time, set "end" of scene %d near %.2f and '
+                         '"start" of scene %d near %.2f.'
+                         % (gap, n + 1, n + 2, tail, n + 1, lead, n + 2, n + 1, scenes[n]['end'] - tail + PAUSE_KEEP,
+                            n + 2, scenes[n + 1]['start'] + max(0.0, lead - EDGE)))
+    return notes
 
 
 def measure(file):
@@ -351,32 +475,60 @@ def measure(file):
 def level(source, sound, target):
     """Write `sound` (AAC) from the sound of `source`, at `target` LUFS with the peak under the ceiling.
 
-    The peak is measured in the encoded file, because the encoder raises it. Returns (LUFS, dBTP) or None."""
+    The peak is measured in the encoded file, because the encoder raises it. Returns (LUFS, dBTP) or None.
+    When the target cannot be reached, the closest try with the peak under the ceiling is the one delivered:
+    past a point more gain only raises the room and the breaths, and the search stops there."""
     encode = ['-c:a', 'aac', '-b:a', '192k', '-aac_pns', '0']   # the noise substitution tool can add a click
     base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(source), '-vn']
     start = measure(source)
     if target is None or start is None:
         subprocess.run(base + encode + [str(sound)], check=True)
         return measure(sound)
-    gain, ceiling, result = target - start[0], PEAK_CEILING - 1.0, None
-    for _ in range(10):
+
+    def attempt(gain, ceiling):
         # A light compressor makes the voice full and even; the limiter holds the peaks while the gain goes up.
         chain = ('acompressor=threshold=-18dB:ratio=3:attack=3:release=80,volume=%.2fdB,'
                  'alimiter=limit=%.4f:attack=4:release=60:level=disabled' % (gain, 10 ** (ceiling / 20)))
         subprocess.run(base + ['-af', chain] + encode + [str(sound)], check=True)
-        result = measure(sound)
+        return measure(sound)
+
+    plain = target - start[0]
+    gain, ceiling = plain, PEAK_CEILING - 1.0
+    best = previous = result = None      # best: (distance from the target, gain, ceiling, result)
+    used = (gain, ceiling)
+    for _ in range(LEVEL_TRIES):
+        used, result = (gain, ceiling), attempt(gain, ceiling)
         if result is None:
             return None
         over = result[1] - PEAK_CEILING
         if over > 0:
             ceiling -= over + 0.2             # the encoder pushed the peak past the ceiling: hold it lower
             continue
-        if abs(result[0] - target) <= LOUDNESS_TOLERANCE / 2:
+        if over < -0.8 and best is None:
+            ceiling += min(0.4, -over - 0.5)  # room left under the ceiling on the first good try: use it once
+        miss = target - result[0]
+        if best is None or abs(miss) < best[0]:
+            best = (abs(miss), used[0], used[1], result)    # the gain and the ceiling this try was made with
+        if abs(miss) <= LOUDNESS_TOLERANCE / 2:
             break
-        if over < -0.5:
-            ceiling += min(0.4, -over - 0.3)  # room left under the ceiling: let the limiter work less
-        gain += (target - result[0]) * 1.3
-    return result
+        if miss < 0:
+            previous, gain = None, gain + miss    # too loud: come straight down
+            continue
+        gave = 0.5                            # loudness one more decibel of gain gives, until it is measured
+        if previous and previous[2] == ceiling and gain - previous[0] > 0.5:
+            gave = (result[0] - previous[1]) / (gain - previous[0])
+            if gave < MIN_RETURN and miss > 1.0:
+                break                         # far from the target and more gain no longer makes the voice louder
+        step = min(MAX_STEP, miss / min(1.0, max(gave, MIN_RETURN)), plain + MAX_PUSH - gain)
+        if step < 0.3:
+            break
+        previous = (gain, result[0], used[1])
+        gain += step
+    if best is None:
+        return result                         # every try passed the ceiling: the caller warns about the peak
+    if used != best[1:3]:
+        attempt(best[1], best[2])             # the file on disk must be the best try, not the last one
+    return best[3]
 
 
 def assemble(plan_file, only_check=False):
@@ -394,10 +546,17 @@ def assemble(plan_file, only_check=False):
         scene['file'] = str((folder / str(scene.get('file', ''))).resolve())
     probes = {s['file']: probe(s['file']) for s in plan.get('scenes') or []}
     warnings = check(plan, probes)
-    pauses = {}
+    output = folder / str(plan.get('output', 'final-video.mp4'))
+    for n, scene in enumerate(plan['scenes'], 1):
+        if output.resolve() == Path(scene['file']):
+            raise PlanError('"output" is the file of scene %d. Choose another name: the originals are kept.' % n)
+    pauses, edges = {}, {}
     for n, scene in enumerate(plan['scenes']):
         if probes[scene['file']]['has_audio']:
-            pauses[n] = find_pauses(scene['file'], scene['start'], scene['end'])
+            quiet = silences(scene['file'], scene['start'], scene['end'])
+            pauses[n] = inner_pauses(quiet, scene['start'], scene['end'])
+            edges[n] = edge_silence(quiet, scene['start'], scene['end'])
+    warnings += join_notes(plan, edges)
     found = [dict(scene=n + 1, start=a, seconds=round(b - a, 2)) for n in sorted(pauses) for a, b in pauses[n]]
     tighten = bool(plan.get('tighten_pauses'))
     if not tighten:
@@ -415,7 +574,6 @@ def assemble(plan_file, only_check=False):
         report['duration_before'] = round(untouched, 2)
     if only_check:
         return report
-    output = folder / plan.get('output', 'final-video.mp4')
     clean = output.with_name(output.stem + '-no-captions' + output.suffix) if captions else output
     raw, sound = folder / '_joined.mkv', folder / '_sound.m4a'
     try:
@@ -429,8 +587,8 @@ def assemble(plan_file, only_check=False):
         else:
             report['loudness'] = dict(lufs=round(loud[0], 1), true_peak=round(loud[1], 1))
             if target is not None and abs(loud[0] - target) > LOUDNESS_TOLERANCE:
-                warnings.append('Loudness ended at %.1f LUFS, not at %.0f: the sound did not allow more.'
-                                % (loud[0], target))
+                warnings.append('Loudness ended at %.1f LUFS, not at %.0f: past that, more volume only raised '
+                                'the background and the breaths. Listen before delivering.' % (loud[0], target))
             if loud[1] > PEAK_CEILING + 0.05:
                 warnings.append('The peak is at %.1f dBTP, above %.0f. Listen for distortion.'
                                 % (loud[1], PEAK_CEILING))

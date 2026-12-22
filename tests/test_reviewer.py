@@ -30,10 +30,19 @@ class TestMeasures(unittest.TestCase):
         for loud in (-12.0, -40.0):                                      # a loud file and a very quiet one
             db = [loud] * 200 + [loud - 50] * 60 + [loud] * 200 + [loud - 50] * 20 + [loud] * 100
             report = c.sound_report(db, seams=(1.0, 2.3))
-            self.assertEqual(report['pauses'], [dict(at=2.0, seconds=0.6)], loud)   # the 0.2 s gap is fine
+            self.assertEqual(report['pauses'], [dict(at=2.0, seconds=0.6, level_db=loud - 50)], loud)   # the 0.2 s gap is fine
             self.assertEqual(report['seams_on_sound'], [1.0])            # 2.3 s falls inside the silence
             self.assertTrue(report['starts_on_sound'] and report['ends_on_sound'])
             self.assertAlmostEqual(report['speaking_seconds'], 5.0)
+
+    def test_music_all_the_way_gives_no_false_pause(self):
+        # a voice over a music bed only 12 dB under it: the dips are music, not silence, and nothing can be told
+        db = [-12.0] * 200 + [-24.0] * 80 + [-12.0] * 200 + [-24.0] * 80 + [-12.0] * 100
+        report = c.sound_report(db)
+        self.assertTrue(report['steady_background'])
+        self.assertEqual(report['pauses'], [])
+        self.assertFalse(c.sound_report([-12.0] * 200 + [-60.0] * 80 + [-12.0] * 200)['steady_background'])
+        self.assertEqual(c.sound_report([])['pauses'], [])              # a sound track with nothing in it
 
     def test_pace_windows(self):
         even = talk(6, 0, 40)
@@ -50,6 +59,21 @@ class TestMeasures(unittest.TestCase):
         self.assertEqual(c.compare('Is your coffee bitter?', words), [dict(at=1.3, script='bitter', heard='better')])
         self.assertEqual(c.compare('is YOUR coffee, better', words), [])
         self.assertEqual(c.tokens('¿Está bien? Sí.'), ['está', 'bien', 'sí'])
+
+    def test_words_in_every_script(self):
+        self.assertEqual(c.tokens('हिन्दी में बोलो'), ['हिन्दी', 'में', 'बोलो'])        # vowel signs stay with their letters
+        self.assertEqual(c.tokens('東京に行きます。'), list('東京に行きます'))           # no spaces: letter by letter
+        self.assertEqual(len(c.tokens('สวัสดีครับ')), 7)                                # a mark stays with its letter
+        # the transcriber cuts an unspaced script where it likes: the same sentence must not look different
+        heard = [(0.0, 0.5, '東京', 0.9), (0.5, 0.8, 'に', 0.9), (0.8, 1.6, '行きます', 0.9)]
+        self.assertEqual(c.compare('東京に行きます。', heard), [])
+        self.assertEqual(c.compare('大阪に行きます。', heard), [dict(at=0.0, script='大 阪', heard='東 京')])
+
+    def test_zoom_is_read_before_anything_runs(self):
+        self.assertEqual(c.zoom_box('6.0:0.55,0.2,0.3,0.3'), (0.55, 0.2, 0.3, 0.3, 6.0))
+        for bad in ('6.0', '6.0:0.5,0.5', 'six:0,0,1,1', '3.0:0.9,0.9,0.5,0.5'):
+            with self.assertRaises(ValueError, msg=bad):
+                c.zoom_box(bad)
 
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'ffmpeg is not installed')
@@ -93,17 +117,18 @@ class TestVideo(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             old, new = folder / 'old.mp4', folder / 'new.mp4'
-            # 6 s with a hard cut at 3 s (the picture turns into a red field) and the picture frozen from 1 s to 2 s
+            # 6 s with a hard cut at 3.067 s (the picture turns into a red field) and the picture frozen from
+            # 1 s to 2 s. The cut sits on a frame whose time rounds up, the case that used to shift the strip.
             base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi',
                     '-i', 'testsrc=size=270x480:rate=30:duration=6', '-c:v', 'libx264', '-preset', 'ultrafast',
                     '-pix_fmt', 'yuv420p']
-            cut = "drawbox=t=fill:color=red:enable='gte(t,3)',split[a][b];[a][b]freezeframes=first=30:last=60:replace=30"
+            cut = "drawbox=t=fill:color=red:enable='gte(t,3.05)',split[a][b];[a][b]freezeframes=first=30:last=60:replace=30"
             subprocess.run(base[:-6] + ['-vf', cut] + base[-6:] + [str(old)], check=True)
             # the fix: the same video with a box drawn from 4 s to 4.5 s, nothing else touched
             subprocess.run(base[:-6] + ['-vf', cut + ",drawbox=x=20:y=20:w=80:h=80:t=fill:color=blue:"
                                         "enable='between(t,4,4.5)'"] + base[-6:] + [str(new)], check=True)
             report = c.review(old, sheet_folder=folder / 'a', zooms=['3.0:0.25,0.25,0.5,0.5'])
-            self.assertTrue(any(abs(t - 3.0) < 0.05 for t in report['picture']['cuts']), report['picture']['cuts'])
+            self.assertTrue(any(abs(t - 3.067) < 0.02 for t in report['picture']['cuts']), report['picture']['cuts'])
             self.assertTrue(any(abs(f['at'] - 1.0) < 0.1 for f in report['picture']['frozen']), report['picture'])
             self.assertIn('freezes', ' '.join(report['problems']))
             self.assertIn('video-editor', [w['send_to'] for w in report['work_orders']])
@@ -117,6 +142,76 @@ class TestVideo(unittest.TestCase):
             self.assertTrue(Path(diff['sheets'][0]).exists())
             with self.assertRaises(ValueError):
                 c.review(old, zooms=['3.0:0.9,0.9,0.5,0.5'], sheet_folder=folder / 'c')
+            with self.assertRaises(ValueError):
+                c.review(old, before=old)                                # pictures need a folder: said at once
+            # the strip of the cut: two frames of the old shot, then the first two of the red one
+            strip = next(x for x in report['sheets'] if Path(x).name.startswith('cut-0003.0'))
+            self.assertEqual(self.reds(strip), [False, False, True, True])
+
+    def reds(self, strip):
+        """For each of the four frames of a cut strip, whether it is the plain red field."""
+        size = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
+                               str(strip)], capture_output=True, text=True, check=True).stdout.strip().split(',')
+        width, height = int(size[0]), int(size[1])
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(strip), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                             capture_output=True, check=True).stdout
+        out = []
+        for n in range(4):
+            x = 160 + n * 326                                            # middle of each 320 px frame, 6 px apart
+            spots = [raw[(y * width + x + dx) * 3:(y * width + x + dx) * 3 + 3]
+                     for y in (height // 4, height // 2, 3 * height // 4) for dx in (-90, 0, 90)]
+            out.append(all(r > 180 and g < 80 and b < 80 for r, g, b in spots))
+        return out
+
+    def test_before_after_when_the_fix_changed_the_length(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            old, new = folder / 'old.mp4', folder / 'new.mp4'
+            base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi',
+                    '-i', 'testsrc=size=270x480:rate=30:duration=6']
+            write = ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', '-pix_fmt', 'yuv420p']
+            subprocess.run(base + write + [str(old)], check=True)
+            # the fix: half a second trimmed out at 4 s, as when the editor moves a cut. The rest is the same picture.
+            subprocess.run(base + ['-vf', "select='not(between(t,4,4.49))',setpts=N/FRAME_RATE/TB"] + write
+                           + [str(new)], check=True)
+            report = c.review(new, sheet_folder=folder / 'sheets', before=old)
+            diff = report['before_after']
+            self.assertAlmostEqual(diff['seconds_longer'], -0.5, delta=0.05)
+            self.assertEqual(len(diff['changed']), 1, diff)
+            part = diff['changed'][0]
+            self.assertAlmostEqual(part['start'], 4.0, delta=0.07)       # same picture up to the trim
+            self.assertAlmostEqual(part['end'], 4.0, delta=0.07)         # and again right after it
+            self.assertAlmostEqual(part['was_end'], 4.5, delta=0.07)     # what left was 4.0 to 4.5 s of the old one
+            self.assertIn('in the version before', ' '.join(report['look']))
+            self.assertIn('only the picture was compared', ' '.join(report['not_checked']))
+
+    def test_old_sheets_do_not_pass_for_the_new_video(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name, seconds in (('long.mp4', 40), ('short.mp4', 6)):
+                subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i',
+                                'testsrc=size=90x160:rate=5:duration=%d' % seconds, '-c:v', 'libx264', '-preset',
+                                'ultrafast', '-pix_fmt', 'yuv420p', str(folder / name)], check=True)
+            first = c.review(folder / 'long.mp4', sheet_folder=folder / 'sheets')['sheets']
+            self.assertEqual(len([x for x in first if 'second-by-second' in x]), 2)       # 32 s a sheet
+            again = c.review(folder / 'short.mp4', sheet_folder=folder / 'sheets')['sheets']
+            self.assertEqual(len([x for x in again if 'second-by-second' in x]), 1)
+            self.assertEqual(len(list((folder / 'sheets').glob('second-by-second-*.jpg'))), 1)
+
+    def test_a_pause_on_a_join_is_sent_to_the_scene_edges(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / 'v.mp4'
+            # 6 s of tone with room noise under it; silent from 1 s to 1.6 s and from 2.8 s to 3.4 s; a cut at 3 s
+            subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
+                            '-f', 'lavfi', '-i', 'testsrc=size=270x480:rate=30:duration=6',
+                            '-f', 'lavfi', '-i', 'sine=frequency=300:duration=6',
+                            '-vf', "drawbox=t=fill:color=red:enable='gte(t,3)'",
+                            '-af', "volume='if(between(t,1,1.6)+between(t,2.8,3.4),0,0.3)':eval=frame",
+                            '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+                            '-shortest', str(video)], check=True)
+            orders = {round(w['at'], 1): w['fix'] for w in c.review(video)['work_orders'] if w['at']}
+            self.assertIn('tighten_pauses) or cut it', orders[1.0])      # inside a scene: the pause is sped through
+            self.assertIn('sits on a join', orders[2.8])                 # on a join: the scene edges move
 
 
 if __name__ == '__main__':
