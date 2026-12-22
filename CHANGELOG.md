@@ -1,5 +1,17 @@
 # Click Studios Skills
 
+## 2.4.1
+
+A review of the Producer, Scriptwriter, Opening creator, Ad spy and Director against what the Click Studios connection really does.
+
+- The customer's own photo. A photo only attached in the chat has no address the generator can open. The Director, the Ad spy and the five video recipes now ask the customer to send it once in Click Studios (My creations, Elements, New element) and never invent an address.
+- Where a saved alias works. It is only replaced in a video request, with a model that takes reference images and with no opening image in the same request; in an image request the approved images go by address. Before, an alias written in an image request was charged and came out with another face. Fixed in the Director, the Ad spy, Animated story and Viral trend.
+- Director: the short order of a request now matches the generation rules (style first, one line per shot, technical exclusions only), the spare silence at the end of a scene is two seconds everywhere, and the voice reference is described the way the connection takes it.
+- Director: a refusal by the generator is first read as possibly right. Only a harmless scene is reworded, once.
+- Producer: the board has a review line and the Producer passes the Reviewer's work orders on. The Scriptwriter and the Opening creator say how to answer one.
+- Ad spy: a table says which demands apply to each of the 16 ready formats. `compare_pace.py` points out a different number of cuts, which made the entrance strips compare different moments without saying so.
+- Scriptwriter: the list of what does not go in a paid ad no longer assumes one kind of product.
+
 ## 2.4.0
 
 The reviewer sends the work back until the video is good.

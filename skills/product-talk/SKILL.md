@@ -12,7 +12,7 @@ To create the video in which someone talks to the camera, as if it were recorded
 1. **Define the person and the manner.** Who speaks (age, style, accent)? Is it an everyday selfie or a polished presenter? Where are they (kitchen, car, shop)? If a saved character already exists, use the same one.
 2. **Write the line.** Short text, the way people talk, with no advert feel. Count 2 to 3 words a second and leave half a second of silence before and one second after. An 8-second video holds about 18 words. A longer line becomes two scenes. Show the line and ask for the ok before generating, because the line comes out exactly as written.
 3. **Build the scene.** It starts with the problem or the reaction, shows the product in hand and ends with what the person thought. Selfie: eyes on the lens, a believable stretched arm, the light of the place, small pauses. Presenter: camera at eye level, one gesture per idea.
-4. **Real product.** If the person sent a photo of the product, use it as reference. The product does not change hand or colour in the middle of the scene.
+4. **Real product.** If the person sent a photo of the product, use it as reference. A photo only attached in the chat usually has no address the generator can open: ask the person to send it once at clickstudios.ai (My creations, Elements, New element) and find it with `list_elements`. Never invent an address. The product does not change hand or colour in the middle of the scene.
 5. **Check.** Listen word by word, look at mouth, fingers and label. If a word came out wrong, redo only that scene.
 
 ## Limits

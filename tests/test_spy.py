@@ -45,6 +45,14 @@ class TestCompare(unittest.TestCase):
         self.assertIn('lower left', problems[0])
         self.assertIn('lower right', problems[1])
 
+    def test_a_different_number_of_cuts_is_pointed_out(self):
+        # Shorter copy with one scene missing: the cuts per 10 s still pass, so the count has to be said.
+        report = compare_pace.compare(video(6.2, 3, 10.0), video(5.1, 2, 10.0))
+        self.assertEqual(report['problems'], [])
+        self.assertTrue(any('2 cuts against 3' in line and 'paired in order' in line for line in report['look']))
+        same = compare_pace.compare(video(6, 3, 10.0), video(6, 3, 10.0))
+        self.assertFalse(any('cuts against' in line for line in same['look']))
+
     def test_reference_without_cuts_does_not_divide_by_zero(self):
         report = compare_pace.compare(video(6, 0, 0.0), video(6, 2, 3.0))
         self.assertIsNone(report['ratios']['cuts'])

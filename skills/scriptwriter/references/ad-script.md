@@ -24,7 +24,7 @@ Read this file when the video is a paid ad or a sales video. A good script is th
 
 ## Building from sentences that already sold
 
-Sort the proven sentences by job: hook, bridge, what the product is, list of what is included, guarantee, scarcity, price, call to action. A standard order for a 2 to 3 minute ad with testimonials:
+Sort the proven sentences by job: hook, bridge, what the product is, list of what is included, guarantee, scarcity, price, call to action. A standard order for an ad of about 3 minutes with testimonials:
 
 | # | Block | Time | What is on screen |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Rules:
 
 ## Beginning, middle and end
 
-- **Beginning.** A hook that says whose story it is, or asks the right question of the viewer, in the first second, with the person in the middle of the problem and a number on screen. Never start in the middle of a line. A narrator never speaks someone else's sentence as if it were their own: they tell it in the third person, and the other person's sentence appears written in a bubble.
+- **Beginning.** A hook that says whose story it is, or asks the right question of the viewer, in the first second, with the person in the middle of the problem and a number from their own story on screen (an age, a count, how long it has lasted). Never an invented number. Never start in the middle of a line. A narrator never speaks someone else's sentence as if it were their own: they tell it in the third person, and the other person's sentence appears written in a bubble.
 - **Middle.** The pain gets worse in three steps down to a rock bottom. The turn has a reason inside the scene (someone explaining, a recommendation), not only "picked up the phone". Someone doubts, and the answer is the guarantee. The path shows: the form, the plan, the routine, "the first week nothing happened, but I kept going". After the benefits, do not jump to the list of what is included: a bridge of questions comes first ("Do you want...? For that, you need...").
 - **End.** What is included, the guarantee, a single request for action and the close. Nothing is attached after the call to action, and the request does not change halfway ("comment X" and then "tap the link"). In a story, the offer does not come before about 50 seconds, and the payoff lasts 20 seconds or more, mirroring the opening. The seller ends by explicitly inviting to the next step: the last sentence has the object and an action.
 - Sentences about what is included come complete ("Look at everything that is included in my programme"), never loose.
@@ -62,7 +62,7 @@ Fill it in before anything is generated.
 
 | Question | Required answer |
 |---|---|
-| What appears in the first second? | The person in the middle of the problem, with a number on screen |
+| What appears in the first second? | The person in the middle of the problem, with a number from their own story on screen |
 | At which second does the offer enter? | Story: about 50 s or later. Short offer: what the winning ad does |
 | Does the pain get worse? | Three steps, ending at a rock bottom |
 | Why does the turn happen? | A reason inside the scene |
@@ -101,4 +101,4 @@ Questions, guarantee, price and call to action: one standard text per product, n
 
 ## What does not go in a paid ad
 
-A new medical promise, guilt, a before and after of a child, a dose or a number of doses, the promise of a physical kit when the product is digital, the price on screen when the product's rule is not to show it, and any argument that is not on the sales page.
+A health promise the sales page does not make, guilt, a before and after that is not the customer's own real picture (and never of a child), doses or quantities of a medicine or supplement, a physical item promised when the product is digital, the price on screen when the person asked not to show it, and any argument that is not on the sales page.

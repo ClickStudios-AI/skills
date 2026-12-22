@@ -22,13 +22,14 @@ Read this file before writing the request of a scene with speech, a scene with a
 - One result per request. Generate another take only of what came out wrong.
 - A scene that starts from a finished frame and has no speech can use a cheaper, faster model. A scene with speech in sync with the mouth needs the model that generates voice and picture together. Choose from the catalog of the day and say why.
 - Check that every reference named in the request is attached, in the same order. If one is missing, stop.
+- A reference is an address the generator can open, or a saved alias. An alias is only replaced in a video request, with a model that lists reference images in the catalog and with no opening image in the same request. In an image request, and when animating from an opening image, send the addresses of the approved images and write no alias. A photo only attached in the chat has no address: the person sends it once at clickstudios.ai (My creations, Elements, New element).
 
 ## Pilot and retakes
 
 - Generate the first scene and check it before the others. In a batch of videos, one whole video is finished before the rest is generated.
 - Redo **only the shot** that failed, as a short clip of 4 to 8 seconds, never the whole scene.
 - At most **two retakes per line.** After that, change the word or cut it.
-- A technical failure is sent again as it is. A refusal by the filter is a matter of vocabulary: change the word without changing the scene or the line. At most three attempts per scene; then say so and propose another way.
+- A technical failure is sent again as it is. A refusal by the filter of a harmless scene is usually a matter of vocabulary: change the word without changing the scene or the line. At most three attempts per scene; then say so and propose another way.
 
 ## The request, block by block
 
@@ -58,7 +59,7 @@ A short line 2 seconds. A testimonial read aloud 5 to 7. A reaction 2 to 3.5. A 
 ## Voice
 
 - **Describe prosody, not timbre:** where the pitch climbs and falls inside a sentence, where the volume swells, which word stretches. Close with "never flat, never even, never recited, never robotic". Never calm, measured, even or neutral.
-- **The same voice from start to finish.** For a new presenter, generate the first clip with no voice reference, cut 10 clean seconds of it and use them as the voice reference of every other clip.
+- **The same voice from start to finish.** Use the same voice paragraph in every request. When the model lists reference audio in the catalog, also send one voice sample in every scene: a sound file at an address the generator can open, of the kind and length the catalog states. A voice clip generated here has such an address; a piece cut out of a video on a computer does not. Approve the sample by ear before using it.
 - **Mouth and sound only match in the clip's own sound.** Never lay a separately generated voice file over a generated scene.
 - **A voice generated apart from the picture** (narration) uses the best voice model the catalog has, with the cost said first. A cheap voice is heard at once, and using one as a reference spoils everything made from it.
 - When the format has a character voice, ask for expression: a shout, mockery, despair, a stretched vowel.
@@ -83,9 +84,11 @@ A short line 2 seconds. A testimonial read aloud 5 to 7. A reaction 2 to 3.5. A 
 
 ## When the generator refuses
 
-- A real person: avoid words that state it (real person, photograph, live action) and age with nationality of an anonymous person. Describe the kind of footage instead.
+Some refusals are right: the face or voice of a real person who did not agree, a child in a risky situation, real violence, another company's brand. Those are answered by changing the scene, never by looking for words that pass. The lines below are for a harmless scene that tripped on a word. Reword once; if it is refused again, tell the person.
+
+- An invented presenter read as a real person: describe the kind of footage and the look of the character, and leave out words such as real person or photograph, and an age next to a nationality.
 - A child next to an adult: standing beside, never held, on a lap or hugged.
-- Violence: avoid scream, punch, slam, fury, rage.
+- An argument or a strong emotion read as violence: avoid scream, punch, slam, fury, rage, and describe the body instead.
 
 ## Checklist before sending
 
