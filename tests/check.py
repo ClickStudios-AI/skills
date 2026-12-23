@@ -179,6 +179,17 @@ class TestStudio(unittest.TestCase):
         self.assertIn('look sample',producer)
         self.assertIn('A yes to the budget is not a yes to the look',producer)
         self.assertIn('The look is approved on one sample',(ROOT/'skills/producer/references/gates.md').read_text(encoding='utf8'))
+    def test_every_skill_says_who_is_working(self):
+        """Every skill tells the person, in one line, that it is the one working; the Producer says who is left out."""
+        line=None
+        for name in ALL:
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            found=[x for x in s.splitlines() if x.startswith('**Say who is working.**')]
+            self.assertEqual(len(found),1,name)
+            line=line or found[0]
+            self.assertEqual(found[0],line,name)
+        self.assertIn('never name one you did not open',line)
+        self.assertIn('who will not',(ROOT/'skills/producer/SKILL.md').read_text(encoding='utf8'))
     def test_keep_it_moving(self):
         """The five rules against a still video are the same text wherever a video is planned, shot, joined or reviewed,
         the change of picture is made without a new generation, and the Reviewer sends a still video back."""

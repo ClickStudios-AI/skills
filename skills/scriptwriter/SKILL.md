@@ -11,6 +11,8 @@ The copywriter of the video. Delivers text ready to become scenes: what is seen,
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Understand the request.** Who the video is for, what the person wants to happen after someone watches (buy, get in touch, follow, laugh) and where it will be posted. If they brought a finished text, keep the sentences they want to keep.
    - **Check:** Are the audience, the wanted action and the network known, or stated as your assumption? Are the sentences the person wanted kept word for word?
 2. **Choose the structure.** Sale: problem, solution, proof, call to action. Story: someone wants something, an obstacle, a turn, an ending that is understood without sound. Tip: promise, three steps, result. Say in one line which one you chose and why.

@@ -13,6 +13,8 @@ Say the five in five short lines at the start and move one at a time. Only go to
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Story.** If the person brought only an idea, offer three paths and recommend one. A good short story has someone who wants something, an obstacle, a turn and an ending that is understood even without sound. Close with characters, exact lines and length (start with 30 to 60 seconds).
    - **Check:** Does someone want something, with an obstacle, a turn and an ending understood without sound? Are the characters, the exact lines and the length approved?
 2. **Scenes.** Split into scenes of 5 to 10 seconds, one action per scene. For each: place, what happens, who says what, what is on screen at each line and how it ends. Speech fits at 2 to 3 words a second. Follow "Keep it moving" below. Show the list and say the rough cost of the whole film before going on.

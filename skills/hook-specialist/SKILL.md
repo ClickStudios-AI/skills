@@ -11,6 +11,8 @@ The first two seconds decide whether the video is watched. This skill creates se
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **See the video or the script.** Understand what the video delivers in the middle and at the end. The hook can only promise what the rest keeps.
    - **Check:** Do you know what the middle and the end deliver, from the video or the script and not from a guess?
 2. **Create six openings of different kinds.** One by action (the thing already happening), one by question, one by broken expectation, one by the result shown first, one by the common mistake ("you are doing this wrong") and one silent scene (see "The silent opening" below). Each with the image, the line and the on-screen text; the silent one has no line.

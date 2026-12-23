@@ -11,6 +11,8 @@ To create the video in which someone talks to the camera, as if it were recorded
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Define the person and the manner.** Who speaks (age, style, accent)? Is it an everyday selfie or a polished presenter? Where are they (kitchen, car, shop)? If a saved character already exists, use the same one.
    - **Check:** Are the speaker, the manner and the place defined? Is a saved character reused when one exists? Is it nobody real without permission?
 2. **Write the line.** Short text, the way people talk, with no advert feel. Count 2 to 3 words a second and leave half a second of silence before and one second after. An 8-second video holds about 18 words. A longer line becomes two scenes. Show the line and ask for the ok before generating, because the line comes out exactly as written.
