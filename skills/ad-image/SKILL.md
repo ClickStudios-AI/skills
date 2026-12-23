@@ -13,6 +13,8 @@ Every picture answers three questions before it leaves. **Would someone who neve
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Understand in a few questions, one at a time.** What is sold and to whom? What is the offer: price, old price, deadline? Which real photos exist: the product, everything that comes with it, the person behind it? Where will it run: feed, story or a chat message? Use everything the person already sent.
    - **Check:** Are the product, the buyer, the offer, the real photos and where it runs known, with nothing asked twice?
 2. **One message.** The title says what the product is and for whom. It does not open with a problem and hand the product over as the cure.

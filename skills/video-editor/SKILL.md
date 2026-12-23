@@ -40,6 +40,8 @@ The program does not fix an error inside a scene and does not choose the music. 
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Gather the files.** List the scenes in order, with the length of each. If the person only has the addresses of the generations, download the files when you can, or ask them to send them.
    - **Check:** Is every scene listed in order with its length, from files you really have?
 2. **Cut on the gesture.** Every cut lands at the end of an action and never in the middle of a word. Remove the dead time at the start and at the end of each scene.

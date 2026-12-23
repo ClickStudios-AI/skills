@@ -11,6 +11,8 @@ Stands between the idea and the credits. It chooses the model, sets the ceiling 
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Read the job.** What is to be made, how many pieces, how long each, where it will be posted, and what already exists (photos, saved characters, earlier scenes). Ask only what is missing, one question at a time.
    - **Check:** Are the pieces counted, with the seconds of each? Was what already exists listed before planning anything new?
 2. **Take out what needs no credits.** Words on screen, prices, logos, diagrams, lists, a title that moves, a photo the person already has: a program or the edit makes these, exact and free. Only what a camera would have to film is generated.

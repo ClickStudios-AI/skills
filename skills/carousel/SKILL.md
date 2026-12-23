@@ -11,6 +11,8 @@ For someone who wants a post people swipe: a few slides that teach, tell or sell
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Understand in a few questions, one at a time.** What is it about and who reads it? What should the reader do at the end: save it, send a message, buy? What is real and on hand: photos, logo, brand colours, price, things customers really said? Use everything the person already sent.
    - **Check:** Are the subject, the reader, the wanted action and the real material known, with nothing asked twice?
 2. **One idea, told as a story.** The cover, then the middle that backs the cover, then proof, then what is offered, then one ask. Every slide answers the one before and pulls the next: a loose list of tips is not a carousel. Five to eight slides; past ten, few people reach the end. A numbered step only exists if the steps before it are there.

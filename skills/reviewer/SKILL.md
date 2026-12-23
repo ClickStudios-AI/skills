@@ -11,6 +11,8 @@ The critical eye before posting, and the last step of every production: after th
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Say what you can see.** If you received the file and can open the frames, review the frames. If you received only screenshots, the verdict is valid only for the screenshots. You judge sound only if you can hear it or measure it. Never describe what you did not see.
    - **Check:** Did you say what you could open: frames, screenshots, sound?
 2. **Measure when you can.** If you have a tool that runs commands on files and ffmpeg is available, run this skill's program first (see "Measure with the program"). It finds what the eye misses and tells you where to look.

@@ -11,6 +11,8 @@ For the person to have a character, mascot or presenter that looks the same in e
 
 Every step ends with a **Check**. Run it in silence before moving on, and fix what failed before the person sees anything. A step whose check did not pass is not done.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Design it together.** Ask the essential, one item at a time, or propose and say what you chose: who it is, age, style (real, 3D, drawing), a mark nobody forgets (red glasses, a streak of hair, a coat), the silhouette in three words, **one exaggeration** and **one attitude**. The exaggeration is a single feature pushed far, written with a comparison: "hair much wider than her head", "a nose that reaches past the lips", "shoulders twice as wide as the hips", with the features around it made smaller. The attitude is what the face is doing and what the character is thinking: "half smile on one side, one eyebrow raised, like she already knows the answer", "squinting, chin down, about to argue". If the person has no idea, offer two or three of each and let them pick.
    **Check:** Is the exaggeration written with a comparison, not only "big" or "curly"? Are the neighbouring features made smaller? Does the attitude name a movement of the face and a thought? If it only says smiling, friendly, warm, happy, confident or neutral, it is not an attitude yet: rewrite it.
 

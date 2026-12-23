@@ -11,6 +11,8 @@ For the owner of a business who wants a short, good-looking ad to post today. Th
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Understand in a few questions, one at a time.** What is the business and where is it? What do they want to sell now (a product, a service, a promotion)? Do they have a real photo, a logo and a price? Where will it be posted? Use everything the person already sent.
    - **Check:** Are the business, what it sells now, the real material and the network known, with nothing asked twice?
 2. **One message only.** Choose one idea: the result (the finished hair, the dish served, the house from the inside), the offer (price, deadline) or the news. Do not mix.

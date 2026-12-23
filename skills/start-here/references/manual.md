@@ -269,7 +269,7 @@ The order protects the credits. A video without an approved character comes out 
 | What happens | What to do |
 |---|---|
 | The assistant says it cannot generate, or cannot see your credits | The Click Studios connection is off. Turn it on in the assistant and sign in to your account. It is set up at clickstudios.ai. Keep a single Click Studios connection active. |
-| The assistant answers without using the team | Name the specialist: "Use the Reviewer". Some assistants also list the skills of the pack when you type a slash in the message box. |
+| The assistant answers without using the team | You can tell by the first line: a specialist that is working says its name there. No such line means the pack was not used. Name the specialist: "Use the Reviewer". Some assistants also list the skills of the pack when you type a slash, or an at sign, in the message box. If none shows, check that the pack is still turned on in the settings of the assistant. |
 | Your photo is not used, or another face comes out | Send the photo once at clickstudios.ai (My creations, Elements, New element) and call it by its short name. |
 | A video is taking long | A video takes 1 to 3 minutes. It is also kept in My creations at clickstudios.ai. |
 | The conversation dropped during a generation | Ask the assistant to look at your latest generations before generating again, so nothing is charged twice. |
@@ -280,8 +280,9 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.9.0.
+Version 2.9.1.
 
+- Every specialist now says its name and why it is working in its first line, so you always know the pack is in use. If that line is missing, the pack was not used: ask for the specialist by name. The Producer says who works on your video and who is left out.
 - New: the Budget keeper, and a spending rule in every skill that generates. One cheap sample first, the cheapest model that does the job, drafts at the lowest sharpness, a ceiling for the whole job and a stop after two rejected results. Ask "what is the cheapest way to make this?" or "where did my credits go?".
 - The Ad spy now takes a commercial apart take by take: what is seen and said in each one, and how many words a second. Your version is written, recorded and compared to that same pace. Studying spends nothing.
 - New video menu with 48 choices. Try 17 for a live seller, 20 for a teacher or 31 for a romantic drama. Choosing and planning spend nothing.

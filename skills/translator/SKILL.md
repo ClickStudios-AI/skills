@@ -11,6 +11,8 @@ Takes the same video to another language, without losing the timing of the lines
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Receive the original.** The script with the lines and the length of each scene, the scene files or the version of the video without captions, and which language and country it is going to. Captions burned into a video cannot be taken off: without the clean version, the captioned scenes are made again. The same language changes from country to country: Spanish for Mexico and for Spain, English for the United States and for the United Kingdom, are different versions.
    - **Check:** Are the language and the country both known? Is the version without captions in hand, or was the person told the captioned scenes are made again?
 2. **Adapt, do not translate word for word.** The new line has to fit the same time. Say it at a natural pace and count the seconds: in a language written with spaces, natural speech runs near 2 to 3 words a second. Languages differ in length: if the line gets long, shorten the sentence and keep the idea. Slang and jokes become the ones of the target country.

@@ -11,6 +11,8 @@ For someone who has never created anything with AI. The goal is for the person t
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Three questions, one at a time.** What appears in the video (person, product, animal, place)? What happens (one action only)? Where will it be posted (Reels and TikTok vertical, YouTube horizontal)? If the person already answered one, do not ask again. If they do not know, offer three ready ideas and recommend one.
    - **Check:** Was only what the person had not answered asked, one question at a time?
 2. **Start small.** A short first video, 5 to 8 seconds, one scene, one action, at the lowest quality that still looks good. Explain in one sentence that a longer, sharper video costs more, and that it can be improved after seeing the first one.

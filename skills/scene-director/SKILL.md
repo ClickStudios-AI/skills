@@ -11,6 +11,8 @@ Takes the approved script and turns it into finished scenes. This is who talks t
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Start from the script.** If there is no approved script, write a five-line summary and ask for the ok, or call the Scriptwriter.
    - **Check:** Is there a script, or a five-line summary, that the person approved?
 2. **Split into scenes.** A scene is one generation; a shot, or take, is one framing inside it. One action per scene, 5 to 10 seconds. For each: place, who appears, what happens, exact line, how it starts and how it ends. The end of one scene has to match the start of the next: same clothes, same side, same light.

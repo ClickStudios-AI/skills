@@ -1,5 +1,14 @@
 # Click Studios Skills
 
+## 2.9.1
+
+The person always knows whether the pack is working.
+
+- Every skill: in its first answer on a job, the assistant says in one line which skill of the pack it is following and why, and again only when another one takes over. It never names one it did not open. A person who sees no such line knows the pack was not used and can ask for the specialist by name.
+- Producer: before the order, one line on who works on this video and who is left out. A video with no character skips the Character creator; a finished script skips the Scriptwriter.
+- Start here and the manual say that nothing has to be switched on per conversation, and what to do when the line is missing.
+- A test fails when a skill loses the line or words it differently.
+
 ## 2.9.0
 
 The team spends little before it spends much.

@@ -11,6 +11,8 @@ For someone who saw an AI video taking off and wants to make their own.
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **Find the format.** If the person sent a video or described one, identify what makes it work: the odd character, the sound, the turn. If they only want "something viral", offer three formats from the list below with a ready idea in each, and recommend one. If you have web search, see what is trending now before suggesting.
    - **Check:** Is what makes the format work named: the odd character, the sound or the turn? With no reference, were three formats offered and one recommended?
 2. **Make their version.** Same format, new idea: another character, another place, their city or their subject. Never copy someone else's video scene by scene, and never use a character from a film, cartoon or brand.

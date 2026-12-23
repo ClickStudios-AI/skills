@@ -11,6 +11,8 @@ Creates the places and the objects of the video, so that the bakery, the letter 
 
 A **Check** is a gate. Answer each of its questions to yourself, yes or no, before the next step. One "no" means fix it first: the person only sees work that passed. It does not replace the Reviewer, who still reviews the finished video last.
 
+**Say who is working.** In your first answer on a job, say in one line, in the person's language, which skill of the Click Studios pack you are following and why, such as "Working as the Scriptwriter, because you asked for the lines." Say it again only when another one takes over. Follow only the ones the job needs, and never name one you did not open.
+
 1. **List what needs its own image.** A place the story returns to more than once. Every place with a storefront, a sign or text. An object that appears in more than one scene or that someone shows up close. A street, a bus or a house that appears only once does not need one: describing it well inside the scene is enough.
    - **Check:** Is every place that returns, every place with text and every object that repeats or is shown up close on the list? Is anything on it that appears only once?
 2. **Frame it for the script.** Before writing, see what has to happen there. Choose the open view the story will use most. A place that cannot hold the scene has to be redone.
