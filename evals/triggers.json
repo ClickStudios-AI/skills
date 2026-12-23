@@ -304,6 +304,22 @@
     "skill": "ad-image"
   },
   {
+    "query": "What is the cheapest way to make a 30-second ad with six scenes? I do not want to burn my credits.",
+    "skill": "budget-keeper"
+  },
+  {
+    "query": "Which model should I use for a talking presenter? Compare the prices before I spend anything.",
+    "skill": "budget-keeper"
+  },
+  {
+    "query": "Where did my credits go? I spent thousands today and have almost nothing to show.",
+    "skill": "budget-keeper"
+  },
+  {
+    "query": "Quiero gastar menos creditos: haz una prueba barata antes de generar el video entero.",
+    "skill": "budget-keeper"
+  },
+  {
     "query": "Summarize this PDF contract for me.",
     "skill": null
   },

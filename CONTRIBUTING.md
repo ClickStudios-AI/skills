@@ -25,6 +25,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 ## Rules that protect the customer
 
 - A skill that can generate shows the cost and waits for a yes. A skill that cannot generate says it spends nothing (test).
+- A skill that can generate carries the four spending rules, word for word the same in every skill (test): a sample before the series, the cheapest model that does the job, drafts cheap and the final once, a ceiling for the whole job. Change them in the Budget keeper and copy them to the others.
 - No promise of views, followers or sales. Nobody predicts virality.
 - No invented number, study, creator, testimonial or result.
 - Formats are copied. Words, faces, voices, brands and music are not.
@@ -57,4 +58,6 @@ Do not reopen these without new evidence.
 - Output is 1080 pixels on the short side at 60 frames a second, and the standard caption sits at about two thirds of the height.
 - A pause inside a take is sped through, never cut out.
 - Each step is checked by the assistant itself before the next one, and the Reviewer still reviews the finished video last. The checks do not replace it.
+- The Budget keeper is a guide beside the team, not an eleventh specialist: the pack is still ten specialists. Its rules live in every skill that generates, so the customer is protected without calling it.
+- A yes to the budget is never a yes to the look. One sample is shown first, whatever the person said about going ahead.
 - Copying a format includes its pace. The ad spy measures cuts and movement against the reference before showing a copy.

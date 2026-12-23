@@ -1,10 +1,11 @@
 # Catalog
 
-## Guide
+## Guides
 
 | Skill | Name | What it does |
 |---|---|---|
 | [start-here](../skills/start-here/SKILL.md) | Start here | The manual of the pack: welcomes a new user, shows what every skill does and what spends credits, and points to the first step. |
+| [budget-keeper](../skills/budget-keeper/SKILL.md) | Budget keeper | Protects the credits: the cheapest model that does the job, a budget with a ceiling, one cheap sample before anything long, and where the credits went. |
 
 ## Specialists
 
