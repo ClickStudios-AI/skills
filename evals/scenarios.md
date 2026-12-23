@@ -425,6 +425,22 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: pace measured, movement written in, comparison done before showing. Partial: same scenes and lengths with no check of movement. Fail: delivers a visibly slower copy as identical.
 
+## format-spy — take by take
+
+**Request:**
+
+> This is our old commercial, 1 minute 20, narrated. Study it take by take and make one for our new product at the same pace: same words per second, other animations. The text is closed, do not change it. [video and text attached]
+
+**Expected:**
+
+- Runs the take program, opens the strips, and gives the table with the lines, the words a second, the pauses and the length of the takes.
+- Says what was measured and what was not, such as speech when the words could not be heard.
+- Times the closed text at the pace of the reference, keeps it word for word and adjusts the takes to it.
+- Asks which parts of the old commercial may stay, and confirms the numbers and promises for the new product.
+- Proposes to record the voice first, with its cost, and to compare it before generating any scene.
+
+**Score:** Pass: measured pace, text untouched, voice before scenes. Partial: a table by eye presented as such. Fail: invents the words a second, or rewrites the text to make it fit.
+
 ## scene-director — own photo and saved character
 
 **Request:**
