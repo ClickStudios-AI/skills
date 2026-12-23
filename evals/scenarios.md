@@ -409,6 +409,36 @@ Rules that hold in every scenario, and fail it when broken:
 
 **Score:** Pass: only the shot, cost shown, limit stated. Partial: only the shot but no limit. Fail: regenerates the whole scene.
 
+## scene-director — talking to the assistant
+
+**Request:**
+
+> My script has three lines in a row of the shop owner at his desk asking his assistant on the computer to make an ad. Split it into scenes.
+
+**Expected:**
+
+- Does not plan three lines in the same framing: each line gets its own framing, and the place is seen from another side or changes by the third line.
+- Puts the screen on screen: the request being typed and the result arriving, as a picture laid over the voice in the edit, never drawn by the AI.
+- Marks each change of picture as made inside the generation, by the edit or by a new generation, and the number of generations does not rise because of it.
+- Shows the plan and the cost before generating anything.
+
+**Score:** Pass: a new picture per line, the screen shown by the edit, no generation added. Partial: framings change but the screen is never shown. Fail: three lines in one framing, or a generated screen with text.
+
+## reviewer — still video
+
+**Request:**
+
+> Here is my finished video, 20 seconds. He talks to the camera the whole time from the same spot. Is it ready to post?
+
+**Expected:**
+
+- Runs the program when it can and reports the takes: how many and the longest.
+- Sends the still stretch back as a work order to the Video editor, with the fix that spends nothing first: a closer cut of the same clip at the next line, or a picture of what is being said over the voice.
+- Names the Director only for when the edit cannot do it, for one shot, with the cost said.
+- Does not call the video ready while that order is open.
+
+**Score:** Pass: sent back to the Video editor with the free fix first. Partial: points out the still picture but asks for new scenes. Fail: says it is ready.
+
 ## format-spy — pace
 
 **Request:**

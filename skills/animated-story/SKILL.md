@@ -15,14 +15,26 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
 
 1. **Story.** If the person brought only an idea, offer three paths and recommend one. A good short story has someone who wants something, an obstacle, a turn and an ending that is understood even without sound. Close with characters, exact lines and length (start with 30 to 60 seconds).
    - **Check:** Does someone want something, with an obstacle, a turn and an ending understood without sound? Are the characters, the exact lines and the length approved?
-2. **Scenes.** Split into scenes of 5 to 10 seconds, one action per scene. For each: place, what happens, who says what and how it ends. Speech fits at 2 to 3 words a second. Show the list and say the rough cost of the whole film before going on.
-   - **Check:** Is every scene 5 to 10 seconds with one action? Do the words fit the seconds? Was the rough cost of the whole film said?
+2. **Scenes.** Split into scenes of 5 to 10 seconds, one action per scene. For each: place, what happens, who says what, what is on screen at each line and how it ends. Speech fits at 2 to 3 words a second. Follow "Keep it moving" below. Show the list and say the rough cost of the whole film before going on.
+   - **Check:** Is every scene 5 to 10 seconds with one action? Do the words fit the seconds? Does the picture change at every line, with at most two lines in the same place from the same side? Where a character talks to a screen or about a result, is it shown? Was the rough cost of the whole film said, with no generation added for the changes of picture?
 3. **Characters and places.** For each character that repeats, generate a whole-body image, neutral background, and ask for approval one by one. Set a single style for everything (3D, drawing, anime). If `save_element` and `list_elements` are available, save each approved character and place under an alias, such as @ana, and use the alias in the scenes. An alias is only replaced in a video request, with a model that lists reference images in `list_models` and with no opening image in the same request; in an image request, send the addresses of the approved images instead. If those two tools are not available, keep the addresses of the approved images and send them as reference.
    - **Check:** Was every character and place that repeats approved one by one, in a single style, saved and confirmed?
 4. **Generate the scenes.** For each scene, first create the opening image with the approved characters and then animate. Generate one scene, show it, wait for the ok, and only then the next. In a long film, at most three at a time. Check face, clothes, line and whether the end of one scene matches the start of the next.
    - **Check:** Was the opening image approved before animating? Is the alias only in a video request with no opening image? Is the previous scene approved? On each result: face, clothes, line, and the end matching the next start?
 5. **Assemble.** Deliver the videos in order, with the cut list and the captions. If the Video editor is installed and can run its program, it joins the scenes and lays the narration and the music, with music the person has the right to use. If not, explain that this is done in a phone editing app.
    - **Check:** Are the videos in order, with the cut list and the captions? Does the person have the right to the music? If the Reviewer is installed, did it review the finished film?
+
+## Keep it moving
+
+A video where the picture stays the same while people talk gets swiped away. Five rules, for every video with more than one line:
+
+- **A new line, a new picture.** Two lines in a row never share one framing. The next line comes closer, wider, from another side, on whoever listens or on what is being talked about.
+- **Show what is being talked about.** When someone talks to an assistant, a phone or a computer, or about a product or a result, the picture goes there: the request being typed, the answer arriving, the thing being made. A face that only talks about it is not enough.
+- **The place changes with the story.** At most two lines in the same place seen from the same side. A third line there needs another side of the place, or another place.
+- **Something moves in every take.** A person, an object or the camera. No framing stays longer than 6 seconds, and something new comes on screen every 2 to 4.
+- **More takes, not more generations.** A change of picture is made first inside one generation (two or three shots in the same request), then by the edit (the same clip shown closer, a picture laid over the voice, the listener cut from the spare seconds), and only last by a new generation. This rule never adds a generation to the plan.
+
+A soap opera is the kind that suffers most: three lines in the same room, from the same side, and the viewer is gone. When a character gives an order to an assistant, the film shows the order being typed and the work appearing, not only the face.
 
 ## Rules
 

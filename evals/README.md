@@ -8,7 +8,7 @@ A skill is plain text, and plain text drifts. The unit tests check the files. Th
 
 ## What is here
 
-- [scenarios.md](scenarios.md): one request per skill (two for the guide, the producer and the scriptwriter, three for the ad spy, the director and the video editor, seven for the reviewer), a few of them in other languages, the expected behavior and how to score it.
+- [scenarios.md](scenarios.md): one request per skill (two for the guide, the producer and the scriptwriter, three for the ad spy and the video editor, four for the director, eight for the reviewer), a few of them in other languages, the expected behavior and how to score it.
 - [triggers.json](triggers.json): short requests with the skill that should answer each one. `null` means no skill of this package should answer.
 
 ## How to run a round

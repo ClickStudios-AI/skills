@@ -179,6 +179,27 @@ class TestStudio(unittest.TestCase):
         self.assertIn('look sample',producer)
         self.assertIn('A yes to the budget is not a yes to the look',producer)
         self.assertIn('The look is approved on one sample',(ROOT/'skills/producer/references/gates.md').read_text(encoding='utf8'))
+    def test_keep_it_moving(self):
+        """The five rules against a still video are the same text wherever a video is planned, shot, joined or reviewed,
+        the change of picture is made without a new generation, and the Reviewer sends a still video back."""
+        def rules(name):
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            block=s.split('\n## Keep it moving\n',1)[1]
+            return block[:block.index('This rule never adds a generation to the plan.')]
+        director=rules('scene-director')
+        for part in ('**A new line, a new picture.**','**Show what is being talked about.**','**The place changes with the story.**',
+                     '**Something moves in every take.**','**More takes, not more generations.**','longer than 6 seconds'):
+            self.assertIn(part,director,part)
+        for name in ('scriptwriter','video-editor','reviewer','animated-story'):
+            self.assertEqual(rules(name),director,name)
+        editor=(ROOT/'skills/video-editor/SKILL.md').read_text(encoding='utf8')
+        for part in ('`"zoom": 1.3`','`"cover": "screen.png"`','without a new generation'):
+            self.assertIn(part,editor,part)
+        self.assertIn('A screen is never generated',(ROOT/'skills/scene-director/SKILL.md').read_text(encoding='utf8'))
+        reviewer=(ROOT/'skills/reviewer/SKILL.md').read_text(encoding='utf8')
+        for part in ('A still video is sent back','`takes.jpg`','`--long-take 12`','spend nothing'):
+            self.assertIn(part,reviewer,part)
+        self.assertIn('no change of picture added a generation',(ROOT/'skills/producer/references/gates.md').read_text(encoding='utf8'))
     def test_the_reviewer_stays_last(self):
         """Step checks catch a skipped rule early; the finished video is still reviewed at the end."""
         producer=(ROOT/'skills/producer/SKILL.md').read_text(encoding='utf8')

@@ -1,5 +1,17 @@
 # Click Studios Skills
 
+## 2.10.0
+
+Keep it moving: the picture changes while people talk, and the change costs nothing.
+
+- Five rules, word for word the same in the Scriptwriter, the Director, the Video editor, the Reviewer and the Animated story. A new line, a new picture. Show what is being talked about: when someone talks to an assistant or a phone, the request being typed and the answer arriving are on screen. At most two lines in the same place from the same side. Something moves in every take, and no framing stays longer than 6 seconds. More takes, not more generations.
+- The change of picture never raises the cost: first two or three shots inside one generation, then the edit, and a new generation only last. The rule adds no generation to a plan.
+- Video editor program: `"zoom": 1.3` shows the same clip closer, so one generated clip gives two framings; two numbers make a slow push. `"cover": "screen.png"` keeps the sound of a scene and shows a picture or another video in its place: the voice goes on and the viewer sees the screen, the product or the result. A scene can be a picture file. The report lists the takes and the check warns about a framing longer than 6 seconds.
+- Reviewer program: counts the takes, the longest one and how often the picture changes; one framing for more than 6 seconds comes back as a work order, with the fix that spends nothing first. New sheet `takes.jpg`, one picture per take. `--long-take` for a take planned as one piece.
+- Reviewer: a still video is sent back. Two lines in one framing, a third line in the same place from the same side, or a line about a screen, a product or a result that is never shown.
+- Scriptwriter: the column of what is seen changes at every line. Director: each shot says what changed from the one before and how the change is made; a screen is never generated.
+- A test fails when one of the five rules is lost or when the text differs between the skills.
+
 ## 2.9.0
 
 The team spends little before it spends much.

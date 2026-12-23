@@ -54,6 +54,13 @@ class TestMeasures(unittest.TestCase):
         self.assertGreaterEqual(min(w['at'] for w in off), 15)
         self.assertIsNone(c.pace(talk(6, 0, 3)))                         # too little speech to judge
 
+    def test_takes_are_the_stretches_between_changes_of_picture(self):
+        found = c.takes([3.0, 6.0, 6.2, 14.5], 15.0)                     # 6.2 is a flash, not a new take
+        self.assertEqual([t['seconds'] for t in found], [3.0, 3.0, 8.5, 0.5])
+        summary = c.takes_report(found, 15.0)
+        self.assertEqual((summary['count'], summary['longest_seconds']), (4, 8.5))
+        self.assertEqual(c.takes([], 5.0), [dict(start=0.0, end=5.0, seconds=5.0)])
+
     def test_script_differences(self):
         words = [(0.0, 0.4, 'Is', 0.9), (0.4, 0.8, 'your', 0.9), (0.8, 1.3, 'coffee', 0.9), (1.3, 1.9, 'better?', 0.4)]
         self.assertEqual(c.compare('Is your coffee bitter?', words), [dict(at=1.3, script='bitter', heard='better')])
@@ -184,6 +191,24 @@ class TestVideo(unittest.TestCase):
             self.assertAlmostEqual(part['was_end'], 4.5, delta=0.07)     # what left was 4.0 to 4.5 s of the old one
             self.assertIn('in the version before', ' '.join(report['look']))
             self.assertIn('only the picture was compared', ' '.join(report['not_checked']))
+
+    def test_a_still_stretch_is_sent_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / 'v.mp4'
+            # 12 s: one framing for 9 s, then the picture changes
+            subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i',
+                            'testsrc=size=270x480:rate=30:duration=12', '-vf',
+                            "drawbox=t=fill:color=red:enable='gte(t,9)'", '-c:v', 'libx264', '-preset', 'ultrafast',
+                            '-pix_fmt', 'yuv420p', str(video)], check=True)
+            report = c.review(video, sheet_folder=Path(tmp) / 'sheets')
+            self.assertEqual([t['seconds'] for t in report['takes']['list']], [9.0, 3.0])
+            order = [w for w in report['work_orders'] if 'one framing' in w['problem']]
+            self.assertEqual(len(order), 1)
+            self.assertEqual((order[0]['send_to'], order[0]['at']), ('video-editor', 0.0))
+            self.assertIn('without generating', order[0]['fix'])         # the free fix comes first
+            self.assertTrue((Path(tmp) / 'sheets/takes.jpg').exists())
+            planned = c.review(video, long_take=10)                      # a take planned as one piece
+            self.assertFalse([w for w in planned['work_orders'] if 'one framing' in w['problem']])
 
     def test_old_sheets_do_not_pass_for_the_new_video(self):
         with tempfile.TemporaryDirectory() as tmp:
