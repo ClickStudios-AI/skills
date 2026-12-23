@@ -314,6 +314,41 @@ class TestPlan(unittest.TestCase):
         self.assertIn('pad=1080:1920', ' '.join(m.command(plan, probes, 'out.mkv')))
         self.assertNotIn('subtitles', ' '.join(m.command(plan, probes, 'out.mkv')))
 
+    def test_a_closer_cut_of_the_same_clip_is_a_new_take(self):
+        """One generated clip listed twice, the second part closer: two framings and no new generation."""
+        plan = dict(scenes=[dict(file='a.mp4', start=0.0, end=2.5), dict(file='a.mp4', start=2.5, end=5.0, zoom=1.3),
+                            dict(file='screen.png', zoom=[1.0, 1.1]), dict(file='b.mp4', start=0, end=2),
+                            dict(file='b.mp4', start=2, end=5)])
+        probes = {'a.mp4': probe(), 'b.mp4': probe(duration=9.0),
+                  'screen.png': dict(duration=3600.0, width=1080, height=1920, has_audio=False, picture=True)}
+        self.assertEqual(m.check(plan, probes), [])
+        self.assertEqual(plan['scenes'][2]['end'], 3.0)                  # a picture stays 3 s when the plan does not say
+        self.assertEqual([(a, b) for a, b, _ in m.takes(plan)], [(0.0, 2.5), (2.5, 5.0), (5.0, 8.0), (8.0, 13.0)])
+        args = m.command(plan, probes, 'out.mkv')
+        graph = args[args.index('-filter_complex') + 1]
+        self.assertIn('scale=1404:2496:flags=lanczos,crop=1080:1920', graph)          # 30% closer
+        self.assertIn('eval=frame', graph)                               # the picture moves slowly: never still
+        self.assertEqual(args[args.index('-loop') + 1], '1')
+        covered = dict(scenes=[dict(file='a.mp4', start=0, end=2), dict(file='a.mp4', start=2, end=5, cover='screen.png')])
+        self.assertEqual(len(m.takes(covered)), 2)                       # same clip going on, another picture
+        m.check(covered, probes)
+        args = m.command(covered, probes, 'out.mkv')
+        graph = args[args.index('-filter_complex') + 1]
+        self.assertEqual(args.count('-i'), 3)
+        self.assertIn('[2:v]trim=start=0.000:end=3.000', graph)          # the picture of the cover
+        self.assertIn('[1:a]atrim=start=2.000:end=5.000', graph)         # the sound of the scene under it
+        covered['scenes'][1]['cover'] = 'missing.png'
+        with self.assertRaises(m.PlanError):
+            m.check(covered, probes)
+        plan['scenes'][3:] = [dict(file='b.mp4', start=0, end=9)]
+        self.assertIn('stays 9.0 s in one framing', ' '.join(m.check(plan, probes)))
+        plan['scenes'][1]['zoom'] = 1.1
+        self.assertIn('too little to read as another framing', ' '.join(m.check(plan, probes)))
+        for bad in (0.8, 2.0, [1.0], 'close', True):
+            plan['scenes'][1]['zoom'] = bad
+            with self.assertRaises(m.PlanError):
+                m.check(plan, probes)
+
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'ffmpeg is not installed')
 class TestRender(unittest.TestCase):
@@ -341,6 +376,29 @@ class TestRender(unittest.TestCase):
         out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration,r_frame_rate',
                               '-of', 'json', str(video)], capture_output=True, text=True, check=True).stdout
         return {s['codec_type']: s for s in json.loads(out)['streams']}
+
+    def test_zoom_and_a_picture_change_the_framing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.clip(folder, 'a.mp4', '540x960', 5, True)
+            subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i',
+                            'color=c=red:s=540x960:d=1', '-frames:v', '1', str(folder / 'screen.png')], check=True)
+            (folder / 'plan.json').write_text(json.dumps(dict(volume='original', output='out.mp4', scenes=[
+                dict(file='a.mp4', start=0, end=2.5), dict(file='a.mp4', start=2.5, end=5, zoom=1.4),
+                dict(file='screen.png', end=2, zoom=[1.0, 1.1]),
+                dict(file='a.mp4', start=0, end=2, cover='screen.png')])))      # the voice goes on over the picture
+            report = m.assemble(folder / 'plan.json')
+            self.assertAlmostEqual(report['duration'], 9.0, delta=0.05)
+            self.assertEqual([t['seconds'] for t in report['takes']], [2.5, 2.5, 2.0, 2.0])
+            self.assertEqual(self.pitch(folder / 'out.mp4'), 440)
+            heard = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-ss', '7.5', '-i', str(folder / 'out.mp4'),
+                                    '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            self.assertGreater(float(re.search(r'mean_volume: (-?[\d.]+)', heard).group(1)), -40)   # sound under the cover
+            found = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(folder / 'out.mp4'), '-an', '-vf',
+                                    "select='gt(scene,0.25)',showinfo", '-f', 'null', '-'],
+                                   capture_output=True, text=True).stderr
+            cuts = [round(float(x), 1) for x in re.findall(r'pts_time:([\d.]+)', found)]
+            self.assertIn(5.0, cuts)                                     # the picture came in
 
     def test_joins_two_scenes(self):
         with tempfile.TemporaryDirectory() as tmp:

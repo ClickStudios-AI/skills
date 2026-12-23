@@ -14,7 +14,9 @@ The plan is a JSON file:
       "speed": 1.2,                      1.0 changes nothing; 1.2 is 20% faster
       "tighten_pauses": true,            speed through silences longer than 0.3 s inside a scene
       "volume": "ad",                    ad (-9 LUFS), social (-14 LUFS) or original (untouched)
-      "scenes": [{"file": "scene1.mp4", "start": 0.0, "end": 4.8, "focus": [0.3, 0.5]}],
+      "scenes": [{"file": "scene1.mp4", "start": 0.0, "end": 4.8, "focus": [0.3, 0.5]},
+                 {"file": "scene1.mp4", "start": 4.8, "end": 8.0, "zoom": 1.3, "focus": [0.5, 0.3]},
+                 {"file": "scene2.mp4", "start": 2.0, "end": 4.5, "cover": "screen.png", "zoom": [1.0, 1.1]}],
       "captions": [{"start": 0.2, "end": 2.4, "text": "Is your coffee bitter?", "y": 0.25}],
       "narration": [{"file": "voice1.mp3", "at": 0.3, "start": 0.0, "end": 4.1, "speed": 1.0}],
       "scene_sound": "duck",             duck (10 dB under the narration), keep or off
@@ -32,6 +34,19 @@ from the top, to move it off a face. "keep_pauses": true on a scene leaves its
 silences as they are even with "tighten_pauses" on: a silent opening, where the
 quiet is the hook. Delivers the video with captions, the video
 without captions and an .srt file.
+
+"zoom" is optional and costs nothing: 1.3 shows the same clip 30% closer, around "focus". List the
+same file twice, the second part with a zoom, and one generated clip gives two framings: the picture
+changes without a new generation. From 1.2 up it reads as another framing; under that it reads as a
+jump. Two numbers, such as [1.0, 1.1], move slowly from the first to the second while the scene plays:
+a slow push in, or out with [1.1, 1.0]. "cover" is optional too: a picture file (png, jpg, webp) or
+another video that is shown in place of the picture of that scene while its sound goes on. It is how
+the viewer sees what a line talks about: the voice keeps speaking and the picture goes to the screen,
+the product or the result. Split the scene in parts and cover only the part where the line names the
+thing. "zoom" and "focus" of a covered part apply to the cover, and a picture with a slow zoom is never
+still. The "file" of a scene can also be a picture: it stays for "end" seconds (3 when left out), with
+no sound, for a video carried by a narration.
+The report lists the takes of the final video and warns when one framing stays longer than 6 seconds.
 
 "narration" is optional: voice recorded or generated apart from the picture. "at" is the second of
 the final video where the clip starts; "start" and "end" cut it inside its own file; "speed" speeds up a
@@ -69,6 +84,11 @@ SAMPLES_PER_FRAME = AUDIO_HZ // FPS
 FADE_IN, FADE_OUT = 0.025, 0.06   # seconds of sound fade where two takes meet, so the join does not click
 TOLERANCE = 0.1                   # accepted gap between the planned and the delivered duration, in seconds
 MAX_LINES = 2
+PICTURES = ('.png', '.jpg', '.jpeg', '.webp')
+PICTURE_SECONDS = 3.0             # how long a picture stays when the plan does not say
+ZOOM_MAX = 1.6                    # closer than this, a generated clip turns soft
+ZOOM_NEW_FRAMING = 1.2            # from here up a closer cut reads as another framing, under it as a jump
+LONG_TAKE = 6.0                   # one framing for longer than this reads as a still video
 # Letters near 3% of the height (standard) and 4.5% (ad): readable on a phone without hiding the face.
 # The standard caption ends at 70% of the height, clear of the app buttons and inside a 4:5 crop.
 STYLES = {
@@ -216,6 +236,41 @@ def focus(scene):
     return point
 
 
+def zoom(scene):
+    """How close the scene is shown, at its start and at its end. (1.0, 1.0) when not said."""
+    z = scene.get('zoom', 1.0)
+    pair = list(z) if isinstance(z, (list, tuple)) else [z, z]
+    if (len(pair) != 2 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 1.0 <= v <= ZOOM_MAX
+                              for v in pair)):
+        raise PlanError('"zoom" must be a number from 1.0 to %.1f, such as 1.3 (30%% closer), or two of them, '
+                        'such as [1.0, 1.1], for a slow move from the first to the second.' % ZOOM_MAX)
+    return float(pair[0]), float(pair[1])
+
+
+def is_picture(file):
+    return str(file).lower().endswith(PICTURES)
+
+
+def takes(plan, pauses=None):
+    """The framings of the final video, in order: (start, end, first scene number), in seconds of the final video.
+
+    Two scenes in a row that continue the same file at the same zoom are one framing to the viewer."""
+    out, cursor, parts = [], 0.0, pieces(plan, pauses)
+    for n, scene in enumerate(plan['scenes']):
+        length = sum(frames(p) for p in parts if p['scene'] == n) / FPS
+        before = plan['scenes'][n - 1] if n else None
+        same = (before is not None and before['file'] == scene['file'] and not is_picture(scene['file'])
+                and not before.get('cover') and not scene.get('cover')
+                and abs(before['end'] - scene['start']) < 0.05 and zoom(before) == zoom(scene)
+                and zoom(scene)[0] == zoom(scene)[1] and focus(before) == focus(scene))
+        if same:
+            out[-1][1] = cursor + length
+        else:
+            out.append([cursor, cursor + length, n + 1])
+        cursor += length
+    return [(round(a, 2), round(b, 2), n) for a, b, n in out]
+
+
 def check(plan, probes, pauses=None, sounds=None):
     """Return the list of warnings. Raise PlanError at the first problem that prevents assembling.
 
@@ -237,10 +292,27 @@ def check(plan, probes, pauses=None, sounds=None):
         if probe is None:
             raise PlanError('Scene %d: file "%s" was not found.' % (n, scene.get('file')))
         scene.setdefault('start', 0.0)
-        scene.setdefault('end', probe['duration'])
+        scene.setdefault('end', scene['start'] + PICTURE_SECONDS if probe.get('picture') else probe['duration'])
         number(scene['start'], 'Scene %d: "start"' % n)
         number(scene['end'], 'Scene %d: "end"' % n)
         focus(scene)
+        if scene.get('cover') is not None:
+            shown = probes.get(scene['cover'])
+            if shown is None:
+                raise PlanError('Scene %d: the cover "%s" was not found, or is not a picture or a video.'
+                                % (n, scene['cover']))
+            if shown['duration'] + TOLERANCE < scene['end'] - scene['start']:
+                raise PlanError('Scene %d: the cover lasts %.2f s and has to hide %.2f s. Cover a shorter part.'
+                                % (n, shown['duration'], scene['end'] - scene['start']))
+        else:
+            shown = probe
+        near, far = sorted(zoom(scene))
+        if near == far and 1.0 < far < ZOOM_NEW_FRAMING:
+            warnings.append('Scene %d: a zoom of %.2f is too little to read as another framing. Use %.1f or more, '
+                            'or two numbers for a slow move.' % (n, far, ZOOM_NEW_FRAMING))
+        if far > 1.0 and min(shown['width'], shown['height']) / far < min(width, height) * 0.3:
+            warnings.append('Scene %d: zoom %.2f on a small picture (%dx%d) may look soft. Open a frame.'
+                            % (n, far, shown['width'], shown['height']))
         if not 0 <= scene['start'] < scene['end']:
             raise PlanError('Scene %d: "start" must be smaller than "end".' % n)
         if scene['end'] > probe['duration'] + TOLERANCE:
@@ -254,7 +326,7 @@ def check(plan, probes, pauses=None, sounds=None):
         if v > SPEED_WARNING:
             warnings.append('Scene %d is %d%% faster: listen for blurred words and rushed gestures.'
                             % (n, round((v - 1) * 100)))
-        if not probe['has_audio'] and not plan.get('narration') and not plan.get('music'):
+        if not probe['has_audio'] and not probe.get('picture') and not plan.get('narration') and not plan.get('music'):
             warnings.append('Scene %d has no sound: it went in silent.' % n)
         if abs(probe['width'] / probe['height'] - width / height) > 0.02:
             how = 'cropped at the edges' if plan.get('fit', 'cover') == 'cover' else 'with black bars'
@@ -263,6 +335,11 @@ def check(plan, probes, pauses=None, sounds=None):
         if min(probe['width'], probe['height']) < min(width, height) * 0.6:
             warnings.append('Scene %d was generated small (%dx%d) and was enlarged.'
                             % (n, probe['width'], probe['height']))
+    for a, b, n in takes(plan, pauses):
+        if b - a > LONG_TAKE:
+            warnings.append('From %.1f to %.1f s (scene %d) the picture stays %.1f s in one framing. Split it: '
+                            'list the same file again from the middle with "zoom": 1.3, or cover part of it '
+                            'with a picture of what is being said. Neither spends credits.' % (a, b, n, b - a))
     total = total_duration(plan, pauses)
     previous = 0.0
     per_line = STYLES[style]['per_line']
@@ -489,28 +566,60 @@ def command(plan, probes, output, ass_file=None, pauses=None, sound=None):
     With `sound` (a finished audio file), only the picture is built and that file is copied in."""
     width, height = size(plan.get('format', '9:16'))
 
-    def fit(scene):
-        if plan.get('fit', 'cover') != 'cover':
-            return 'scale=%d:%d:force_original_aspect_ratio=decrease:flags=lanczos,pad=%d:%d:(ow-iw)/2:(oh-ih)/2' % (
-                width, height, width, height)
-        cover = 'scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d' % (
-            width, height, width, height)
+    def fit(scene, piece):
         x, y = focus(scene)
-        if (x, y) != (0.5, 0.5):                              # keep the subject in the picture, as far as the edge allows
-            cover += ':clip(iw*%.4f-%d\\,0\\,iw-%d):clip(ih*%.4f-%d\\,0\\,ih-%d)' % (
-                x, width // 2, width, y, height // 2, height)
-        return cover
+        z0, z1 = zoom(scene)
+        if plan.get('fit', 'cover') != 'cover':
+            whole = 'scale=%d:%d:force_original_aspect_ratio=decrease:flags=lanczos,pad=%d:%d:(ow-iw)/2:(oh-ih)/2' % (
+                width, height, width, height)
+        else:
+            whole = 'scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d' % (
+                width, height, width, height)
+            if (x, y) != (0.5, 0.5):                          # keep the subject in the picture, as far as the edge allows
+                whole += ':clip(iw*%.4f-%d\\,0\\,iw-%d):clip(ih*%.4f-%d\\,0\\,ih-%d)' % (
+                    x, width // 2, width, y, height // 2, height)
+        if z0 == z1 == 1.0:
+            return whole
+        # Closer on the same clip: enlarge and keep the window around the subject. A piece of a scene that was
+        # split at a pause takes its share of a slow move, so the move never restarts.
+        span = (scene['end'] - scene['start']) or 1.0
+        a = z0 + (z1 - z0) * (piece['start'] - scene['start']) / span
+        b = z0 + (z1 - z0) * (piece['end'] - scene['start']) / span
+        seconds = frames(piece) / FPS
+        if abs(a - b) < 0.001:
+            grow = 'scale=%d:%d:flags=lanczos' % (2 * round(width * a / 2), 2 * round(height * a / 2))
+        else:
+            factor = '(%.4f+(%.4f)*min(t/%.4f\\,1))' % (a, b - a, seconds)
+            grow = "scale=w='2*trunc(%d*%s/2)':h='2*trunc(%d*%s/2)':eval=frame:flags=bilinear" % (
+                width, factor, height, factor)
+        return whole + ',%s,crop=%d:%d:(iw-%d)*%.4f:(ih-%d)*%.4f' % (grow, width, height, width, x, height, y)
 
     parts = pieces(plan, pauses)
     args, filters, joined = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y'], [], ''
+    inputs = 0
+
+    def add(file, seconds):
+        """One more input for ffmpeg. A picture is held for as long as it is needed."""
+        nonlocal inputs
+        if probes[file].get('picture'):
+            args.extend(['-loop', '1', '-framerate', str(FPS), '-t', '%.3f' % (seconds + 0.5)])
+        args.extend(['-i', str(file)])
+        inputs += 1
+        return inputs - 1
+
     for i, piece in enumerate(parts):
-        args += ['-i', str(piece['file'])]
+        scene = plan['scenes'][piece['scene']]
+        own = add(piece['file'], piece['end'])
+        seen, seen_from = own, piece['start']
+        if scene.get('cover'):                                # the sound goes on, the picture shows something else
+            seen_from = piece['start'] - scene['start']
+            seen = add(scene['cover'], seen_from + piece['end'] - piece['start'])
         n, v = frames(piece), piece['speed']
         # Picture and voice change speed together, so the mouth stays in time. atempo keeps the tone of the voice.
         step = 'setpts=PTS-STARTPTS' if v == 1 else 'setpts=(PTS-STARTPTS)/%.4f' % v
         filters.append('[%d:v]trim=start=%.3f:end=%.3f,%s,%s,setsar=1,fps=%d,tpad=stop_mode=clone:stop_duration=0.2,'
                        'trim=end_frame=%d,setpts=PTS-STARTPTS,format=yuv420p[v%d]'
-                       % (i, piece['start'], piece['end'], step, fit(plan['scenes'][piece['scene']]), FPS, n, i))
+                       % (seen, seen_from, seen_from + piece['end'] - piece['start'], step, fit(scene, piece), FPS, n, i))
         joined += '[v%d]' % i
         if sound:
             continue
@@ -518,7 +627,7 @@ def command(plan, probes, output, ass_file=None, pauses=None, sound=None):
         if probes[piece['file']]['has_audio']:
             source = '[%d:a]atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS%s,aresample=%d,' \
                      'aformat=channel_layouts=stereo,apad,atrim=end_sample=%d' % (
-                         i, piece['start'], piece['end'], _tempo(v), AUDIO_HZ, samples)
+                         own, piece['start'], piece['end'], _tempo(v), AUDIO_HZ, samples)
         else:
             source = 'anullsrc=r=%d:cl=stereo,atrim=end_sample=%d' % (AUDIO_HZ, samples)
         # Fade only where two different takes meet. Pieces of the same scene continue each other.
@@ -539,7 +648,7 @@ def command(plan, probes, output, ass_file=None, pauses=None, sound=None):
     picture = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
     if sound:
         args += ['-i', str(sound), '-filter_complex', ';'.join(filters), '-map', video,
-                 '-map', '%d:a' % len(parts)] + picture + ['-c:a', 'copy', '-movflags', '+faststart', str(output)]
+                 '-map', '%d:a' % inputs] + picture + ['-c:a', 'copy', '-movflags', '+faststart', str(output)]
     else:
         args += ['-filter_complex', ';'.join(filters), '-map', video, '-map', '[aj]'] + picture + [
             '-c:a', 'pcm_s16le', str(output)]
@@ -566,6 +675,8 @@ def probe(file):
             wide, tall = tall, wide
     except (TypeError, ValueError):
         pass
+    if is_picture(file):                                      # a picture lasts as long as the plan says
+        return dict(duration=3600.0, width=wide, height=tall, has_audio=False, picture=True)
     return dict(duration=float(data['format']['duration']), width=wide, height=tall,
                 has_audio=any(s.get('codec_type') == 'audio' for s in data['streams']))
 
@@ -869,7 +980,11 @@ def assemble(plan_file, only_check=False):
         raise PlanError('Could not read the plan: %s' % error)
     for scene in plan.get('scenes') or []:
         scene['file'] = str((folder / str(scene.get('file', ''))).resolve())
+    for scene in plan.get('scenes') or []:
+        if scene.get('cover') is not None:
+            scene['cover'] = str((folder / str(scene['cover'])).resolve())
     probes = {s['file']: probe(s['file']) for s in plan.get('scenes') or []}
+    probes.update({s['cover']: probe(s['cover']) for s in plan.get('scenes') or [] if s.get('cover') is not None})
     for item in narration(plan) + music(plan):
         if isinstance(item, dict):
             item['file'] = str((folder / str(item.get('file', ''))).resolve())
@@ -901,6 +1016,7 @@ def assemble(plan_file, only_check=False):
     untouched = sum(s['end'] - s['start'] for s in plan['scenes'])
     report = dict(duration=round(total, 2), format=plan.get('format', '9:16'), warnings=warnings, files=[],
                   pauses=found)
+    report['takes'] = [dict(start=a, end=b, seconds=round(b - a, 2), scene=n) for a, b, n in takes(plan, pauses)]
     if abs(untouched - total) > 0.02:
         report['duration_before'] = round(untouched, 2)
     if narration(plan):

@@ -16,6 +16,8 @@ Usage:
                       x, y, w and h are fractions of the frame, such as 6.0:0.55,0.2,0.3,0.3 for an earring
     --silent-opening S  the first S seconds are a planned silent opening (nobody talking, only the
                       sound of the action): a quiet moment inside them is not sent back as a pause
+    --long-take S     seconds one framing may stay before it is sent back as a still stretch (6 when left
+                      out). Raise it only for a take planned as one piece, such as a walk through a shop
     --before OLD      the version before the fix: says which seconds of the picture changed and writes
                       a sheet with the old version on top and the new one below. When the fix changed
                       the length, the frames are matched from the start and from the end
@@ -57,6 +59,8 @@ SYNC = 0.1                    # picture and sound must end together
 CUT_SCORE = 0.25              # change of picture between two frames that counts as a cut
 FREEZE = 0.5                  # a picture that does not move for this long, while the video plays, looks broken
 CHANGED_PSNR = 40.0           # below this a frame of the new version differs from the old one
+LONG_TAKE = 6.0               # one framing for longer than this reads as a still video
+MAX_TAKES_ON_SHEET = 40
 MAX_CUT_STRIPS = 40           # past this many cuts, only the first ones get a strip
 
 VOWELS = set('aeiouy' 'аеёиоуыэюя' 'αεηιουω')
@@ -294,6 +298,39 @@ def picture_report(video):
                 picture_changes=len(changes))
 
 
+def takes(cuts, duration):
+    """The stretches between two changes of picture: what the viewer sees as one framing."""
+    edges = [0.0]
+    for t in cuts:                           # a change right after another is a flash, not a new take
+        if FLASH <= t - edges[-1] and t < duration:
+            edges.append(t)
+    edges.append(duration)
+    return [dict(start=round(a, 2), end=round(b, 2), seconds=round(b - a, 2)) for a, b in zip(edges, edges[1:])]
+
+
+def takes_report(found, duration):
+    lengths = [t['seconds'] for t in found]
+    return dict(count=len(found), longest_seconds=max(lengths), middle_seconds=round(statistics.median(lengths), 2),
+                changes_every_10_seconds=round((len(found) - 1) / duration * 10, 1) if duration else 0.0, list=found)
+
+
+def takes_sheet(video, folder, found):
+    """The middle frame of every take, side by side: the whole video at a glance, one picture per framing."""
+    clear(folder, '_take-*.jpg')
+    for n, take in enumerate(found[:MAX_TAKES_ON_SHEET]):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % ((take['start'] + take['end']) / 2),
+                        '-i', str(video), '-an', '-vf', 'scale=216:-2', '-frames:v', '1', '-q:v', '4',
+                        str(Path(folder) / ('_take-%02d.jpg' % n))])
+    count = len(list(Path(folder).glob('_take-*.jpg')))
+    out = Path(folder) / 'takes.jpg'
+    if count:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '1', '-i', str(Path(folder) / '_take-%02d.jpg'),
+                        '-vf', 'tile=%dx%d:padding=6:color=white' % (min(8, count), math.ceil(count / 8)),
+                        '-frames:v', '1', '-q:v', '4', str(out)])
+    clear(folder, '_take-*.jpg')
+    return [str(out)] if out.exists() else []
+
+
 def cut_strips(video, info, folder, cuts):
     """For each cut, the two frames before it and the two after it, side by side.
 
@@ -427,6 +464,7 @@ def sheets(video, info, folder, seams, cuts=()):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0.0, t - 1), '-t', '2', '-i', str(video),
                         '-an', '-vf', 'scale=160:-2,tile=10x6', '-q:v', '4', str(pattern)])
         made += sorted(str(p) for p in folder.glob('seam-%07.2f-*.jpg' % t))
+    made += takes_sheet(video, folder, takes(list(cuts), info['duration']))
     return made + cut_strips(video, info, folder, cuts)
 
 
@@ -434,7 +472,7 @@ EDITOR, DIRECTOR = 'video-editor', 'scene-director'
 
 
 def review(video, do_transcribe=False, model='medium', language=None, script=None, seams=(), sheet_folder=None,
-           zooms=(), before=None, silent_opening=0.0):
+           zooms=(), before=None, silent_opening=0.0, long_take=LONG_TAKE):
     info = probe(video)
     if info is None:
         raise ValueError('Could not open "%s" as a video.' % video)
@@ -549,6 +587,18 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
             problems.append('The picture freezes at %.2f s for %.2f s.' % (f['at'], f['seconds']))
             send(f['at'], EDITOR, 'Cut the frozen stretch or cover it with another take. If it falls in the middle '
                                   'of a line, the Director regenerates only that shot.')
+    found = takes(picture['cuts'], info['duration'])
+    report['takes'] = takes_report(found, info['duration'])
+    for take in found:
+        still_end = any(f['seconds'] is None or f['at'] + f['seconds'] >= info['duration'] - 0.1 for f in picture['frozen'])
+        if take['seconds'] <= long_take or (take is found[-1] and still_end):
+            continue
+        problems.append('The picture stays in one framing for %.1f s, from %.1f to %.1f s: a still stretch.'
+                        % (take['seconds'], take['start'], take['end']))
+        send(take['start'], EDITOR, 'Split it without generating: list the same clip again from the middle of the '
+                                    'stretch with "zoom": 1.3 in the plan, or lay a picture of what is being said '
+                                    '(the screen, the product, the result) over part of it. If neither fits, the '
+                                    'Director regenerates one shot in another framing.')
     for t in picture['flashes']:
         look.append('Picture changes twice within half a second at %.2f s: open the strip of that cut and check '
                     'for an image that flashes or a stray frame left at a join.' % t)
@@ -558,6 +608,11 @@ def review(video, do_transcribe=False, model='medium', language=None, script=Non
         look.append('Open the sheets: nothing over a face or the product, everything that matters inside the green '
                     '4:5 window, every frame around each seam, and every cut strip (the third frame starts the '
                     'new shot: a gesture that restarts, an object that jumps or a face that changes is a finding).')
+        look.append('Open takes.jpg, one picture per take. A finding each time: two neighbours show the same place '
+                    'from the same side at the same distance; the same place comes three times in a row; a line '
+                    'talks about a screen, a product or a result and no take shows it.')
+        if len(found) > MAX_TAKES_ON_SHEET:
+            report['not_checked'].append('Takes after the first %d are not on takes.jpg.' % MAX_TAKES_ON_SHEET)
         if len(picture['cuts']) > MAX_CUT_STRIPS:
             report['not_checked'].append('Cuts after the first %d: no strip was written.' % MAX_CUT_STRIPS)
     elif seams:
@@ -598,6 +653,7 @@ def main(argv=None):
     cli.add_argument('--zoom', action='append', default=[])
     cli.add_argument('--before')
     cli.add_argument('--silent-opening', type=float, default=0.0)
+    cli.add_argument('--long-take', type=float, default=LONG_TAKE)
     args = cli.parse_args(argv)
     for program in ('ffmpeg', 'ffprobe'):
         if not shutil.which(program):
@@ -606,7 +662,7 @@ def main(argv=None):
     try:
         script = Path(args.script).read_text(encoding='utf8') if args.script else None
         report = review(args.video, args.transcribe, args.model, args.language, script, args.seams, args.sheets,
-                        args.zoom, args.before, args.silent_opening)
+                        args.zoom, args.before, args.silent_opening, args.long_take)
     except (OSError, ValueError) as error:
         print('ERROR: %s' % error, file=sys.stderr)
         return 1

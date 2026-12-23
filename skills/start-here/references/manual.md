@@ -97,7 +97,7 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Video editor
 
-- **Does:** Joins the approved scenes in order, trims, speeds up slow AI speech, tightens pauses, lays a narration recorded apart and your music under the voice, levels the volume, adds captions and on-screen text and exports for each network.
+- **Does:** Joins the approved scenes in order, trims, shows the same clip closer for a change of framing, lays a picture or a screen over the voice, speeds up slow AI speech, tightens pauses, lays a narration recorded apart and your music under the voice, levels the volume, adds captions and on-screen text and exports for each network.
 - **Bring:** The scene files in order, the words of the captions if you have them, and the narration and the music track when there are any.
 - **You get:** The video with captions, the video without captions and the caption file. Where the assistant cannot run programs on files, an assembly map to follow in a phone editing app.
 - **Credits:** None.
@@ -113,7 +113,7 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Reviewer
 
-- **Does:** The last step of every video. Checks it frame by frame before posting (face, hands, mouth, text, product, joins, volume, pace), sends each problem back to the specialist who fixes it and checks again until it passes. Then says whether the video holds attention, prepares the post and, later, reads the numbers.
+- **Does:** The last step of every video. Checks it frame by frame before posting (face, hands, mouth, text, product, joins, a picture that stands still, volume, pace), sends each problem back to the specialist who fixes it and checks again until it passes. Then says whether the video holds attention, prepares the post and, later, reads the numbers.
 - **Bring:** The video file. With screenshots only, the verdict covers only the screenshots. After posting, a screenshot of the numbers.
 - **You get:** A verdict in one line, the list of fixes, a score with the second where people would leave, and the post package: cover, caption, call to action, time and AI label.
 - **Credits:** None. A shot that has to be generated again shows its price first.
@@ -280,9 +280,10 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.9.1.
+Version 2.10.1.
 
 - Every specialist now says its name and why it is working in its first line, so you always know the pack is in use. If that line is missing, the pack was not used: ask for the specialist by name. The Producer says who works on your video and who is left out.
+- New: Keep it moving. The picture now changes at every line, the screen is shown when someone talks to an assistant or a phone, and no framing stays longer than 6 seconds. The changes are made inside a generation or in the edit (the same clip shown closer, a picture over the voice), so they do not spend more credits. The Reviewer sends a still video back. Say "make it more dynamic" about any video.
 - New: the Budget keeper, and a spending rule in every skill that generates. One cheap sample first, the cheapest model that does the job, drafts at the lowest sharpness, a ceiling for the whole job and a stop after two rejected results. Ask "what is the cheapest way to make this?" or "where did my credits go?".
 - The Ad spy now takes a commercial apart take by take: what is seen and said in each one, and how many words a second. Your version is written, recorded and compared to that same pace. Studying spends nothing.
 - New video menu with 48 choices. Try 17 for a live seller, 20 for a teacher or 31 for a romantic drama. Choosing and planning spend nothing.
