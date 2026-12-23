@@ -26,6 +26,7 @@ Rules for anyone, person or assistant, who changes this package. The tests enfor
 
 - A skill that can generate shows the cost and waits for a yes. A skill that cannot generate says it spends nothing (test).
 - A skill that can generate carries the four spending rules, word for word the same in every skill (test): a sample before the series, the cheapest model that does the job, drafts cheap and the final once, a ceiling for the whole job. Change them in the Budget keeper and copy them to the others.
+- A skill that plans, generates, joins or reviews a video with lines carries the five "Keep it moving" rules, word for word the same (test). Change them in the Director and copy them to the others. A change of picture never adds a generation to a plan.
 - No promise of views, followers or sales. Nobody predicts virality.
 - No invented number, study, creator, testimonial or result.
 - Formats are copied. Words, faces, voices, brands and music are not.
@@ -60,4 +61,5 @@ Do not reopen these without new evidence.
 - Each step is checked by the assistant itself before the next one, and the Reviewer still reviews the finished video last. The checks do not replace it.
 - The Budget keeper is a guide beside the team, not an eleventh specialist: the pack is still ten specialists. Its rules live in every skill that generates, so the customer is protected without calling it.
 - A yes to the budget is never a yes to the look. One sample is shown first, whatever the person said about going ahead.
+- Keep it moving is a rule inside the Scriptwriter, the Director, the Video editor, the Reviewer and the Animated story, not a new specialist. The edit makes the change of picture before any generation does, and the Reviewer sends a still video back.
 - Copying a format includes its pace. The ad spy measures cuts and movement against the reference before showing a copy.

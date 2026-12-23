@@ -7,6 +7,7 @@ Read this file whenever the review finds something to fix. The Reviewer never fi
 | Finding | Send to | Smallest fix that usually solves it |
 |---|---|---|
 | A stray frame, flash or black frame at a join; a gesture that restarts after a cut | Video editor | Trim 1 to 6 frames at the join, or move the cut to the end of the gesture |
+| A still stretch: one framing for more than 6 seconds, two lines in one framing, a line about a screen, a product or a result that is never shown | Video editor first, then Director | The same clip again from the next line with a closer cut, or a picture of the thing over the voice. Only when the edit cannot do it, the Director regenerates one shot in another framing |
 | A pause, slow or rushed speech, volume, peak, picture and sound not ending together | Video editor | Tighten the pause, change the speed of that scene 5 points at a time, level again, export again |
 | Caption with a spelling error, text over a face or product, text outside the 4 by 5 window | Video editor | Fix or move the text; no new generation |
 | An object, earring or prop that vanishes for a moment; a short glitch inside a shot | Video editor first | Cut around it or cover it with another take. Only when that leaves a hole, the Director |

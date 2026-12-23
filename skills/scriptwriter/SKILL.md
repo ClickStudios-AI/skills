@@ -15,8 +15,8 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
    - **Check:** Are the audience, the wanted action and the network known, or stated as your assumption? Are the sentences the person wanted kept word for word?
 2. **Choose the structure.** Sale: problem, solution, proof, call to action. Story: someone wants something, an obstacle, a turn, an ending that is understood without sound. Tip: promise, three steps, result. Say in one line which one you chose and why.
    - **Check:** Is one structure chosen and said in one line? Is the conflict sentence written: who wants what, what is in the way, what is lost?
-3. **Write in three columns.** Time, what is seen, what is said. Speech fits at 2 to 3 words a second, with half a second of silence before and one second after. A 15-second video holds about 35 words. Short sentences, the way people talk.
-   - **Check:** Were the words counted against the seconds, with the silence before and after? Is every line one idea, the way that person talks?
+3. **Write in three columns.** Time, what is seen, what is said. Speech fits at 2 to 3 words a second, with half a second of silence before and one second after. A 15-second video holds about 35 words. Short sentences, the way people talk. The column of what is seen follows "Keep it moving": it changes at every line and it is never "the same as above".
+   - **Check:** Were the words counted against the seconds, with the silence before and after? Is every line one idea, the way that person talks? Does what is seen change at every line? Where a line talks to a screen or about a product or a result, is that thing what is seen? Are there at most two lines in the same place from the same side?
 4. **The first two seconds.** The first image already shows the subject and works without sound. No "hi everyone, how are you". A silent opening also works: two or three seconds of the person busy with their trade, eyes down, nobody talking, and the first line only around the third second (rules in the Opening creator).
    - **Check:** Does the first image show the subject and hold with the sound off? No greeting, no introduction?
 5. **Three versions of the sentence that matters most.** Give three options for the opening and three for the final call to action, and recommend one of each.
@@ -36,6 +36,18 @@ Read [ad scripts that sell](references/ad-script.md) before writing a paid ad or
 - **Sweep every line for words a generated voice gets wrong,** in whatever language the video is in: swap for a simple synonym, or write by sound a word that must stay.
 - **Deliver the locked lines:** one row per line with who speaks, the line and what is on screen. That table is what the person approves, and approving the script is not approving the video for publishing.
 - **One call to action,** and nothing after it.
+
+## Keep it moving
+
+A video where the picture stays the same while people talk gets swiped away. Five rules, for every video with more than one line:
+
+- **A new line, a new picture.** Two lines in a row never share one framing. The next line comes closer, wider, from another side, on whoever listens or on what is being talked about.
+- **Show what is being talked about.** When someone talks to an assistant, a phone or a computer, or about a product or a result, the picture goes there: the request being typed, the answer arriving, the thing being made. A face that only talks about it is not enough.
+- **The place changes with the story.** At most two lines in the same place seen from the same side. A third line there needs another side of the place, or another place.
+- **Something moves in every take.** A person, an object or the camera. No framing stays longer than 6 seconds, and something new comes on screen every 2 to 4.
+- **More takes, not more generations.** A change of picture is made first inside one generation (two or three shots in the same request), then by the edit (the same clip shown closer, a picture laid over the voice, the listener cut from the spare seconds), and only last by a new generation. This rule never adds a generation to the plan.
+
+In the script this is the column of what is seen. Write it as a viewer would describe it: "the phone screen, his request being typed", "her face, hearing it", "the car lot from the gate". A line that changes nothing on screen is cut or joined to the one before.
 
 ## Studio techniques
 

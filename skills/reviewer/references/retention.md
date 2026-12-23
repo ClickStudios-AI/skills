@@ -48,6 +48,7 @@ The sheet is a checklist. It points to what to fix; it does not predict the resu
 ## What changes in video made with AI
 
 - **The error takes the viewer out of the video.** A crooked hand, a face that changes from one scene to the next or wrong text on a sign makes the thumb swipe. Before thinking about reach, the video goes through the Reviewer's error list.
+- **A change of picture does not need a new generation.** The same clip shown closer at the next line, or a picture of what is being said laid over the voice, is made in the edit and spends nothing.
 - **Each generated scene lasts a few seconds.** Use that: every change of scene is already a change on screen. A 10-second scene with nothing new in the middle asks for a cut.
 - **A line cut at the end of the scene** feels like a defect. Leave spare time after the last word and cut in the edit.
 - **Caption in the middle of the screen,** one or two words at a time, in capitals, is the finish most repeated in the AI ads that stay on air for months.
