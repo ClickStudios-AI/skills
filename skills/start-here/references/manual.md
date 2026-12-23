@@ -64,9 +64,9 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Ad spy
 
-- **Does:** Studies a video you liked and makes a new one in the same format, with your product and your words. With no reference, it offers 16 ready formats taken from ads that ran for months. Ask for the video menu to see those same numbers plus 23 showcase formats and nine experiments. Answer one question at a time or ask for suggestions.
+- **Does:** Studies a video you liked, take by take, and makes a new one in the same format and at the same pace, with your product and your words. With no reference, it offers 16 ready formats taken from ads that ran for months. Ask for the video menu to see those same numbers plus 23 showcase formats and nine experiments. Answer one question at a time or ask for suggestions.
 - **Bring:** The video file, or screenshots of its main moments. A link to a social network cannot be opened by the assistant.
-- **You get:** The format taken apart scene by scene, your version next to the reference for approval, the scenes generated one by one and a comparison of pace with the original.
+- **You get:** The format taken apart take by take, with the lines and the words a second, your version next to the reference for approval, the scenes generated one by one and a comparison of pace with the original.
 - **Credits:** Yes, when it generates. Studying the reference and rewriting it spend nothing.
 - **Say:** "I liked this ad. Here are six screenshots of it. Make one in the same format for my smoothie bar."
 
@@ -273,8 +273,9 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.7.1.
+Version 2.8.0.
 
+- The Ad spy now takes a commercial apart take by take: what is seen and said in each one, and how many words a second. Your version is written, recorded and compared to that same pace. Studying spends nothing.
 - New video menu with 48 choices. Try 17 for a live seller, 20 for a teacher or 31 for a romantic drama. Choosing and planning spend nothing.
 - Every step of every specialist and recipe now ends with a short check the assistant runs before moving on, so fewer rules get skipped. The Reviewer still reviews the finished video last.
 - The Character creator starts every character with one exaggerated trait and a clear attitude, tests each option against the generic AI face before showing it, and checks each step before moving on.

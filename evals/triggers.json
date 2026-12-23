@@ -346,5 +346,17 @@
   {
     "query": "Customize the live shop template from the video menu",
     "skill": "format-spy"
+  },
+  {
+    "query": "Break down this commercial take by take and tell me how many words per second it has.",
+    "skill": "format-spy"
+  },
+  {
+    "query": "Estuda esse comercial take por take e faz um novo no mesmo ritmo, com outras animações.",
+    "skill": "format-spy"
+  },
+  {
+    "query": "Reverse engineer this ad so I can make mine with the same rhythm.",
+    "skill": "format-spy"
   }
 ]

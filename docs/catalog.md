@@ -13,7 +13,7 @@
 | [producer](../skills/producer/SKILL.md) | Producer | Runs the whole production in the right order. |
 | [scriptwriter](../skills/scriptwriter/SKILL.md) | Scriptwriter | Writes the script, the spoken lines and the on-screen text. |
 | [hook-specialist](../skills/hook-specialist/SKILL.md) | Opening creator | Creates several openings for the same video. |
-| [format-spy](../skills/format-spy/SKILL.md) | Ad spy | Studies a reference video and remakes its format with new content. |
+| [format-spy](../skills/format-spy/SKILL.md) | Ad spy | Studies a reference video take by take and remakes its format, at the same pace, with new content. |
 | [scene-director](../skills/scene-director/SKILL.md) | Director | Turns the script into scenes and generates each one. |
 | [character-creator](../skills/character-creator/SKILL.md) | Character creator | Creates a character that stays the same across videos. |
 | [set-designer](../skills/set-designer/SKILL.md) | Set creator | Creates recurring places, objects, logo and screens. |

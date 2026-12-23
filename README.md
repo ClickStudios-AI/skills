@@ -27,7 +27,7 @@ Pick a number from the [48 formats](skills/format-spy/references/menu.md) or des
 | [Producer](skills/producer/SKILL.md) | Runs the whole production in the right order. |
 | [Scriptwriter](skills/scriptwriter/SKILL.md) | Writes the script, the spoken lines and the on-screen text. |
 | [Opening creator](skills/hook-specialist/SKILL.md) | Creates several openings for the same video. |
-| [Ad spy](skills/format-spy/SKILL.md) | Studies a reference video and remakes its format with new content. |
+| [Ad spy](skills/format-spy/SKILL.md) | Studies a reference video take by take and remakes its format, at the same pace, with new content. |
 | [Director](skills/scene-director/SKILL.md) | Turns the script into scenes and generates each one. |
 | [Character creator](skills/character-creator/SKILL.md) | Creates a character that stays the same across videos. |
 | [Set creator](skills/set-designer/SKILL.md) | Creates recurring places, objects, logo and screens. |

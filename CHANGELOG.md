@@ -1,5 +1,16 @@
 # Click Studios Skills
 
+## 2.8.0
+
+The Ad spy takes a commercial apart take by take, and the new one keeps its pace.
+
+- `study_takes.py`, in the Ad spy: finds the takes of a reference video, writes what is said in each one, counts the words a second, lists the pauses and saves a strip of pictures per take, one a second in a long take. A cut it missed or invented is corrected by hand and the words are not heard again.
+- The new script is held to the same time: line by line against the take each one replaces, or, for a text that is already closed, how long it lasts at the pace of the reference. It counts syllables, so it works from one language to another.
+- The new voice, or the finished video, is compared with the reference: how much faster or slower the speech is, the speed that matches it, the pauses that are too long and the takes that changed length.
+- In a narrated video the voice is recorded and compared before any scene is made.
+- New reference, Take by take: how to read the strips, what to write about each take and what never goes across to the new video.
+- Hearing the words needs the faster-whisper package, or the captions in a .srt file. Without them the program says that the speech was not measured.
+
 ## 2.7.1
 
 A check at the end of each step, so a rule written in a skill is run and not only read.
