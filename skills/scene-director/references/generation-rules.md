@@ -18,7 +18,7 @@ Read this file before writing the request of a scene with speech, a scene with a
 
 ## Settings
 
-- **Set the resolution explicitly, at the lowest one that looks good.** The default of a model is often higher and costs more than double. The final video is enlarged in the edit. The exception is a human presenter's face in a wide shot, which looks bad when enlarged: generate that one higher and say the cost first.
+- **Set the resolution explicitly, at the lowest one that looks good.** Tests and drafts use the lowest one the model offers, and a test clip is 5 seconds or less. The default of a model is often higher and costs more than double. The final video is enlarged in the edit. The exception is a human presenter's face in a wide shot, which looks bad when enlarged: generate that one higher and say the cost first.
 - One result per request. Generate another take only of what came out wrong.
 - A scene that starts from a finished frame and has no speech can use a cheaper, faster model. A scene with speech in sync with the mouth needs the model that generates voice and picture together. Choose from the catalog of the day and say why.
 - Check that every reference named in the request is attached, in the same order. If one is missing, stop.
@@ -68,7 +68,7 @@ A short line 2 seconds. A testimonial read aloud 5 to 7. A reaction 2 to 3.5. A 
 - **Describe prosody, not timbre:** where the pitch climbs and falls inside a sentence, where the volume swells, which word stretches. Close with "never flat, never even, never recited, never robotic". Never calm, measured, even or neutral.
 - **The same voice from start to finish.** Use the same voice paragraph in every request. When the model lists reference audio in the catalog, also send one voice sample in every scene: a sound file at an address the generator can open, of the kind and length the catalog states. A voice clip generated here has such an address; a piece cut out of a video on a computer does not. Approve the sample by ear before using it.
 - **Mouth and sound only match in the clip's own sound.** Never lay a separately generated voice file over a generated scene.
-- **A voice generated apart from the picture** (narration) uses the best voice model the catalog has, with the cost said first. A cheap voice is heard at once, and using one as a reference spoils everything made from it.
+- **A voice generated apart from the picture** (narration) uses the best voice model the catalog has, with the cost said first. Record one sentence, get the yes to that voice, and only then record the rest. A cheap voice is heard at once, and using one as a reference spoils everything made from it.
 - When the format has a character voice, ask for expression: a shout, mockery, despair, a stretched vowel.
 
 ## Characters and the fixed set

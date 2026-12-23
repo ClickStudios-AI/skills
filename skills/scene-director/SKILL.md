@@ -17,10 +17,10 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
    - **Check:** Does every scene have one action, 5 to 10 seconds, its place, who appears, the exact line, a start and an end? Does each end match the next start in clothes, side and light? Do the words fit the seconds, with half a second before and two seconds after?
 3. **Choose the framing.** Say it in plain words: close on the face, from the waist up, whole body, whole place. One camera movement per scene, or none.
    - **Check:** Is the framing in plain words, with one camera movement or none?
-4. **Show the plan and the cost.** List the scenes and add up the rough cost of the whole video before generating anything.
-   - **Check:** Was the cost of the whole video added up and shown before anything was generated?
-5. **Opening image first.** For each scene, generate the opening image with the right characters and product, ask for the ok and only then animate. An image is cheap, a video is expensive. Saved characters, places and products enter as explained in "How a saved element enters a request".
-   - **Check:** Is the product from its real photo? Did saved elements go in as image addresses, with no alias in the image request? Is no angle sheet used as the opening image? Did the person approve this image before it is animated?
+4. **Show the plan and the cost.** List the scenes and mark the ones that need no generation (words over a photo, a title, a price, a diagram): the Video editor makes those. Add up the rough cost of the rest at the draft setting before generating anything, and say what a sharper final would add, as an extra.
+   - **Check:** Are the scenes the edit can make marked as free? Was the cost of the whole video added up at the draft setting and shown before anything was generated?
+5. **Opening image first.** The first image of the job is the look sample: show it alone and wait for the yes to the style before making any other. Then, for each scene, generate the opening image with the right characters and product, ask for the ok and only then animate. An image is cheap, a video is expensive. Saved characters, places and products enter as explained in "How a saved element enters a request".
+   - **Check:** Was the first image approved as the look of the whole video before the others? Is the product from its real photo? Did saved elements go in as image addresses, with no alias in the image request? Is no angle sheet used as the opening image? Did the person approve this image before it is animated?
 6. **Write the video request.** In English for the model, in this order: the style, who and where, the voices, what happens shot by shot with the seconds, camera and light, sound, and last the technical exclusions only (no music, no on-screen text). Lines in quotes, in the language they will be heard in, one line per shot, each tagged with who speaks.
    - **Check:** Are the parts in the order above? Is nothing in quotes except the lines, one per shot, each tagged with its speaker? Is emotion written as body, not as an adjective? Are clothes, side, light and objects (count and hand) written again? Is the resolution set? For speech, a product or an ad: were the generation rules read?
 7. **One scene at a time.** Generate, show, wait for the ok. In a production run by the Producer, follow the batches the Producer set. If a line or a shot went wrong, redo only that shot as a short clip of 4 to 8 seconds, with the whole request corrected. Two retakes per line at most: after that, change the word or cut it.
@@ -33,13 +33,13 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
 
 Read the [generation rules](references/generation-rules.md) before writing the request of a scene with speech, of a scene with a product or object in hand, or of any scene of an ad. The ones that save most credits:
 
-- **Set the resolution explicitly, at the lowest one that looks good.** The default is often higher and costs more than double. A human presenter's face in a wide shot is the exception: say the cost first.
+- **Set the resolution explicitly. Tests and drafts use the lowest one the model offers,** and a test clip is 5 seconds or less. The default is often higher and costs more than double. A human presenter's face in a wide shot is the exception: say the cost first.
 - **The opening image already holds the product,** made from its real photo. Asked for in text only, the object comes out wrong.
 - **Nothing in quotes except the lines.** Whatever looks like a line gets spoken.
 - **Fixed count of objects, one per hand, screens lit,** and positions anchored to the frame, never to another person.
 - **A tail of 2 seconds** after the last line, faces still moving.
 - **Lips closed where nobody on screen speaks,** such as under a narrator, and a seating line when several people share a table.
-- **A voice generated apart from the picture uses the best voice model the catalog has,** with the cost said first. Mouth and sound only match in the clip's own sound. The Video editor lays that voice over the scenes.
+- **A voice generated apart from the picture uses the best voice model the catalog has,** with the cost said first and one sentence approved before the whole narration is recorded. Mouth and sound only match in the clip's own sound. The Video editor lays that voice over the scenes.
 
 ## How a saved element enters a request
 
@@ -90,11 +90,18 @@ Never use a character's angle sheet as an opening image. Do not change model in 
 
 ## Before spending credits
 
-1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. If a free generation is marked and fits, start with it.
+**Spend little first.** Four rules come before the steps below:
+
+- **A sample before the series.** The first paid result of any job is one sample: one image, one clip of 4 to 5 seconds or one sentence of the voice. Show it and wait for a yes to the look or the sound. A yes to the budget, or "go ahead with everything", is not a yes to the look: nobody has seen it yet. Where a step asks for two or three options to choose from, that round is the sample.
+- **The cheapest model that does the job.** Among the models that can do it, start with the one that costs least, at its lowest sharpness and the shortest length that shows the idea. Move up one step only for a reason said in one line, or when the person asks.
+- **Drafts cheap, the final once.** Options, tests and retakes stay at the draft setting. Only what was approved is made again sharper, and only if the person wants it.
+- **A ceiling for the whole job.** Say the total before the first generation and keep the running total. After two results in a row rejected for the look, stop generating and go back to one sample with a changed request or the next model up.
+
+1. Call `list_models` for the right category and choose from what the catalog shows today. Never pick a model from memory. Compare the prices of the models that can do the job and say in one line which one you chose and why. If a free generation is marked and fits, start with it.
 2. Call `estimate_cost` with the final model and options. Tell the person, in one line, how many credits it will cost and how many they have. Generate only after a yes, and send the agreed amount in `max_credits` so the charge never passes what you said.
-   - **Check:** Is the model one that `list_models` shows today? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
+   - **Check:** Is the model one that `list_models` shows today, and the cheapest setting that does the job? Is this the one sample, or was the sample already approved? Were the cost and the balance said in one line? Did the person say yes to this exact request? Is `max_credits` the amount agreed?
 3. A video takes 1 to 3 minutes. Keep the id that `generate_video` returns, say that it is generating and call `get_generation` after about 60 seconds. If the connection drops, look at `list_generations` before asking again, so nothing is charged twice.
-4. Show the result, say how many credits it spent and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
+4. Show the result, say how many credits it spent, the total of the job so far and the balance (`get_balance`), and ask what to change. Fix one thing at a time and say the cost of each new attempt. A generation that fails returns its credits by itself.
 5. If the Click Studios connection is not on, hand over the script and the request ready to use and explain that the connection is set up at clickstudios.ai.
 
 Always answer in the person's language, in plain words. No technical terms such as prompt, model or resolution unless they use them first. Do not promise views or sales. Do not imitate a real person, brand or voice without permission.

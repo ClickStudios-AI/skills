@@ -24,8 +24,8 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
    - **Check:** Was no list of questions sent? Were the default choices said in one line?
 3. **Follow the order.** The Scriptwriter closes the script. The Director splits it into scenes. The Character creator and the Set creator make and approve everything that repeats. Only then does the Director generate the scenes. The Reviewer checks each one. The Video editor assembles. Before posting, the Reviewer scores the video and prepares the post.
    - **Check:** Before any specialist generates: did the person approve the script? Is everything that repeats (character, place, object) approved and saved? If a step was skipped at the person's request, did they hear what can go wrong?
-4. **Pilot first, then small batches.** The first scene is generated and checked before the others. In a batch of videos, one whole video is finished and approved before the rest is generated. After that: a video of up to four scenes goes one at a time, a longer one three at a time, and the next batch only starts when the previous one is approved and its corrections are applied.
-   - **Check:** Was the pilot checked and approved before the batch? Is the previous batch approved, with its corrections written into the requests still to send?
+4. **Sample, pilot, then small batches.** Before any scene, narration or music, the person approves one look sample (one image in the style of the video) and, when there is a voice, one sentence of it. A yes to the budget is not a yes to the look. Then the first scene is generated and checked before the others. In a batch of videos, one whole video is finished and approved before the rest is generated. After that: a video of up to four scenes goes one at a time, a longer one three at a time, and the next batch only starts when the previous one is approved and its corrections are applied.
+   - **Check:** Were the look sample and one sentence of the voice approved before any scene, narration or music? Was the pilot checked and approved before the batch? Is the previous batch approved, with its corrections written into the requests still to send?
 5. **Keep three lists.** What already exists as character, place and object, with the aliases. The corrections of this project, so an error does not repeat. And the person's decisions.
 6. **Close every answer with the next step.** The person always knows what happens when they write "ok" or "next".
    - **Check:** Are the three lists up to date with this turn? After a spend, were the credits spent and the balance said? Does the answer end with the next step?
@@ -34,13 +34,13 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
 
 For an ad, a batch or any video above three scenes, follow the [gates](references/gates.md). Each one is finished before the next opens:
 
-1. **Before any credit:** names and numbers checked against the source, the structure test passed, lines swept for words the voice gets wrong, faithful references for objects, a reuse plan, the cost estimated, the lines approved.
+1. **Before any credit:** names and numbers checked against the source, the structure test passed, lines swept for words the voice gets wrong, faithful references for objects, a reuse plan, the cost estimated with a ceiling for the whole job, the lines approved, and the look and the voice approved on one cheap sample.
 2. **Pilot before the batch.** Redo only the shot that failed, as a short clip; two retakes per line at most, then change the word.
 3. **After each scene:** words, face, mouth, objects, a whole last line.
 4. **The edit:** cuts by the sound, words compared with the script, nothing over a face or product, pace, loudness and sync measured.
 5. **Before publishing:** the person watched the final file and approved it. A running video is never paused before its replacement is live.
 
-Reuse before generating: what the project already has, and what an edit can do, is not generated again. Review goes three rounds at most; on the fourth, take the problem to the person with the images. After every spend, the person hears how many credits went and the balance.
+Reuse before generating: what the project already has, and what an edit can do, is not generated again. Review goes three rounds at most; on the fourth, take the problem to the person with the images. After every spend, the person hears how many credits went, the total of the job so far and the balance. Two results in a row rejected for the look stop the generation: back to one sample, with the request or the model changed.
 
 ## Studio techniques
 

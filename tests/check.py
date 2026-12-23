@@ -8,7 +8,7 @@ def read(p):
 
 SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
 RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend','carousel','ad-image'}
-GUIDES={'start-here'}
+GUIDES={'start-here','budget-keeper'}
 ALL=SPECIALISTS|RECIPES|GUIDES
 STEP_CHECKED={'character-creator'}
 TOOLS={'list_models','estimate_cost','get_balance','generate','generate_image','generate_video','generate_audio','generate_3d','get_generation','list_generations','list_elements','save_element','max_credits'}
@@ -29,6 +29,7 @@ STEP_CHECKS={
     'animated-story':('## The five stages',(1, 2, 3, 4, 5)),
     'viral-trend':('## How to run it',(1, 2, 3, 4, 5, 6)),
     'start-here':('## The first answer',(5,)),
+    'budget-keeper':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 8)),
     'carousel':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 8, 9)),
     'ad-image':('## How to run it',(1, 2, 3, 4, 5, 6, 7)),
 }
@@ -135,7 +136,7 @@ class TestStudio(unittest.TestCase):
         for name,(heading,steps) in STEP_CHECKS.items():
             s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
             self.assertEqual(s.count(gate),1,name)
-            self.assertEqual(last in s,name not in {'reviewer','start-here','carousel','ad-image'},name)
+            self.assertEqual(last in s,name not in {'reviewer','start-here','carousel','ad-image','budget-keeper'},name)
             section=s.split('\n'+heading+'\n',1)[1].split('\n## ',1)[0]
             self.assertLess(section.index(gate),section.index('\n1. '),name)
             blocks=dict((int(n),b) for n,b in re.findall(r'^(\d+)\. (.*?)(?=^\d+\. |\n\n|\Z)',section,re.M|re.S))
@@ -159,6 +160,25 @@ class TestStudio(unittest.TestCase):
             step=block[block.index('\n2. '):block.index('\n3. ')]
             for word in ('**Check:**','yes','`max_credits`'):
                 self.assertIn(word,step,(name,word))
+    def test_spend_little_first(self):
+        """Every skill that generates carries the same four spending rules as the Budget keeper, and the Producer asks for the sample before anything else."""
+        def rules(name):
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            block=s.split('\n## Before spending credits\n',1)[1]
+            return block[:block.index('\n1. Call `list_models`')]
+        keeper=rules('budget-keeper')
+        for part in ('**Spend little first.**','**A sample before the series.**','**The cheapest model that does the job.**',
+                     '**Drafts cheap, the final once.**','**A ceiling for the whole job.**','is not a yes to the look'):
+            self.assertIn(part,keeper,part)
+        for name in ALL:
+            s=(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8')
+            if 'estimate_cost' not in s: continue
+            self.assertEqual(rules(name),keeper,name)
+            self.assertIn('the total of the job so far',s,name)
+        producer=(ROOT/'skills/producer/SKILL.md').read_text(encoding='utf8')
+        self.assertIn('look sample',producer)
+        self.assertIn('A yes to the budget is not a yes to the look',producer)
+        self.assertIn('The look is approved on one sample',(ROOT/'skills/producer/references/gates.md').read_text(encoding='utf8'))
     def test_the_reviewer_stays_last(self):
         """Step checks catch a skipped rule early; the finished video is still reviewed at the end."""
         producer=(ROOT/'skills/producer/SKILL.md').read_text(encoding='utf8')

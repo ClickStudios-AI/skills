@@ -14,6 +14,12 @@ After installing, say this to your assistant, in your own language:
 
 [Start here](skills/start-here/SKILL.md) welcomes you, shows what the team does and asks what you want to make first. It answers from the pack's [manual](skills/start-here/references/manual.md): what each specialist does, what to bring, what comes back, what spends credits and what to do when something goes wrong. It spends no credits.
 
+## Spend less
+
+> Budget keeper, what is the cheapest way to make this video?
+
+The [Budget keeper](skills/budget-keeper/SKILL.md) reads today's prices, picks the cheapest model that does the job, shows a budget with a ceiling and makes one cheap sample before anything long. Every skill that generates follows the same rule: a sample before the series, drafts at the lowest sharpness, a sharper final only of what was approved. Ask "where did my credits go?" at any time.
+
 ## Choose a video format
 
 > Show me the Click Studios video menu.

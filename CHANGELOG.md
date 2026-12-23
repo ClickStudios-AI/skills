@@ -1,5 +1,16 @@
 # Click Studios Skills
 
+## 2.9.0
+
+The team spends little before it spends much.
+
+- Every skill that generates, in "Before spending credits": four rules ahead of the steps. A sample before the series (one image, one clip of 4 to 5 seconds or one sentence of the voice, approved for the look before anything else). The cheapest model that does the job, at its lowest sharpness. Drafts cheap and the final once. A ceiling for the whole job, the running total after each result, and a stop after two results in a row rejected for the look.
+- A yes to the budget, or "go ahead with everything", is no longer read as a yes to the look.
+- New skill: Budget keeper. It marks what needs no generation, compares up to three models with today's prices, shows a budget table with a ceiling, runs the cheap sample, decides whether a bad sample was the request or the model, and says where the credits went. New reference, Saving rules: how a price list hides its cost, the ladder from sample to final and where credits are usually thrown away.
+- Producer: the look and one sentence of the voice are approved before any scene, narration or music. The gates say so, and tests and drafts stay at the lowest sharpness with test clips of 5 seconds or less.
+- Director: the plan marks the scenes the edit can make for free and adds up the cost at the draft setting; the first image is shown alone as the look of the whole video; one sentence of a narration is approved before the rest is recorded.
+- A test fails when a generating skill loses one of the four rules or when its text differs from the Budget keeper's.
+
 ## 2.8.0
 
 The Ad spy takes a commercial apart take by take, and the new one keeps its pace.

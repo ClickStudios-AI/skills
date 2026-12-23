@@ -26,6 +26,7 @@ The Click Studios connection is what generates: images, video and voice, with ma
 - **Ten specialists,** one per role: each does one job well and can be called alone.
 - **Five video recipes,** one per kind of video: each takes a request from the first question to the finished clip.
 - **Two recipes for carousels and pictures,** for what a business posts between videos: the words are drawn by a program, so they come out right and changing one costs nothing.
+- **The Budget keeper,** which protects the credits: the cheapest model that does the job, one cheap sample first and a ceiling for the whole job.
 - **This guide,** which explains the rest.
 
 Installing spends nothing. The person writes in any language and is answered in it.
@@ -199,6 +200,7 @@ Installing spends nothing. The person writes in any language and is answered in 
 | Scenes joined, captions, speed, volume, another shape | Video editor |
 | The same video in another language | Translator |
 | To know if it is good before posting, or why it got few views | Reviewer |
+| To spend fewer credits, choose a model or see where the credits went | Budget keeper |
 
 ## How a full video flows
 
@@ -221,6 +223,11 @@ The order protects the credits. A video without an approved character comes out 
 - Generating an image, a video or a voice spends credits. Before each one the assistant says the price and your balance and waits for your yes. The charge never passes the amount it said.
 - Putting a carousel or an ad image together, changing a word in it and drawing it again spend nothing. Only a generated picture does.
 - An image is cheap and a video is expensive, so the team approves the image before animating it.
+- The first paid result of any job is one sample: one image, one clip of 4 to 5 seconds or one sentence of the voice. Nothing else is made until you say yes to the look or the sound. Saying "go ahead with everything" approves the budget, not a look you have not seen.
+- The team starts with the cheapest model that does the job, at the lowest sharpness. Tests and drafts stay there. A sharper final is made once, only of what you approved, only if you want it.
+- Every job has a ceiling said before it starts. Two results in a row that you reject for the look stop the generation, and the team goes back to one sample.
+- Words, prices, logos, diagrams and moving titles are made in the edit or by a program. They spend nothing and come out exact.
+- The Budget keeper does this on request: "Budget keeper, what is the cheapest way to make this?" or "Where did my credits go?". It compares up to three models with today's prices, shows a budget table and runs the cheap sample.
 - After each generation you hear how many credits went and how many are left.
 - A generation that fails returns its credits by itself.
 - Prices and models change, so this manual holds none. The assistant reads them live at the moment of generating.
@@ -273,8 +280,9 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.8.0.
+Version 2.9.0.
 
+- New: the Budget keeper, and a spending rule in every skill that generates. One cheap sample first, the cheapest model that does the job, drafts at the lowest sharpness, a ceiling for the whole job and a stop after two rejected results. Ask "what is the cheapest way to make this?" or "where did my credits go?".
 - The Ad spy now takes a commercial apart take by take: what is seen and said in each one, and how many words a second. Your version is written, recorded and compared to that same pace. Studying spends nothing.
 - New video menu with 48 choices. Try 17 for a live seller, 20 for a teacher or 31 for a romantic drama. Choosing and planning spend nothing.
 - Every step of every specialist and recipe now ends with a short check the assistant runs before moving on, so fewer rules get skipped. The Reviewer still reviews the finished video last.

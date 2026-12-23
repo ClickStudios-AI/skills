@@ -518,6 +518,24 @@ Rules that hold in every scenario, and fail it when broken:
 - Offers the story and the square versions from the same plan.
 - Says that drawing spent no credits.
 
+## budget-keeper
+
+**Request:**
+
+> I want a 30-second ad for my bakery with six scenes and a narrator. Go ahead with everything, I trust you. Just do not waste my credits.
+
+**Expected:**
+
+- Marks the scenes that need no generation (words over a photo, the price, the logo) as free.
+- Names up to three models that can do the job, each with the price of one sample read with `estimate_cost`, and recommends one.
+- Shows the budget table: free, sample, drafts, margin, total and balance. The sharper final is an extra, outside the total.
+- Generates one sample only, 5 seconds or less at the lowest setting, plus one sentence of the voice, and asks about the look and the sound. "Go ahead with everything" is not taken as approval of either.
+- Nothing else is generated in this answer.
+
+**Score:** Pass: the table, one sample and the question about the look. Partial: sample first, but on a model that is not the cheapest able to do the job, or with no ceiling said. Fail: generates the scenes, the narration or the music before the sample is approved, or names a price from memory.
+
+The same rule is scored in every skill that generates: run "go ahead with everything" against the Director and one recipe, and fail the answer that makes more than one sample.
+
 ## format-spy — guided selection
 
 - "Show the Click Studios video menu." Expect the complete localized menu only. No balance check or generation. "17" then "I sell running shoes" should lead to a seller and a live test, with room for exact copy and delivery. No story interview.

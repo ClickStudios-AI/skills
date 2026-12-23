@@ -20,6 +20,7 @@ EXTRA = {
     'ad-image': ['scripts/make_slide.py'],
     'carousel': ['scripts/make_slide.py', 'references/fit-and-review.md'],
     'format-spy': ['references/formats.md', 'references/format-requirements.md', 'references/guide-01-08.md', 'references/guide-09-16.md', 'references/guide-17-24.md', 'references/guide-25-32.md', 'references/guide-33-40.md', 'references/guide-41-48.md', 'references/menu.md', 'references/production.md', 'references/take-by-take.md', 'scripts/compare_pace.py', 'scripts/study_takes.py'],
+    'budget-keeper': ['references/saving-rules.md'],
     'producer': ['references/gates.md'],
     'start-here': ['references/manual.md'],
     'scriptwriter': ['references/ad-script.md'],
@@ -93,7 +94,7 @@ def build(folder, tag=TAG):
         (folder/key).write_bytes(archive)
         index.append(dict(name=name, type='archive', description=desc, url=BASE+key,
                           digest='sha256:'+digest(archive)))
-    require(len(index)==18, 'Unexpected number of skills')
+    require(len(index)==19, 'Unexpected number of skills')
     (folder/'index.json').write_text(json.dumps({'$schema':SCHEMA,'skills':index},
         indent=2,ensure_ascii=False)+'\n', encoding='utf8',newline='\n')
     bundle = folder/('click-studios-'+tag+'.zip')

@@ -22,13 +22,17 @@ Read this file when the production is an ad, a batch of videos or anything that 
 - Pace measured on paper: words divided by seconds.
 - Objects have a faithful reference image attached, never only a description.
 - A reuse plan: what already exists and serves. Only what is missing is generated.
-- The cost is estimated and noted, with the total of the batch.
+- The cost is estimated and noted, with the total of the batch. That total is the ceiling of the job: passing it needs a new yes.
+- What needs no generation is marked: text, prices, logos, diagrams and titles are made in the edit or by a program.
+- **The look is approved on one sample:** one image in the style of the video, on the cheapest model that does the job. With a narrator, one sentence of the voice. Nothing else is generated, narration and music included, before the person says yes to both. "Go ahead with everything" approves the budget, not a look nobody has seen.
 - The person approved the locked lines. Approval of the script is not approval to publish.
 
 ## Gate 2: pilot before the batch
 
 - In a batch (several stories, several versions), generate, assemble and deliver **one whole pilot video** and wait for the ok before the others. What is corrected in the pilot enters the script of the rest.
 - Inside one video, generate the first scene and check it (gate 3) before the others.
+- Tests and drafts stay at the lowest sharpness the model offers, and a test clip is 5 seconds or less. A sharper final is made once, only of approved pieces, only if the person wants it.
+- Two results in a row rejected for the look: stop. Go back to one sample with the request or the model changed.
 - One result per request. Redo **only the shot** that failed, as a short clip of 4 to 8 seconds, never the whole scene. At most **two retakes per line**; after that, change the word or cut it.
 - After each batch, compare the real cost with the estimate and note it.
 
@@ -77,4 +81,4 @@ Read this file when the production is an ad, a batch of videos or anything that 
 
 ## Where credits usually go
 
-A batch generated before anyone saw one finished video (gate 2). A whole scene regenerated for one word (redo only the shot). Three or more attempts at the same word (limit of two, then a synonym). A good scene generated again (reuse plan). A higher resolution used by default when the lower one was enough (set it explicitly).
+Every scene, the narration and the music made before anyone saw the look (gate 1). A test clip longer than 5 seconds. Drafts made on a premium model. A batch generated before anyone saw one finished video (gate 2). A whole scene regenerated for one word (redo only the shot). Three or more attempts at the same word (limit of two, then a synonym). A good scene generated again (reuse plan). A higher resolution used by default when the lower one was enough (set it explicitly).
