@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: "The video editor: joins approved scenes in order, trims, speeds up slow AI speech without changing the voice, tightens pauses, lays a narration recorded apart and music under the voice, levels the volume, adds captions and on-screen text and exports for each social network. Use for video editor, join the scenes, assemble the video, add captions, cut, trim, speed up the video, slow speech with pauses, make it more dynamic, the sound is too quiet, add narration, voice-over, background music, music too loud, format for Reels TikTok YouTube, edit video, in Click Studios. Not for generating or regenerating scenes (use scene-director) or hunting for errors in a scene (use reviewer). Requests may come in any language. Respond in the user's language."
+description: "The video editor: joins approved scenes in order, trims, speeds up slow AI speech without changing the voice, tightens pauses, lays a narration recorded apart and music under the voice, levels the volume, adds captions and on-screen text, closes every video with the fixed ending of the brand and exports for each social network. Use for video editor, join the scenes, assemble the video, add captions, cut, trim, speed up the video, slow speech with pauses, make it more dynamic, the sound is too quiet, add narration, voice-over, background music, music too loud, the same ending on all my videos, end card, format for Reels TikTok YouTube, edit video, in Click Studios. Not for generating or regenerating scenes (use scene-director) or hunting for errors in a scene (use reviewer). Requests may come in any language. Respond in the user's language."
 ---
 
 # Video editor
@@ -38,6 +38,8 @@ The "standard" caption is the yellow one, a little below the middle: one short s
 
 **Music.** `"music": {"file": "track.mp3", "start": 8}` lays one track under the whole video, entering at second 8 of the track. For a video with a turn, give a list of blocks, one per mood, each with `"from"` and `"to"` in seconds of the final video: the check warns when a change of music does not land on a cut, and when a track ends before its block. The music drops 12 dB under every line, from the narration and from the scenes (`"duck"`, from 12 to 18 in the studio range), starting a quarter of a second before the voice and coming back after it. Between lines it sits 6 dB under the voice (`"level"`). The voice is levelled first and the music goes under it, so the music never ends up louder than the voice. Music fills the gaps between the lines, so the whole sometimes cannot reach the ad loudness without bringing the music up over the voice: the program then keeps the voice in front and says the loudness it reached. Use only music the person has the right to use. Before delivering, listen once to the start of the first line and to the end of the last, where the music moves.
 
+**A fixed ending.** `"ending": "ending-9x16.mp4"` closes the video with the ending of the brand, a finished file used in every video. It enters whole, at its own speed, with its own sound and pauses, brought to the loudness of the rest. The music of the video stops where it starts, and a caption or a narration that runs into it is refused. The report says the second where it enters. See "The fixed ending of the brand".
+
 The program does not fix an error inside a scene and does not choose the music. If it fails and you cannot solve it, deliver the assembly map and say what happened.
 
 ## How to run it
@@ -59,7 +61,7 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
 6. **Sound.** Speech leads. A narration recorded apart enters with `"narration"` and the music with `"music"`, in the plan. Music only if the person has the right to use it, much lower than the voice. You do not create music: the person brings the track.
    - **Check:** Is the voice the loudest sound, with the music dropping under every line? Does the person have the right to the music?
 7. **Format.** Vertical for Reels, TikTok and Shorts, square or 4 by 5 for the feed, horizontal for YouTube. When changing the format, reframe on the subject and reposition the caption, without stretching the picture.
-   - **Check:** Reframed on the subject, nothing stretched, the caption repositioned for the new format?
+   - **Check:** Reframed on the subject, nothing stretched, the caption repositioned for the new format? If the brand has a fixed ending, did the one of this shape and language enter?
 8. **Check and hand over for review.** Watch the start, the end and every join. The review is the last step: hand the video, with and without captions, to the Reviewer, with the list of joins and their exact seconds, and the person receives it when it passes. If the person asked only for the edit, deliver it and say that it was not reviewed. If you could not assemble, deliver the map: order, in and out point of each scene in seconds, speed of each scene, text and time of each caption.
    - **Check:** Did you open one frame of each join and of each caption? No visible join, no cut syllable, speech at a human pace and understood the first time? Every on-screen text added in the edit? Understood without sound on a small screen? Does it go to the Reviewer with the seconds of the joins, or was the person told it was not reviewed?
 9. **A work order from the Reviewer.** Do exactly the change it asks, nothing else, and export a new version with a new name. Say which seconds changed, so the Reviewer can check that nothing else moved. If the order cannot be done in the edit without a new defect, say so and send it to the Director instead of hiding the problem.
@@ -76,6 +78,18 @@ A video where the picture stays the same while people talk gets swiped away. Fiv
 - **More takes, not more generations.** A change of picture is made first inside one generation (two or three shots in the same request), then by the edit (the same clip shown closer, a picture laid over the voice, the listener cut from the spare seconds), and only last by a new generation. This rule never adds a generation to the plan.
 
 In the edit, in this order: the cut the Director planned; a closer cut of the same clip at the next line; a picture over the voice (a real capture from the person, the result the story is about, an approved opening image); the listener, cut from the spare seconds at the end of a scene. A screen with words is a real capture or a plain picture made here, never drawn by the AI. Only when none of these fits, ask the Director for one shot, and say the cost first. A real person filmed in a single shot stays a single shot: that format is the exception.
+
+## The fixed ending of the brand
+
+A short commercial of the person's business, made once and placed at the end of every video. The story changes, the ending does not: people learn who is talking, and nobody pays for it again.
+
+1. **Ask once, on the first video.** Offer it when the person will make more than one video. Ask what it has to say: the name, what the business does in one sentence, and the one thing to do now (message, visit, order).
+2. **Write it short.** Start with 6 to 10 seconds and three beats: what the business gives, shown and not only said; the name and the logo; the one thing to do. Longer only when each second shows something the story did not. The person's taste decides the length, and the numbers of the first posts confirm it.
+3. **Make it with what exists.** The best seconds of approved scenes, the real photos of the product, the real logo. Name, address, price and invitation are text added in the edit, read letter by letter. A sentence of voice is optional and is the only part that may spend credits: say its price first.
+4. **One file per shape and per language.** A vertical ending cropped to 4 by 5 loses its text. Assemble each one with its own plan, with nothing that expires in it: a sale with a date goes in the video, not in the ending.
+5. **Approve it alone, then freeze it.** Save it with a clear name and version. In every video it enters with `"ending"`, never rebuilt. When it changes, make a new version and use it from then on. Videos already posted stay as they are, unless the person asks.
+
+The story still ends by itself, with its own last line, before the ending enters. If the story only makes sense with the commercial, the story is not finished.
 
 ## Text, images and joins
 

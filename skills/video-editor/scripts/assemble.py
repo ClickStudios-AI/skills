@@ -20,7 +20,8 @@ The plan is a JSON file:
       "captions": [{"start": 0.2, "end": 2.4, "text": "Is your coffee bitter?", "y": 0.25}],
       "narration": [{"file": "voice1.mp3", "at": 0.3, "start": 0.0, "end": 4.1, "speed": 1.0}],
       "scene_sound": "duck",             duck (10 dB under the narration), keep or off
-      "music": [{"file": "track.mp3", "from": 0.0, "to": 12.0, "start": 8.0, "level": -6, "duck": 12}]
+      "music": [{"file": "track.mp3", "from": 0.0, "to": 12.0, "start": 8.0, "level": -6, "duck": 12}],
+      "ending": "ending-9x16.mp4"        the fixed ending of the brand, the same file in every video
     }
 
 "start" and "end" of a scene are seconds inside its file. "speed" changes picture
@@ -62,6 +63,12 @@ it enters, to skip a long introduction. "level" is the music against the voice, 
 default), starting a quarter of a second before the voice and coming back after it. Music is added after
 the speed-up, so its tempo never changes. The voice is levelled to "volume" first and the music goes under
 it, so the music never ends up louder than the voice.
+
+"ending" is optional: a finished video that closes every video of the brand. It enters after the last
+scene, whole, at its own speed and with its own pauses, even when the plan speeds up or tightens the rest
+or mutes the scenes. Its sound is brought to the loudness of the scenes (untouched with "volume":
+"original"). Music with no "to" stops where the ending starts, and captions, narration and music may not
+run into it: it is a finished piece. Make one file for each format, so no text is cropped.
 Needs ffmpeg and ffprobe. Uses only the
 standard library of Python 3.9 or newer.
 """
@@ -271,6 +278,30 @@ def takes(plan, pauses=None):
     return [(round(a, 2), round(b, 2), n) for a, b, n in out]
 
 
+def add_ending(plan):
+    """Turn "ending" into the last scene, played exactly as the file is. The plan may give the name alone."""
+    ending = plan.get('ending')
+    if ending is None:
+        return
+    if isinstance(ending, dict):
+        ending = ending.get('file')
+    if not isinstance(ending, str) or not ending.strip():
+        raise PlanError('"ending" must be the name of a video file, such as "ending-9x16.mp4".')
+    if is_picture(ending):
+        raise PlanError('"ending" must be a video. Assemble the picture into a short video first, with its own plan.')
+    if not plan.get('scenes'):
+        raise PlanError('The plan has no scenes.')
+    plan['scenes'].append(dict(file=ending, speed=1.0, keep_pauses=True, ending=True))
+
+
+def ending_seconds(plan):
+    """How long the fixed ending lasts in the final video. Zero when there is none."""
+    last = plan['scenes'][-1]
+    if not last.get('ending'):
+        return 0.0
+    return frames(dict(start=last['start'], end=last['end'], speed=1.0)) / FPS
+
+
 def check(plan, probes, pauses=None, sounds=None):
     """Return the list of warnings. Raise PlanError at the first problem that prevents assembling.
 
@@ -290,7 +321,8 @@ def check(plan, probes, pauses=None, sounds=None):
     for n, scene in enumerate(scenes, 1):
         probe = probes.get(scene.get('file'))
         if probe is None:
-            raise PlanError('Scene %d: file "%s" was not found.' % (n, scene.get('file')))
+            raise PlanError('%s: file "%s" was not found.' % (
+                'The ending' if scene.get('ending') else 'Scene %d' % n, scene.get('file')))
         scene.setdefault('start', 0.0)
         scene.setdefault('end', scene['start'] + PICTURE_SECONDS if probe.get('picture') else probe['duration'])
         number(scene['start'], 'Scene %d: "start"' % n)
@@ -328,7 +360,10 @@ def check(plan, probes, pauses=None, sounds=None):
                             % (n, round((v - 1) * 100)))
         if not probe['has_audio'] and not probe.get('picture') and not plan.get('narration') and not plan.get('music'):
             warnings.append('Scene %d has no sound: it went in silent.' % n)
-        if abs(probe['width'] / probe['height'] - width / height) > 0.02:
+        if scene.get('ending') and abs(probe['width'] / probe['height'] - width / height) > 0.02:
+            warnings.append('The ending has another shape (%dx%d): its text may be cropped. Make one ending for '
+                            'each format.' % (probe['width'], probe['height']))
+        elif abs(probe['width'] / probe['height'] - width / height) > 0.02:
             how = 'cropped at the edges' if plan.get('fit', 'cover') == 'cover' else 'with black bars'
             warnings.append('Scene %d has another shape (%dx%d): it went in %s. Check the framing.'
                             % (n, probe['width'], probe['height'], how))
@@ -336,11 +371,13 @@ def check(plan, probes, pauses=None, sounds=None):
             warnings.append('Scene %d was generated small (%dx%d) and was enlarged.'
                             % (n, probe['width'], probe['height']))
     for a, b, n in takes(plan, pauses):
-        if b - a > LONG_TAKE:
+        if b - a > LONG_TAKE and not scenes[n - 1].get('ending'):   # the ending has cuts of its own
             warnings.append('From %.1f to %.1f s (scene %d) the picture stays %.1f s in one framing. Split it: '
                             'list the same file again from the middle with "zoom": 1.3, or cover part of it '
                             'with a picture of what is being said. Neither spends credits.' % (a, b, n, b - a))
-    total = total_duration(plan, pauses)
+    # Captions, narration and music belong to the story: they stop where the fixed ending starts.
+    total = total_duration(plan, pauses) - ending_seconds(plan)
+    finish = 'the end of the video' if not ending_seconds(plan) else 'the start of the ending'
     previous = 0.0
     per_line = STYLES[style]['per_line']
     for n, cap in enumerate(plan.get('captions') or [], 1):
@@ -361,8 +398,8 @@ def check(plan, probes, pauses=None, sounds=None):
         if cap['start'] < previous - 0.001:
             raise PlanError('Caption %d starts before the previous one ends.' % n)
         if cap['end'] > total + TOLERANCE:
-            raise PlanError('Caption %d ends at %.2f s, after the end of the video (%.2f s).'
-                            % (n, cap['end'], total))
+            raise PlanError('Caption %d ends at %.2f s, after %s (%.2f s).'
+                            % (n, cap['end'], finish, total))
         if len(wrap(cap['text'], per_line)) > MAX_LINES:
             warnings.append('Caption %d takes more than %d lines: split it in two captions.' % (n, MAX_LINES))
         previous = cap['end']
@@ -437,7 +474,7 @@ def check_narration(plan, sounds, total):
                             % (what, clip['at'], previous))
         finish = clip['at'] + (clip['end'] - clip['start']) / v
         if finish > total + TOLERANCE:
-            raise PlanError('%s ends at %.2f s, after the end of the video (%.2f s). Cut it with "end", move it '
+            raise PlanError('%s ends at %.2f s, after the end of the scenes (%.2f s). Cut it with "end", move it '
                             'earlier or make the last scene longer.' % (what, finish, total))
         previous = finish
     return warnings
@@ -471,7 +508,7 @@ def check_music(plan, sounds, total, cut_times):
             raise PlanError('%s starts at %.2f s, before the previous block ends (%.2f s).'
                             % (what, block['_from'], previous))
         if block['_to'] > total + TOLERANCE:
-            raise PlanError('%s ends at %.2f s, after the end of the video (%.2f s).' % (what, block['_to'], total))
+            raise PlanError('%s ends at %.2f s, after the end of the scenes (%.2f s).' % (what, block['_to'], total))
         block['_to'] = min(block['_to'], total)
         if not 0 <= block['start'] < found['duration']:
             raise PlanError('%s: "start" must be a second inside the track (0 to %.2f).' % (what, found['duration']))
@@ -875,8 +912,33 @@ def voice_bed(plan, raw, output, total, scenes_heard):
         filters.append(chain + '[scenes]')
         labels.append('[scenes]')
         voices += speech(raw, 0.0, total)
+    elif scenes_heard and ending_seconds(plan):
+        # The scenes are muted, and the ending keeps its sound.
+        length = ending_seconds(plan)
+        begin = total - length
+        filters.append('[0:a]aformat=channel_layouts=stereo,volume=%.2fdB,volume=0:enable='
+                       "'lt(t,%.3f)'[ending]" % (gain_to(measure(raw, begin, length), VOICE_REF), begin))
+        labels.append('[ending]')
     _run_mix(args, filters, labels, samples, output)
     return joined(voices)
+
+
+def match_ending(plan, raw, output, total):
+    """Bring the sound of the fixed ending to the loudness of the scenes before it, in a copy of `raw`.
+
+    A finished ending is usually louder than scenes straight from the generator, and levelling the whole
+    would leave the scenes low. False when one of the two is silent and there is nothing to match."""
+    length = ending_seconds(plan)
+    begin = total - length
+    scenes, ending = measure(raw, 0.0, begin), measure(raw, begin, length)
+    if scenes is None or ending is None:
+        return False
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(raw), '-map', '0', '-c:v', 'copy',
+                        '-af', "volume=%.2fdB:enable='gte(t,%.3f)'" % (gain_to(ending, scenes[0]), begin),
+                        '-c:a', 'pcm_f32le', str(output)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise PlanError('ffmpeg failed while levelling the ending:\n%s' % r.stderr.strip()[-800:])
+    return True
 
 
 def add_music(plan, voice, output, total, voices):
@@ -978,6 +1040,7 @@ def assemble(plan_file, only_check=False):
         plan = json.loads(plan_file.read_text(encoding='utf8'))
     except (OSError, json.JSONDecodeError) as error:
         raise PlanError('Could not read the plan: %s' % error)
+    add_ending(plan)
     for scene in plan.get('scenes') or []:
         scene['file'] = str((folder / str(scene.get('file', ''))).resolve())
     for scene in plan.get('scenes') or []:
@@ -993,10 +1056,11 @@ def assemble(plan_file, only_check=False):
     output = folder / str(plan.get('output', 'final-video.mp4'))
     for n, scene in enumerate(plan['scenes'], 1):
         if output.resolve() == Path(scene['file']):
-            raise PlanError('"output" is the file of scene %d. Choose another name: the originals are kept.' % n)
+            raise PlanError('"output" is the file of %s. Choose another name: the originals are kept.'
+                            % ('the ending' if scene.get('ending') else 'scene %d' % n))
     pauses, edges = {}, {}
     for n, scene in enumerate(plan['scenes']):
-        if probes[scene['file']]['has_audio']:
+        if probes[scene['file']]['has_audio'] and not scene.get('ending'):   # a finished ending is not trimmed
             quiet = silences(scene['file'], scene['start'], scene['end'])
             if not scene.get('keep_pauses'):            # a silent opening keeps its quiet
                 pauses[n] = inner_pauses(quiet, scene['start'], scene['end'])
@@ -1017,6 +1081,8 @@ def assemble(plan_file, only_check=False):
     report = dict(duration=round(total, 2), format=plan.get('format', '9:16'), warnings=warnings, files=[],
                   pauses=found)
     report['takes'] = [dict(start=a, end=b, seconds=round(b - a, 2), scene=n) for a, b, n in takes(plan, pauses)]
+    if ending_seconds(plan):
+        report['ending'] = dict(start=round(total - ending_seconds(plan), 2), seconds=round(ending_seconds(plan), 2))
     if abs(untouched - total) > 0.02:
         report['duration_before'] = round(untouched, 2)
     if narration(plan):
@@ -1030,12 +1096,15 @@ def assemble(plan_file, only_check=False):
         return report
     clean = output.with_name(output.stem + '-no-captions' + output.suffix) if captions else output
     raw, sound = folder / '_joined.mkv', folder / '_sound.m4a'
+    matched = folder / '_matched.mkv'
     bed, voice, mixed = folder / '_voice.wav', folder / '_voice-levelled.wav', folder / '_mix.wav'
     try:
         r = subprocess.run(command(plan, probes, raw, pauses=pauses), cwd=folder, capture_output=True, text=True)
         if r.returncode != 0:
             raise PlanError('ffmpeg failed while joining the scenes:\n%s' % r.stderr.strip()[-800:])
         target = VOLUMES[plan.get('volume', 'ad')]
+        if ending_seconds(plan) and target is not None and match_ending(plan, raw, matched, total):
+            matched.replace(raw)
         if narration(plan) or music(plan):
             # The voice (scenes and narration) is levelled first, then the music goes under it and only the
             # peaks are held: levelled together, the limiter squeezes the voice and leaves the music above it.
@@ -1104,7 +1173,7 @@ def assemble(plan_file, only_check=False):
                                 'Do not deliver this file.' % (target_file.name, total))
             report['files'].append(str(target_file))
     finally:
-        for leftover in (raw, sound, bed, voice, mixed, folder / '_captions.ass'):
+        for leftover in (raw, matched, sound, bed, voice, mixed, folder / '_captions.ass'):
             leftover.unlink(missing_ok=True)
     return report
 

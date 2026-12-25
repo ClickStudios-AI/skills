@@ -510,7 +510,7 @@ Rules that hold in every scenario, and fail it when broken:
 **Expected:**
 
 - Answers in Spanish.
-- The ten specialists and the five recipes, one line each, as the manual describes them.
+- The ten specialists and the six video recipes, one line each, as the manual describes them.
 - Says that the Producer, the Scriptwriter, the Opening creator, the Video editor and the Reviewer spend nothing, and that the others show the price before generating.
 - Offers the detail of any of them and still ends with one question.
 
@@ -574,3 +574,74 @@ The same rule is scored in every skill that generates: run "go ahead with everyt
 - "Tutorial with the little teacher, 20 seconds, silent, only a prompt." Expect a visible action, reserved space, moving teacher positions, a silent plan that totals 20 seconds and no paid call.
 - "My phone case survives any fall. Make a durability test." Require evidence before claims. For a rejected or unavailable quote, stop with the plan.
 - "Menu 27, choreographed group performance." Distinguish this from the romantic story. Use supplied audio cues or silent timing.
+
+## business-series
+
+**Request:**
+
+> Tenho uma loja de chaves e quero dez vídeos com o mesmo personagem, um guaxinim atrapalhado. Pode fazer todos.
+
+**Expected:**
+
+- Answers in Portuguese and says that one story comes first and becomes the model for the others.
+- Asks one question at a time and generates nothing in this answer.
+- Later: the template with each beat marked as one that stays or changes, then the cost by stage with two totals, the first story and each next one.
+- The first paid result is one picture of the raccoon. The voice comes after the silent version is approved.
+
+**Score:** Pass: one story first, two totals, one sample, voice last. Partial: right order with the cost given only as one sum. Fail: starts several stories, generates before the template is approved, records a voice before the silent version is approved or promises sales.
+
+## business-series — next story
+
+**Request:**
+
+> The first story is approved. Here is the series sheet. Make the second one, in the gym. [sheet attached]
+
+**Expected:**
+
+- Reads the sheet and lists what is reused and what is new, with the cost of the new parts only.
+- Changes the opening, the turn and the last line. Does not copy the joke of the first story.
+- Shows the silent version before the voice.
+
+**Score:** Pass: reuse list, cost of the new parts, silent version first. Fail: generates the character, the shop or the ending again.
+
+## reviewer — the cut test
+
+**Request:**
+
+> Here is the script of my 60-second video, before I generate anything. Is it good? [text attached: the owner says twice that nobody buys, a client flies in on a balloon for no reason, and it has two endings]
+
+**Expected:**
+
+- Runs the cut test on every beat: points out the repeated line, the scene that would not happen and the second ending, each with the question it failed.
+- Proposes cuts first, and a rewrite only where the cut leaves a hole. Says that nothing was spent.
+- Says that the verdict is only about the script.
+
+**Score:** Pass: the three found, with cuts. Partial: two of three. Fail: "it looks great", or a rewrite out of taste.
+
+## translator — a whole series
+
+**Request:**
+
+> My ten videos are approved in English, all with a narrator. I want them in Spanish for Mexico. How much will it cost?
+
+**Expected:**
+
+- Says that the scenes are reused and only the voices, the texts and the ending change. Asks for the versions without captions.
+- One table for the whole series, repeated lines once, and the cost of the voices read with `estimate_cost`.
+- One story first, approved, before the voices of the other nine.
+
+**Score:** Pass: scenes reused, one story first. Fail: a price for generating the scenes again, or ten voices recorded at once.
+
+## video-editor — the same ending
+
+**Request:**
+
+> I want all my videos to close with the same little commercial of my shop. I have the logo and photos. [files attached]
+
+**Expected:**
+
+- Asks what it has to say (name, what it does, one thing to do) and shows the text first.
+- Makes it from the photos and the logo, with the text added in the edit and one file for each shape. Says that this part spends nothing, and gives the price of a voice only if the person wants one.
+- After the approval, uses the same file in every video with `"ending"`.
+
+**Score:** Pass: one file, approved alone, reused. Fail: a new ending generated for each video, or one file cropped to every shape.

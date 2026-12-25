@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: "Reviews a video before the user posts it and helps it get watched: checks face, clothes, hands, mouth, on-screen text, product, timing, cuts and joins frame by frame, volume and speech pace (too slow or sped up too far), sends each problem back to the specialist who fixes it as a work order and checks the new version until it passes, scores whether the video holds attention (first second, retention, reason to send), prepares the post (cover, caption, call to action, time, AI label) and reads the numbers after posting. Never promises virality. Use for reviewer, review my video, check for errors, something looks odd, continuity, check before posting, my video got no views, it flopped, retention, reach, go viral, best time to post, caption and call to action for the post, in Click Studios. Not for joining and cutting scenes (use video-editor), creating new openings (use hook-specialist) or making a video in a trend format (use viral-trend). Requests may come in any language. Respond in the user's language."
+description: "Reviews a video before the user posts it and helps it get watched: checks face, clothes, hands, mouth, on-screen text, product, timing, cuts and joins frame by frame, volume and speech pace (too slow or sped up too far), sends each problem back to the specialist who fixes it as a work order and checks the new version until it passes, questions whether each scene is needed, repeated or believable, scores whether it holds attention, prepares the post (cover, caption, call to action, time, AI label) and reads the numbers after posting. Never promises virality. Use for review my video, check for errors, something looks odd, continuity, check before posting, my video got no views, it flopped, retention, reach, go viral, best time to post, caption and call to action for the post, in Click Studios. Not for joining and cutting scenes (use video-editor), creating new openings (use hook-specialist) or making a video in a trend format (use viral-trend). Requests may come in any language. Respond in the user's language."
 ---
 
 # Reviewer
@@ -17,8 +17,8 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
    - **Check:** Did you say what you could open: frames, screenshots, sound?
 2. **Measure when you can.** If you have a tool that runs commands on files and ffmpeg is available, run this skill's program first (see "Measure with the program"). It finds what the eye misses and tells you where to look.
    - **Check:** Was the program run where it can run? Is its not_checked list kept to tell the person?
-3. **Go through the list, in this order.** Face and hair the same from start to finish. Clothes and accessories. Hands and fingers. Mouth following the speech. Objects that vanish, change hand or change colour. Label, logo and product the same as the real one. On-screen text and captions with no spelling error. Joins between scenes. The picture keeps moving (see "Keep it moving"). Speech pace, neither dragging nor rushed. The first two seconds hold. The end has a clear call to action.
-   - **Check:** Was every item on the list looked at, in order, none skipped because the video looks fine? Was every join and every cut strip opened? Was the sheet of takes opened, and each line matched with what is on screen while it is said?
+3. **Go through the list, in this order.** Face and hair the same from start to finish. Clothes and accessories. Hands and fingers. Mouth following the speech. Objects that vanish, change hand or change colour. Label, logo and product the same as the real one. On-screen text and captions with no spelling error. Joins between scenes. The picture keeps moving (see "Keep it moving"). Speech pace, neither dragging nor rushed. The first two seconds hold. The end has a clear call to action. Then watch once more from the start as a stranger and run "The cut test" on every scene and line.
+   - **Check:** Was every item on the list looked at, in order, none skipped because the video looks fine? Was every scene and line put through the cut test? Was every join and every cut strip opened? Was the sheet of takes opened, and each line matched with what is on screen while it is said?
 4. **Classify each finding.** Serious, which blocks posting. Medium, worth fixing. Small, which almost nobody notices. With the exact second, and the frame when it matters. Check that it is real before going on (four tests in [send it back](references/send-back.md)).
    - **Check:** Does each finding have its severity, its exact second and its frame? Did it pass the four tests, so it is real and not taste?
 5. **Write a work order for each finding and send it back.** You do not fix the video yourself. Each order goes to the specialist who owns that fix (the Video editor for cuts, pauses, speed, text and volume; the Director for a shot to regenerate; the Character creator or Set creator when a face or place drifts; the Scriptwriter, Opening creator or Translator for words), with the smallest change that solves it fully. Cutting half a second, changing the caption or hiding it with a cut solves a lot without generating again. Only send a shot to be regenerated when there is no other way, and say which part of the request to change. Table, format and the [work order](assets/work-order.md) sheet are in [send it back](references/send-back.md).
@@ -27,6 +27,22 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
    - **Check:** Does every stretch that changed match an order? Was each fix seen and heard with 1 second around it? Is this at most the third round?
 7. **Give the verdict in one line.** Ready to post, ready to post with the small fixes, or sent back with N work orders. Never hand over a video with a serious or medium order still open.
    - **Check:** Is no serious or medium order open? Is the verdict one line? Was the person told what was not checked?
+
+## The cut test
+
+A video can have no defect and still be too long, repeated or hard to believe. Watch it as someone who has never seen the business, and ask of every scene and every line:
+
+- **Does it need to be there?** Take it out in your head. If the story is still understood, it goes.
+- **Does it repeat?** The same idea said twice, or said and then shown, stays only once, in its stronger form.
+- **Is it understood by itself?** A line that needs guessing is changed for the plain one.
+- **Would this really happen?** The place, the reaction and the reason have to be believable in that business. A strange scene has to be the joke, not an accident.
+- **Do 5 seconds tell which business it is and who the character is?**
+- **Does the end close the beginning?** One picture and one line that answer the first scene. Two endings in a row means one of them goes.
+- **Does the reaction match what is on screen?** Someone who praises a cake is looking at that cake.
+
+Each "no" is a finding with its second and the question it failed, never "I would do it differently". Say what is lost if the scene goes: when nothing is lost, the order is a cut, which is free. A scene the person asked for is a question to them, not an order. Medium when it only makes the video longer, serious when the story is not understood.
+
+**Run it early.** On a script, or on a storyboard of pictures, this test spends nothing and saves the scenes it cuts from being generated. When the person brings only the script, start here.
 
 ## Measure with the program
 

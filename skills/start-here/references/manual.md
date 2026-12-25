@@ -24,7 +24,7 @@ Read this file to answer any question about what the pack holds, who does what, 
 The Click Studios connection is what generates: images, video and voice, with many models. The pack teaches the assistant to use it like a video team: ask little, show the cost before spending and deliver scene by scene.
 
 - **Ten specialists,** one per role: each does one job well and can be called alone.
-- **Five video recipes,** one per kind of video: each takes a request from the first question to the finished clip.
+- **Six video recipes,** one per kind of video: each takes a request from the first question to the finished clip.
 - **Two recipes for carousels and pictures,** for what a business posts between videos: the words are drawn by a program, so they come out right and changing one costs nothing.
 - **The Budget keeper,** which protects the credits: the cheapest model that does the job, one cheap sample first and a ceiling for the whole job.
 - **This guide,** which explains the rest.
@@ -97,7 +97,7 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Video editor
 
-- **Does:** Joins the approved scenes in order, trims, shows the same clip closer for a change of framing, lays a picture or a screen over the voice, speeds up slow AI speech, tightens pauses, lays a narration recorded apart and your music under the voice, levels the volume, adds captions and on-screen text and exports for each network.
+- **Does:** Joins the approved scenes in order, trims, shows the same clip closer for a change of framing, lays a picture or a screen over the voice, speeds up slow AI speech, tightens pauses, lays a narration recorded apart and your music under the voice, levels the volume, adds captions and on-screen text, makes the fixed ending of your brand and puts it on every video, and exports for each network.
 - **Bring:** The scene files in order, the words of the captions if you have them, and the narration and the music track when there are any.
 - **You get:** The video with captions, the video without captions and the caption file. Where the assistant cannot run programs on files, an assembly map to follow in a phone editing app.
 - **Credits:** None.
@@ -105,7 +105,7 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Translator
 
-- **Does:** Takes an approved video to another language and country. Adapts the lines to fit the timing, redoes captions and on-screen text and generates again only the scenes with speech.
+- **Does:** Takes an approved video, or a whole series, to another language and country. Adapts the lines to fit the timing, redoes captions and on-screen text and generates again only the scenes with speech.
 - **Bring:** The scenes, or the version without captions, the script with the lines and the language and country it is going to.
 - **You get:** Original and new lines side by side for approval, then the new scenes, the captions with their timings and the translated caption for the post. The new version goes through the Video editor and the Reviewer like any video.
 - **Credits:** Yes, only for what has to be made again: a scene where a character speaks, a narration, or text drawn inside the picture. Everything else is reused.
@@ -113,8 +113,8 @@ Installing spends nothing. The person writes in any language and is answered in 
 
 ### Reviewer
 
-- **Does:** The last step of every video. Checks it frame by frame before posting (face, hands, mouth, text, product, joins, a picture that stands still, volume, pace), sends each problem back to the specialist who fixes it and checks again until it passes. Then says whether the video holds attention, prepares the post and, later, reads the numbers.
-- **Bring:** The video file. With screenshots only, the verdict covers only the screenshots. After posting, a screenshot of the numbers.
+- **Does:** The last step of every video. Checks it frame by frame before posting (face, hands, mouth, text, product, joins, a picture that stands still, volume, pace), asks of every scene whether it needs to be there, repeats something or would really happen, sends each problem back to the specialist who fixes it and checks again until it passes. Then says whether the video holds attention, prepares the post and, later, reads the numbers.
+- **Bring:** The video file, or the script before you spend anything. With screenshots only, the verdict covers only the screenshots. After posting, a screenshot of the numbers.
 - **You get:** A verdict in one line, the list of fixes, a score with the second where people would leave, and the post package: cover, caption, call to action, time and AI label.
 - **Credits:** None. A shot that has to be generated again shows its price first.
 - **Say:** "My video is ready. Check it and score it before I post, and write the caption."
@@ -153,6 +153,14 @@ Installing spends nothing. The person writes in any language and is answered in 
 - **Credits:** Yes.
 - **Say:** "Make a 45-second animated story about a manicurist who finds out her client is the salon's new owner."
 
+### Business series
+
+- **Does:** Makes a series of short stories for a business, always with the same character. One story is finished and approved as the template, and the next ones keep its character, place and ending and change what makes each one new.
+- **Bring:** What you sell, who buys it, what that customer complains about, photos of the shop and the product, and the character if you already have one.
+- **You get:** The template in words, the cost of each stage, a silent version to approve before any voice, the finished story, the list of the next ones and a sheet to continue the series on another day.
+- **Credits:** Yes. The words, the list and the edit spend nothing. Pictures come first, then the scenes that move, then the voice, each with its price and your yes. The next stories pay only for what is new.
+- **Say:** "I want a series of videos for my key shop, with the same character in every story. Start with one."
+
 ### Viral trend
 
 - **Does:** Makes short videos in the AI formats that are trending: talking animals and objects, fruit dramas, satisfying ASMR, creature vlogs and miniature worlds.
@@ -187,6 +195,7 @@ Installing spends nothing. The person writes in any language and is answered in 
 | An ad for your shop, with your photos and your price | Business video |
 | Someone talking to the camera about your product | Product talk |
 | A story with characters | Animated story |
+| Many stories for your business, with the same character | Business series |
 | The format everyone is posting | Viral trend |
 | A post people swipe, slide by slide | Carousel |
 | One picture that sells, with the price | Ad image |
@@ -280,8 +289,12 @@ The order protects the credits. A video without an approved character comes out 
 
 ## This version
 
-Version 2.10.1.
+Version 2.11.0.
 
+- New: Business series. One story of your business is finished and approved, and becomes the template of the others, with the same character. You approve a silent version before any voice is recorded, and scenes that repeat are reused, not paid again.
+- The Reviewer now questions every scene and line: does it need to be there, does it repeat, would it really happen, does the end close the beginning? Send it your script before generating: it spends nothing.
+- The Translator takes a whole series to another language with the same scenes: only the voices and the texts change, unless a mouth speaks in close-up.
+- The Video editor makes one fixed ending for your brand and places it at the end of every video.
 - Every specialist now says its name and why it is working in its first line, so you always know the pack is in use. If that line is missing, the pack was not used: ask for the specialist by name. The Producer says who works on your video and who is left out.
 - New: Keep it moving. The picture now changes at every line, the screen is shown when someone talks to an assistant or a phone, and no framing stays longer than 6 seconds. The changes are made inside a generation or in the edit (the same clip shown closer, a picture over the voice), so they do not spend more credits. The Reviewer sends a still video back. Say "make it more dynamic" about any video.
 - New: the Budget keeper, and a spending rule in every skill that generates. One cheap sample first, the cheapest model that does the job, drafts at the lowest sharpness, a ceiling for the whole job and a stop after two rejected results. Ask "what is the cheapest way to make this?" or "where did my credits go?".

@@ -7,7 +7,7 @@ def read(p):
     return json.loads((ROOT/p).read_text(encoding='utf8'))
 
 SPECIALISTS={'producer','scriptwriter','hook-specialist','format-spy','scene-director','character-creator','set-designer','video-editor','reviewer','translator'}
-RECIPES={'first-video','business-video','product-talk','animated-story','viral-trend','carousel','ad-image'}
+RECIPES={'first-video','business-video','product-talk','animated-story','business-series','viral-trend','carousel','ad-image'}
 GUIDES={'start-here','budget-keeper'}
 ALL=SPECIALISTS|RECIPES|GUIDES
 STEP_CHECKED={'character-creator'}
@@ -27,6 +27,7 @@ STEP_CHECKS={
     'business-video':('## How to run it',(1, 2, 3, 4, 5, 6)),
     'product-talk':('## How to run it',(1, 2, 3, 4, 5)),
     'animated-story':('## The five stages',(1, 2, 3, 4, 5)),
+    'business-series':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 8, 9)),
     'viral-trend':('## How to run it',(1, 2, 3, 4, 5, 6)),
     'start-here':('## The first answer',(5,)),
     'budget-keeper':('## How to run it',(1, 2, 3, 4, 5, 6, 7, 8)),
@@ -201,7 +202,7 @@ class TestStudio(unittest.TestCase):
         for part in ('**A new line, a new picture.**','**Show what is being talked about.**','**The place changes with the story.**',
                      '**Something moves in every take.**','**More takes, not more generations.**','longer than 6 seconds'):
             self.assertIn(part,director,part)
-        for name in ('scriptwriter','video-editor','reviewer','animated-story'):
+        for name in ('scriptwriter','video-editor','reviewer','animated-story','business-series'):
             self.assertEqual(rules(name),director,name)
         editor=(ROOT/'skills/video-editor/SKILL.md').read_text(encoding='utf8')
         for part in ('`"zoom": 1.3`','`"cover": "screen.png"`','without a new generation'):
@@ -211,6 +212,22 @@ class TestStudio(unittest.TestCase):
         for part in ('A still video is sent back','`takes.jpg`','`--long-take 12`','spend nothing'):
             self.assertIn(part,reviewer,part)
         self.assertIn('no change of picture added a generation',(ROOT/'skills/producer/references/gates.md').read_text(encoding='utf8'))
+    def test_a_series_spends_in_order(self):
+        """One story is the template; pictures come before movement, and the voice only after the silent version is approved."""
+        s=(ROOT/'skills/business-series/SKILL.md').read_text(encoding='utf8')
+        steps=s.split('\n## How to run it\n',1)[1].split('\n## ',1)[0]
+        order=[steps.index(x) for x in ('as a template, only in words','what it costs, stage by stage','The silent storyboard.',
+                                        'Movement, only where it is worth it.','The voice, only now.','The next stories.')]
+        self.assertEqual(order,sorted(order))
+        self.assertIn('Was the silent version approved first?',steps)
+        self.assertIn('reused, not generated',steps)
+        sheet=(ROOT/'skills/business-series/assets/series-sheet.md').read_text(encoding='utf8')
+        for part in ('Stays or changes','First story','Each next story','Really spent'):
+            self.assertIn(part,sheet,part)
+        for name in ('reviewer','business-series'):
+            self.assertIn('\n## The cut test\n',(ROOT/'skills'/name/'SKILL.md').read_text(encoding='utf8'),name)
+        self.assertIn('`"ending": "ending-9x16.mp4"`',(ROOT/'skills/video-editor/SKILL.md').read_text(encoding='utf8'))
+        self.assertIn('## A whole series',(ROOT/'skills/translator/SKILL.md').read_text(encoding='utf8'))
     def test_the_reviewer_stays_last(self):
         """Step checks catch a skipped rule early; the finished video is still reviewed at the end."""
         producer=(ROOT/'skills/producer/SKILL.md').read_text(encoding='utf8')

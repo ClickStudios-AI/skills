@@ -1,6 +1,6 @@
 # Click Studios Skills
 
-**A video team inside your assistant.** Ten specialists, five ready video recipes and two recipes for carousels and pictures, for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
+**A video team inside your assistant.** Ten specialists, six ready video recipes and two recipes for carousels and pictures, for [Click Studios](https://clickstudios.ai), for Claude, ChatGPT and Cursor.
 
 [Manual](skills/start-here/references/manual.md) · [Catalog](docs/catalog.md) · [Release history](CHANGELOG.md) · [Privacy](https://clickstudios.ai/privacy)
 
@@ -51,6 +51,7 @@ The producer, scriptwriter, opening creator, reviewer and video editor generate 
 | [Business video](skills/business-video/SKILL.md) | Photos, price and offer become a short ad. |
 | [Product talk](skills/product-talk/SKILL.md) | Selfie or presenter style video with exact lines. |
 | [Animated story](skills/animated-story/SKILL.md) | Animated story with recurring characters, scene by scene. |
+| [Business series](skills/business-series/SKILL.md) | One approved story becomes the template of a whole series with the same character; repeated scenes are reused and the voice comes last. |
 | [Viral trend](skills/viral-trend/SKILL.md) | Talking animals, fruit dramas, ASMR and other trending formats. |
 
 ## Carousel and picture recipes
@@ -101,6 +102,8 @@ Copy one, change the details and send it to your assistant, in any language.
 > I want a short video of my hair salon for Instagram. Show me the cost before generating.
 
 > Here is the script of my video. Give me five different openings and tell me which two you would test first.
+
+> I want a series of videos for my key shop, with the same character in every story. Start with one and tell me what each stage costs.
 
 > I saw an ad I liked. Here are six screenshots of it. Make one in the same format for my smoothie bar, with my own words.
 

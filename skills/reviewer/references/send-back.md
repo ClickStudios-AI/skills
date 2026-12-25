@@ -16,6 +16,7 @@ Read this file whenever the review finds something to fix. The Reviewer never fi
 | The face, hair or clothes change between scenes | Character creator, then Director | Fix or reattach the saved character, then regenerate only the shots that drifted |
 | The place, light or furniture changes between scenes | Set creator, then Director | Fix the saved place, then regenerate only the shots that drifted |
 | A line that is too long for its scene, a promise that cannot be proved, a weak payoff | Scriptwriter | Shorten or rewrite the line; the shot is redone only if the line changed |
+| A scene or line that fails the cut test: not needed, repeated, hard to believe, an end that does not close the beginning | Video editor first, then Scriptwriter | Cut it, or keep the stronger of the two. Only when the cut leaves a hole, the Scriptwriter rewrites that line or beat |
 | A weak first second | Opening creator | Two or three new openings to test; the rest of the video stays |
 | A caption or line in the wrong language, or a translation that sounds wrong | Translator | Fix the text or the dubbed line only |
 

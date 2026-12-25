@@ -30,6 +30,7 @@
 | [business-video](../skills/business-video/SKILL.md) | Business video | Photos, price and offer become a short ad. |
 | [product-talk](../skills/product-talk/SKILL.md) | Product talk | Selfie or presenter style video with exact lines. |
 | [animated-story](../skills/animated-story/SKILL.md) | Animated story | Animated story with recurring characters, scene by scene. |
+| [business-series](../skills/business-series/SKILL.md) | Business series | One approved story becomes the template of a whole series with the same character; repeated scenes are reused and the voice comes last. |
 | [viral-trend](../skills/viral-trend/SKILL.md) | Viral trend | Talking animals, fruit dramas, ASMR and other trending formats. |
 
 ## Carousel and picture recipes
