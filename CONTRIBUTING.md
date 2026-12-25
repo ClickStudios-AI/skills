@@ -61,5 +61,7 @@ Do not reopen these without new evidence.
 - Each step is checked by the assistant itself before the next one, and the Reviewer still reviews the finished video last. The checks do not replace it.
 - The Budget keeper is a guide beside the team, not an eleventh specialist: the pack is still ten specialists. Its rules live in every skill that generates, so the customer is protected without calling it.
 - A yes to the budget is never a yes to the look. One sample is shown first, whatever the person said about going ahead.
+- A series for a business is a recipe, not an eleventh specialist. The voice is recorded only after the silent version is approved, and what repeats is reused. No story model is presented as proven to sell.
+- The cut test lives in the Reviewer and in the Business series, which can be installed alone.
 - Keep it moving is a rule inside the Scriptwriter, the Director, the Video editor, the Reviewer and the Animated story, not a new specialist. The edit makes the change of picture before any generation does, and the Reviewer sends a still video back.
 - Copying a format includes its pace. The ad spy measures cuts and movement against the reference before showing a copy.

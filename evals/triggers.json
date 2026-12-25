@@ -374,5 +374,33 @@
   {
     "query": "Reverse engineer this ad so I can make mine with the same rhythm.",
     "skill": "format-spy"
+  },
+  {
+    "query": "I want a series of videos for my flower shop with the same character, a different story each time.",
+    "skill": "business-series"
+  },
+  {
+    "query": "My first episode was approved. Use it as the model and make nine more for my shop, changing the customer and the joke.",
+    "skill": "business-series"
+  },
+  {
+    "query": "Quero vários vídeos do meu pet shop com o mesmo mascote, cada um com uma historinha.",
+    "skill": "business-series"
+  },
+  {
+    "query": "Necesito videos para todo el mes de mi cerrajería, siempre con el mismo personaje y el mismo final.",
+    "skill": "business-series"
+  },
+  {
+    "query": "Put the same ending with my logo on all my videos.",
+    "skill": "video-editor"
+  },
+  {
+    "query": "Take my ten-video series to Spanish without making the scenes again.",
+    "skill": "translator"
+  },
+  {
+    "query": "Is there any scene in this video that does not need to be there? Something repeats and I cannot tell what.",
+    "skill": "reviewer"
   }
 ]

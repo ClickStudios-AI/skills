@@ -1,5 +1,17 @@
 # Click Studios Skills
 
+## 2.11.0
+
+One approved story becomes a series.
+
+- New recipe: Business series. The first story is written as a template, with each beat marked as one that stays or one that changes, and finished before any other starts. The order protects the credits: words, one picture of the character, a silent storyboard of pictures, the few scenes that move, and the voice only after the silent version is approved. The next stories pay only for what is new. The cost is said stage by stage, with one total for the first story and another for each next one.
+- New sheet, Series sheet: template, costs, stories and corrections, to continue the series in another conversation.
+- Reviewer: the cut test, on every scene and line. Does it need to be there, does it repeat, is it understood by itself, would it really happen, does the end close the beginning? It also runs on a script or on a storyboard, before anything is spent.
+- Translator: a whole series at once. One table, repeated lines translated and recorded once, one story approved before the others, the picture reused and only the voices and texts changed. A mouth that speaks in close-up is listed apart, with its price.
+- Video editor: the fixed ending of the brand, made once for each shape and language. In the program, `"ending": "ending-9x16.mp4"` closes the video with it: at its own speed, with its own sound at the loudness of the rest, and with the music, the captions and the narration of the story kept out of it.
+- Animated story sends a request for many videos of a business to the new recipe.
+- Tests for the order of the series, the ending and a silent storyboard made only of pictures.
+
 ## 2.10.1
 
 The person always knows whether the pack is working.

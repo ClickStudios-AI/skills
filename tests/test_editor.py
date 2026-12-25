@@ -350,6 +350,37 @@ class TestPlan(unittest.TestCase):
                 m.check(plan, probes)
 
 
+    def test_the_fixed_ending_is_a_finished_piece(self):
+        probes = {'a.mp4': probe(), 'end.mp4': probe(duration=8.0)}
+        def plan(**extra):
+            made = dict(scenes=[dict(file='a.mp4')], speed=1.25, ending='end.mp4', **extra)
+            m.add_ending(made)
+            return made
+        made = plan()
+        self.assertEqual(m.check(made, probes), [])                      # 8 s in one file, and no note about a still video
+        self.assertAlmostEqual(m.total_duration(made), 4.0 + 8.0)        # the story is faster, the ending is not
+        self.assertEqual(m.ending_seconds(made), 8.0)
+        self.assertTrue(made['scenes'][-1]['keep_pauses'])
+        sounds = {'v.wav': dict(duration=3.0, has_audio=True), 't.mp3': dict(duration=60.0, has_audio=True)}
+        track = plan(music=dict(file='t.mp3'))
+        m.check(track, probes, None, sounds)
+        self.assertAlmostEqual(track['music']['_to'], 4.0)               # the music stops where the ending starts
+        for bad in (dict(captions=[dict(start=3, end=5, text='Too late')]), dict(narration=[dict(file='v.wav', at=2.0)]),
+                    dict(music=dict(file='t.mp3', to=9.0))):
+            with self.assertRaises(m.PlanError):
+                m.check(plan(**bad), probes, None, sounds)
+        self.assertIn('one ending for each format', ' '.join(m.check(plan(format='4:5'), probes)))
+        with self.assertRaisesRegex(m.PlanError, 'The ending'):
+            m.check(plan(), {'a.mp4': probe()})
+        for bad in (5, '', 'card.png', dict(name='x')):
+            with self.assertRaises(m.PlanError):
+                m.add_ending(dict(scenes=[dict(file='a.mp4')], ending=bad))
+        without = dict(scenes=[dict(file='a.mp4')])
+        m.add_ending(without)
+        m.check(without, probes)
+        self.assertEqual((len(without['scenes']), m.ending_seconds(without)), (1, 0.0))
+
+
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'ffmpeg is not installed')
 class TestRender(unittest.TestCase):
     def clip(self, folder, name, size, seconds, audio, gap=None):
@@ -535,6 +566,42 @@ class TestRender(unittest.TestCase):
             (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
             m.assemble(folder / 'plan.json')
             self.assertLess(self.band(folder / 'off.mp4', 0.5, 1.0, 440), -60)
+
+    def test_the_fixed_ending_keeps_its_sound_and_matches_the_loudness(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.clip(folder, 'talk.mp4', '240x426', 2, True)
+            subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(folder / 'talk.mp4'), '-af',
+                            'volume=-15dB', '-c:v', 'copy', str(folder / 'quiet.mp4')], check=True)
+            self.clip(folder, 'end.mp4', '240x426', 2, True)             # 15 dB louder than the story
+            plan = dict(output='out.mp4', scenes=[dict(file='quiet.mp4')], ending='end.mp4')
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            report = m.assemble(folder / 'plan.json')
+            self.assertAlmostEqual(report['ending']['start'], 2.0, delta=0.05)
+            self.assertAlmostEqual(report['ending']['seconds'], 2.0, delta=0.05)
+            self.assertAlmostEqual(m.probe(folder / 'out.mp4')['duration'], 4.0, delta=0.1)
+            story, ending = self.band(folder / 'out.mp4', 0.5, 1.0, 440), self.band(folder / 'out.mp4', 2.5, 1.0, 440)
+            self.assertAlmostEqual(story, ending, delta=2)
+            self.tone(folder, 'voice.wav', 300, 1.0)
+            plan.update(output='muted.mp4', scene_sound='off', narration=[dict(file='voice.wav', at=0.0)])
+            (folder / 'plan.json').write_text(json.dumps(plan), encoding='utf8')
+            m.assemble(folder / 'plan.json')
+            self.assertLess(self.band(folder / 'muted.mp4', 1.2, 0.6, 440), -60)       # the story is muted
+            self.assertGreater(self.band(folder / 'muted.mp4', 2.5, 1.0, 440), -35)    # the ending is not
+            self.assertEqual([p.name for p in folder.glob('_*')], [])
+
+    def test_a_storyboard_of_pictures_with_captions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name, colour in (('1.png', 'red'), ('2.png', 'blue')):
+                subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i',
+                                'color=c=%s:s=270x480:d=1' % colour, '-frames:v', '1', str(folder / name)], check=True)
+            (folder / 'plan.json').write_text(json.dumps(dict(output='silent.mp4', scenes=[
+                dict(file='1.png', end=1.5, zoom=[1.0, 1.1]), dict(file='2.png', end=1.5, zoom=[1.1, 1.0])],
+                captions=[dict(start=0.1, end=1.4, text='We are locked out!')])), encoding='utf8')
+            report = m.assemble(folder / 'plan.json')                    # no scene has sound: still a video to approve
+            self.assertAlmostEqual(report['duration'], 3.0)
+            self.assertAlmostEqual(m.probe(folder / 'silent.mp4')['duration'], 3.0, delta=0.1)
 
     def test_a_phone_video_stored_lying_down(self):
         with tempfile.TemporaryDirectory() as tmp:

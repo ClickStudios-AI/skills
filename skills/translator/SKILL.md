@@ -1,6 +1,6 @@
 ---
 name: translator
-description: "Takes an approved video to another language: adapts the lines to fit the timing, the captions and on-screen text, and regenerates only the scenes with speech. Use for translator, translate the video, a version in another language, dub, localize, captions in another language, in Click Studios. Not for writing a new script (use scriptwriter) or captions in the same language (use video-editor). Requests may come in any language. Respond in the user's language."
+description: "Takes an approved video to another language: adapts the lines to fit the timing, the captions and on-screen text, and regenerates only the scenes with speech. Takes a whole series too: the scenes are reused, and only the voices and the texts change. Use for translator, translate the video, a version in another language, dub, localize, my whole series in another language, captions in another language, in Click Studios. Not for writing a new script (use scriptwriter) or captions in the same language (use video-editor). Requests may come in any language. Respond in the user's language."
 ---
 
 # Translator
@@ -27,11 +27,26 @@ A **Check** is a gate. Answer each of its questions to yourself, yes or no, befo
    - Text drawn inside the picture (a sign, a letter, a screen): the Set creator redoes that image in the new language and only that scene is generated again. Covering it in the edit is only for text that hides nothing.
    - A character speaking: generate only that scene again, the same way the original was made, with the new line. The same opening image, or the same saved alias with a model that lists reference images in `list_models`: never both in one request.
    - Narration recorded apart from the picture: generate the new voice with `generate_audio`, in the voice closest to the original that the catalog has. The picture is reused: the Video editor lays the new voice over it with `"narration"` in its plan, and the music under it, and the new language usually runs longer or shorter, so the clips are placed again on the final video.
-   - **Check:** For each scene, was the cheapest path that works chosen? Never an opening image and an alias in one request? Are character and brand names left untranslated?
+   - **Check:** For each scene, was the cheapest path that works chosen? Never an opening image and an alias in one request? Are character and brand names left untranslated? In a series, are repeated lines recorded once?
 6. **Hand over for the edit and the review.** The new scenes and voices, and the captions in the new language with their timings, go to the Video editor. The finished version goes to the Reviewer, which checks the new lines, captions and joins like those of any video. Deliver the translated post caption with it.
    - **Check:** Does the version go to the Video editor and then the Reviewer, not straight to the person? Is the post caption translated too?
 7. **A work order from the Reviewer.** A caption or a line in the wrong language, or a translation that sounds wrong: change only that text or that line, keep the rest word for word, and say which scene the change knocks down.
    - **Check:** Did only that text or line change? Is the scene it knocks down named?
+
+## A whole series
+
+Several videos made from one template (the same character, the same place, the same ending) are translated together, and most of the work is done once.
+
+1. **One table for the whole series.** Every line of every story, with its story and scene, the original, the new line and the seconds. Lines that repeat in several stories, such as the greeting or the last invitation, appear once, are translated once and are recorded once.
+2. **One story first.** Take one story all the way to the finished file in the new language: voice, captions, ending, review. The person approves the voice and the words there. Ask for someone who grew up with that language to hear it, because a joke or an accent that sounds wrong is not seen in a table.
+3. **Then the voices of the others.** Only the voices are generated, in the approved voice. Say before it how many letters there are in total and what they cost, next to what making the videos again would cost.
+4. **The picture stays.** The Video editor copies the plan of each story, changes the narration, the captions, the on-screen text and the ending, and exports. No scene is generated again, except one where a mouth speaks in close-up or a text is drawn inside the picture: list those apart, with their price, and offer to cover or cut them first.
+5. **When the new line does not fit.** Shorten the line first. Then speed the voice up a little. Then let the scene last longer, with its spare seconds or a picture over the voice. A new scene comes last.
+6. **What does not travel.** A pun, a city, a holiday, a dish or a unit that only exists in the first country is changed for one that does the same job there. Mark these in the table, so the person sees what changed and why.
+
+Each language has its own fixed ending, made once and used in every story.
+
+**Example** — Ten 40-second stories with the voice laid over the scenes: no scene is generated again, ten voices are recorded, and one ending is made.
 
 ## Limits
 

@@ -1,6 +1,6 @@
 ---
 name: animated-story
-description: "Direct a short animated story with recurring characters, scene by scene, from idea to final clips. Use for animated story, mini soap opera, cartoon episode, animated series with characters, animated short, in Click Studios. Not for a single quick clip (use first-video) or a character alone (use character-creator). Requests may come in any language. Respond in the user's language."
+description: "Direct a short animated story with recurring characters, scene by scene, from idea to final clips. Use for animated story, mini soap opera, cartoon episode, story in episodes, animated short, in Click Studios. Not for many videos of a business from one template (use business-series), a single quick clip (use first-video) or a character alone (use character-creator). Requests may come in any language. Respond in the user's language."
 ---
 
 # Animated story
